@@ -120,6 +120,18 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą pozycję
 - Od pierwszego dnia alert budżetowy 10–20 USD. Alert tylko powiadamia, nie zatrzymuje wydatków.
 - Szacunek po wyczerpaniu kredytu startowego: ok. 10–15 USD/mies., głównie Cloud SQL (kwota do potwierdzenia w kalkulatorze GCP).
 
+### Ustalenia z etapu 1
+
+- Projekt GCP `devquiz-app-2026`, region `europe-west1` dla wszystkiego. Konto rozliczeniowe jest w PLN, więc budżet jest w PLN: 80 PLN miesięcznie (progi 50/90/100%), co odpowiada górnej granicy 20 USD.
+- Cloud SQL: PostgreSQL 17, edycja Enterprise, `db-f1-micro` (współdzielony rdzeń, bez SLA), 10 GB SSD, jedna strefa, **bez kopii zapasowych do etapu 6**. Koszt ok. 35–40 PLN miesięcznie, dopóki instancja działa.
+- Usługa `api` jest publiczna (`--allow-unauthenticated`): rewrites w Next.js nie dołączają tokenu IAM. Ochroną są rate limiting i sprawdzanie `Origin` (etap 6 i sekcja 7).
+- Rewrites w Next.js są ustalane przy buildzie, więc `API_URL` jest argumentem budowania obrazu `web`, a obraz jest przypisany do jednego środowiska. Serwerowy `fetch` używa osobnej zmiennej `API_INTERNAL_URL` (runtime).
+- Migracje: Cloud Run Job `devquiz-migrate` (ten sam obraz co `api`, polecenie `alembic upgrade head`) uruchamiany w pipeline przed wdrożeniem `api`. Odrzucone: migracje przy starcie kontenera (wyścig między instancjami).
+- Logowanie GitHub → GCP przez Workload Identity Federation, ograniczone do repozytorium i gałęzi `main`; bez kluczy JSON. Osobne konta usług dla `api`, `web` i wdrażania, z minimalnymi rolami.
+- Obrazy są budowane na runnerze GitHuba (`linux/amd64`), nie lokalnie (Mac ARM).
+- Node 24 w obrazach i CI (wymóg `@types/node` dla Vitest 5); Next.js 16 z włączonym `cacheComponents`, więc dane na żądanie (np. health) są czytane w `<Suspense>` po `connection()`.
+- Lokalnie: `docker-compose` uruchamiany przez Podmana (`podman compose`). Healthcheck musi używać `CMD-SHELL`, bo Podman rozbija argumenty `CMD` po spacjach.
+
 ## 10. Etapy
 
 Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.md`.
@@ -139,3 +151,6 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Model monetyzacji.
 - Docelowa nazwa i domena.
 - System tłumaczeń interfejsu (pliki tłumaczeń); na etapie 1 napisy są wpisane na sztywno w kodzie.
+- Włączenie kopii zapasowych Cloud SQL i odtwarzania do punktu w czasie (etap 6; do tego czasu baza nie ma kopii).
+- Polityka czyszczenia Artifact Registry (zastosowana: 5 najnowszych wersji, starsze niż 14 dni usuwane); sprawdzić po kilku wdrożeniach, czy nie usuwa obrazu aktualnie wdrożonej rewizji.
+- Przejście infrastruktury na Terraform (na razie zasoby założone ręcznie przez `gcloud`, opisane w `infra/README.md`).
