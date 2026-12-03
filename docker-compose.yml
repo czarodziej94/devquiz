@@ -1,0 +1,60 @@
+# Local development stack. Credentials below are local-only and not secret.
+# Project name is fixed so containers/volumes never clash with other projects' stacks.
+name: devquiz
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: devquiz
+      POSTGRES_PASSWORD: devquiz
+      POSTGRES_DB: devquiz
+    ports:
+      # Host port 5433 avoids clashing with another Postgres on 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devquiz -d devquiz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://devquiz:devquiz@postgres:5432/devquiz
+      ENV: local
+    # Single instance locally, so running migrations at start is safe here.
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      # The slim image has no curl; use Python. Liveness only: /api/health is 200 even if the DB is down.
+      # CMD-SHELL (not CMD): Podman splits CMD args on spaces and breaks the quoted python code.
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        # Baked into Next.js rewrites at build time.
+        API_URL: http://api:8000
+    environment:
+      # Read at request time by Server Components.
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
