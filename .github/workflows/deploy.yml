@@ -1,0 +1,117 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # needed for Workload Identity Federation (keyless auth to GCP)
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  PROJECT_ID: devquiz-app-2026
+  PROJECT_NUMBER: "755647712431"
+  REGION: europe-west1
+  REGISTRY: europe-west1-docker.pkg.dev/devquiz-app-2026/devquiz
+  SQL_INSTANCE: devquiz-app-2026:europe-west1:devquiz-db
+  API_SA: devquiz-api@devquiz-app-2026.iam.gserviceaccount.com
+  WEB_SA: devquiz-web@devquiz-app-2026.iam.gserviceaccount.com
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/755647712431/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: github-deployer@devquiz-app-2026.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
+
+      - name: Build and push api image
+        run: |
+          docker build -t "$REGISTRY/api:${{ github.sha }}" backend
+          docker push "$REGISTRY/api:${{ github.sha }}"
+
+      - name: Deploy migration job
+        run: |
+          gcloud run jobs deploy devquiz-migrate \
+            --region "$REGION" \
+            --image "$REGISTRY/api:${{ github.sha }}" \
+            --service-account "$API_SA" \
+            --set-cloudsql-instances "$SQL_INSTANCE" \
+            --set-secrets DATABASE_URL=database-url:latest \
+            --set-env-vars ENV=prod \
+            --command alembic \
+            --args upgrade,head \
+            --max-retries 0 \
+            --task-timeout 300s
+
+      - name: Run migrations
+        run: gcloud run jobs execute devquiz-migrate --region "$REGION" --wait
+
+      - name: Deploy api
+        run: |
+          gcloud run deploy devquiz-api \
+            --region "$REGION" \
+            --image "$REGISTRY/api:${{ github.sha }}" \
+            --service-account "$API_SA" \
+            --set-cloudsql-instances "$SQL_INSTANCE" \
+            --set-secrets DATABASE_URL=database-url:latest \
+            --set-env-vars ENV=prod \
+            --allow-unauthenticated \
+            --min-instances 0 \
+            --max-instances 2 \
+            --memory 512Mi \
+            --cpu 1 \
+            --concurrency 40 \
+            --timeout 60s
+
+      - name: Read api URL
+        id: api
+        run: |
+          url=$(gcloud run services describe devquiz-api --region "$REGION" --format='value(status.url)')
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push web image
+        run: |
+          docker build -t "$REGISTRY/web:${{ github.sha }}" \
+            --build-arg API_URL="${{ steps.api.outputs.url }}" frontend
+          docker push "$REGISTRY/web:${{ github.sha }}"
+
+      - name: Deploy web
+        run: |
+          gcloud run deploy devquiz-web \
+            --region "$REGION" \
+            --image "$REGISTRY/web:${{ github.sha }}" \
+            --service-account "$WEB_SA" \
+            --set-env-vars API_INTERNAL_URL="${{ steps.api.outputs.url }}" \
+            --allow-unauthenticated \
+            --min-instances 0 \
+            --max-instances 2 \
+            --memory 512Mi \
+            --cpu 1 \
+            --timeout 60s
+
+      - name: Smoke test
+        run: |
+          web=$(gcloud run services describe devquiz-web --region "$REGION" --format='value(status.url)')
+          echo "web: $web"
+          for i in 1 2 3 4 5 6; do
+            body=$(curl -fsS --max-time 30 "$web/api/health" || true)
+            echo "attempt $i: $body"
+            if echo "$body" | grep -q '"db":"ok"'; then exit 0; fi
+            sleep 10
+          done
+          echo "Smoke test failed: /api/health did not report db ok" >&2
+          exit 1
