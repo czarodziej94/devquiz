@@ -1,0 +1,141 @@
+# DevQuiz (nazwa robocza) — specyfikacja
+
+Quiz a/b/c/d z wiedzy fullstack (start: ścieżka Python fullstack), z trybem nauki, trybem rankingowym i odblokowywaniem treści za punkty. Dokument jest źródłem prawdy dla zakresu i decyzji; zmiany decyzji zapisuj w sekcji 11.
+
+## 1. Cel i założenia
+
+- Produkt publiczny, docelowo sprzedawalny. Ruch ma pochodzić z krótkich filmików AI z ciekawostkami (scenariusz = pytanie + wyjaśnienie z banku).
+- Cel poboczny: nauka frontendu (React/Next.js/TypeScript) i prowadzenia projektu z Claude Code. Autor pisze kod sam, AI doradza i recenzuje.
+- Monetyzacja nierozstrzygnięta. Model danych nie może zamykać drogi do freemium ani B2B (patrz `users.plan`, `entitlements`).
+- Język: polski na start, schemat gotowy na kolejne (`locale`).
+- Nie używamy nazwy, grafiki, muzyki ani sformułowań z teleturnieju „Milionerzy”.
+
+## 2. Stack
+
+| Warstwa | Wybór | Odrzucone i dlaczego |
+|---|---|---|
+| Backend | FastAPI, SQLAlchemy 2 (async), Alembic, Pydantic v2 | Django: mniej nauki granicy API |
+| Baza | PostgreSQL | Redis do rankingu: zbędny do czasu pomiarów |
+| Frontend | Next.js (App Router), TypeScript | HTMX: nie uczy Reacta; samo Next.js fullstack: backend w TS |
+| Auth | OAuth Google + GitHub w FastAPI (Authlib), sesja w ciasteczku httpOnly | Auth.js: dwa źródła prawdy; JWT w localStorage: XSS |
+| Admin | SQLAdmin do etapu 4, własny panel w etapie 5 | Własny panel od razu: opóźnia MVP |
+| Hosting | GCP: Cloud Run (API i frontend), Cloud SQL | Vercel + Railway: dwie platformy; VPS: więcej utrzymania |
+
+Struktura repo: `backend/`, `frontend/`, `content/` (pytania w JSON), `scripts/`, `infra/`, `docker-compose.yml`.
+
+## 3. Architektura
+
+- Przeglądarka rozmawia tylko z Next.js. Next.js przekazuje `/api/*` do FastAPI (rewrites), więc ciasteczko sesji jest same-origin i nie ma CORS-u.
+- Silnik gry jest autorytatywny po stronie serwera: klient nie dostaje poprawnej odpowiedzi przed udzieleniem własnej, czas liczy serwer, koła ratunkowe wykonuje serwer.
+- Tryby gry to zestawy reguł (strategia) na wspólnym silniku: `LearningRules`, `LadderRules`. Różnią się doborem pytań, warunkiem końca, punktacją i kołami.
+- Ranking jest zapytaniem do Postgresa po `game_sessions` z indeksem.
+
+## 4. Mechanika gry
+
+### Tryb nauki
+- 10 pytań z wybranej kategorii, bez limitu czasu, błąd nie kończy sesji.
+- Po każdej odpowiedzi: poprawna opcja i wyjaśnienie.
+- Dostępny bez logowania (etap 2); zalogowanym zapisuje historię i zasila powtórki.
+- Nie daje żadnych punktów.
+
+### Tryb drabinki (rankingowy)
+- Wymaga logowania. 12 pytań o rosnącej trudności (1–5), z kategorii lub mieszane.
+- Limit czasu z pola `questions.time_limit_s` (30–60 s) plus 2 s tolerancji na sieć. Przekroczenie = błędna odpowiedź.
+- Błąd kończy grę. Progi gwarantowane po pytaniu 4 i 8. Można zrezygnować i zachować wynik.
+- Punkty za pytanie n: `100 * n` (pełna drabinka = 7800). Błąd: wynik spada do sumy z ostatniego progu.
+- Koła, każde raz na grę: 50/50 oraz zamiana pytania.
+- Pytania widziane przez gracza w ostatnich 30 dniach są losowane na końcu.
+
+### Dwa rodzaje punktów
+- **Wynik sezonowy**: najlepsza drabinka w miesiącu kalendarzowym. Podstawa rankingu; jest też tabela all-time (najlepsza gra w historii).
+- **Punkty trwałe**: suma wyników wszystkich drabinek, nigdy się nie zeruje. Służą do odblokowań.
+
+### Odblokowania
+- Podstawowe kategorie są otwarte dla wszystkich.
+- Za punkty trwałe: poziom „expert” w kategorii, moduły specjalne, w przyszłości nowe ścieżki językowe.
+- Każde uprawnienie to wiersz w `entitlements` ze źródłem (`points`, `purchase`, `promo`), więc zakup może później dawać to samo co gra.
+
+## 5. Model danych
+
+Wszystkie tabele mają `id` (UUID) i `created_at`.
+
+| Tabela | Kluczowe kolumny | Uwagi |
+|---|---|---|
+| `users` | `email`, `display_name` (unikalny, publiczny), `plan` (`free`), `is_admin`, `permanent_points`, `deleted_at` | `display_name` wybiera użytkownik, nie bierzemy imienia z OAuth |
+| `oauth_accounts` | `user_id`, `provider`, `provider_user_id` | unikalne (`provider`, `provider_user_id`) |
+| `tracks` | `slug`, `name` | np. `python-fullstack` |
+| `categories` | `track_id`, `slug`, `name`, `is_locked_by_default` | bazy danych, devops, frontend, AI, web development |
+| `questions` | `category_id`, `difficulty` (1–5), `correct_index` (0–3), `time_limit_s`, `status` (`draft`/`approved`/`retired`), `source` | `correct_index` odnosi się do kanonicznej kolejności opcji |
+| `question_translations` | `question_id`, `locale`, `body_md`, `options` (JSONB, 4 teksty markdown), `explanation_md` | unikalne (`question_id`, `locale`) |
+| `game_sessions` | `user_id` (null dla anonimów), `mode`, `category_id` (null = mieszane), `status` (`active`/`finished`/`abandoned`), `score`, `lifelines_used` (JSONB), `finished_at` | indeks (`mode`, `finished_at`, `score`) pod ranking |
+| `game_answers` | `session_id`, `position`, `question_id`, `option_order` (JSONB, permutacja), `served_at`, `answered_at`, `chosen_index`, `is_correct` | unikalne (`session_id`, `position`); wiersz powstaje w chwili wydania pytania |
+| `user_question_state` | `user_id`, `question_id`, `box` (1–5), `due_at` | Leitner: odstępy 1, 3, 7, 14, 30 dni |
+| `entitlements` | `user_id`, `resource_type`, `resource_id`, `source` | unikalne (`user_id`, `resource_type`, `resource_id`) |
+| `question_reports` | `question_id`, `user_id`, `reason`, `comment`, `status` | zgłoszenia błędów w pytaniach |
+
+Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answers.option_order`, klient odsyła indeks wyświetlony, serwer mapuje go na kanoniczny.
+
+## 6. API (prefiks `/api`)
+
+| Metoda i ścieżka | Opis |
+|---|---|
+| `GET /tracks`, `GET /tracks/{slug}/categories` | katalog, z flagą dostępu dla zalogowanego |
+| `POST /games` | start sesji: `mode`, `category_slug` |
+| `GET /games/{id}/question` | bieżące pytanie bez klucza; ponowne wywołanie zwraca to samo pytanie |
+| `POST /games/{id}/answer` | `chosen_index`; zwraca poprawność, poprawny indeks, wyjaśnienie, stan gry |
+| `POST /games/{id}/lifeline` | `type`: `fifty_fifty` lub `swap` |
+| `POST /games/{id}/resign` | koniec drabinki z zachowaniem wyniku |
+| `GET /leaderboard` | `scope` (`season`/`all_time`), `category_slug`, stronicowanie |
+| `GET /auth/{provider}/login`, `GET /auth/{provider}/callback`, `POST /auth/logout` | OAuth |
+| `GET /me`, `PATCH /me`, `DELETE /me` | profil, zmiana nicku, usunięcie konta |
+| `GET /me/stats`, `GET /me/reviews` | statystyki per kategoria, pytania do powtórki |
+| `POST /questions/{id}/report` | zgłoszenie błędu |
+| `/admin/*` | tylko `is_admin` |
+
+Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą pozycję zwraca pierwszy wynik). Sesja anonimowa jest identyfikowana losowym tokenem w ciasteczku.
+
+## 7. Bezpieczeństwo i prywatność
+
+- Odpowiedzi i czas waliduje wyłącznie serwer; `correct_index` nie pojawia się w żadnej odpowiedzi przed `POST /answer`.
+- OAuth: parametr `state`, konta łączone po e-mailu tylko gdy dostawca potwierdza weryfikację adresu.
+- Ciasteczko sesji: `HttpOnly`, `Secure`, `SameSite=Lax`; żądania modyfikujące sprawdzają nagłówek `Origin`.
+- Rate limiting na `/auth/*`, `POST /games`, `POST /answer`, `POST /report`.
+- Ranking: jedna aktywna drabinka na użytkownika, duża pula pytań, losowanie, sezony.
+- RODO: przechowujemy e-mail i identyfikator dostawcy; publiczny jest tylko `display_name`. `DELETE /me` anonimizuje konto i usuwa je z rankingu. Polityka prywatności przed publicznym startem.
+- Sekrety w Secret Manager, nigdy w repo.
+
+## 8. Bank pytań
+
+- Format źródłowy: pliki JSON w `content/`, importowane skryptem jako `draft`. Szczegóły i prompty w `QUESTION_PIPELINE.md`.
+- Treść w markdownie; kod w blokach z oznaczeniem języka. Frontend renderuje z kolorowaniem składni.
+- Do gry trafiają tylko pytania `approved`. Minimum przed startem drabinki: 60 zatwierdzonych pytań na kategorię, rozłożonych po trudnościach.
+
+## 9. Hosting (GCP)
+
+- Cloud Run: dwie usługi (`api`, `web`), `min-instances=0`, `max-instances` ograniczone (np. 2).
+- Cloud SQL for PostgreSQL, najmniejsza instancja, połączenie przez wbudowany konektor Cloud Run.
+- Region: jeden europejski dla wszystkiego (propozycja `europe-west1`; `europe-central2` jest bliżej, ale droższy i ma mniej funkcji — sprawdzić przed wyborem).
+- Bez Load Balancera. Własna domena: mapowanie domen Cloud Run albo Firebase Hosting przed usługą `web` — zweryfikować dostępność w wybranym regionie.
+- Artifact Registry na obrazy, Secret Manager na sekrety, wdrożenie z GitHub Actions.
+- Od pierwszego dnia alert budżetowy 10–20 USD. Alert tylko powiadamia, nie zatrzymuje wydatków.
+- Szacunek po wyczerpaniu kredytu startowego: ok. 10–15 USD/mies., głównie Cloud SQL (kwota do potwierdzenia w kalkulatorze GCP).
+
+## 10. Etapy
+
+Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.md`.
+
+1. **Szkielet**: repo, compose, CI, deploy na Cloud Run, strona Next.js pokazuje dane z API.
+2. **Sesja nauki bez logowania**: modele treści i gry, import pytań, tryb nauki z wyjaśnieniami, SQLAdmin.
+3. **Konta**: OAuth, `display_name`, historia gier, statystyki.
+4. **Drabinka i ranking**: reguły drabinki, limit czasu, koła, punkty sezonowe i trwałe, tabela wyników.
+5. **Nauka pogłębiona i treść**: powtórki Leitnera, zgłoszenia, własny panel admina, odblokowania.
+6. **Produkt**: rate limiting, RODO, monitoring, strona startowa pod ruch z filmików; potem płatności i angielski.
+
+## 11. Otwarte decyzje
+
+- Bonus punktowy za szybkość odpowiedzi w drabince (na razie brak).
+- Dzienny limit punktów trwałych przeciw nabijaniu na łatwych kategoriach.
+- Progi punktowe odblokowań.
+- Model monetyzacji.
+- Docelowa nazwa i domena.
+- System tłumaczeń interfejsu (pliki tłumaczeń); na etapie 1 napisy są wpisane na sztywno w kodzie.
