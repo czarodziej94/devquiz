@@ -13,6 +13,6 @@ async def check_db(session: AsyncSession) -> bool:
         async with asyncio.timeout(2):
             await session.execute(text("SELECT 1"))
         return True
-    except (SQLAlchemyError, TimeoutError):
+    except (SQLAlchemyError, OSError):
         logger.exception("Database health check failed")
         return False
