@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.admin import setup_admin
 from app.api_errors import register_error_handlers
 from app.config import get_settings
 from app.db import get_engine
@@ -23,3 +24,4 @@ app.include_router(health_router)
 app.include_router(catalog_router)
 app.include_router(games_router)
 register_error_handlers(app)
+setup_admin(app, get_engine(), get_settings())

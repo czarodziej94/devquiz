@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,6 +10,18 @@ class Settings(BaseSettings):
 
     database_url: str
     env: Literal["local", "test", "prod"] = "local"
+
+    # Admin panel (SQLAdmin) is mounted only when both are set; until accounts exist (stage 3).
+    admin_password: str | None = None
+    session_secret: str | None = None
+
+    @model_validator(mode="after")
+    def admin_settings_are_all_or_nothing(self) -> "Settings":
+        if (self.admin_password is None) != (self.session_secret is None):
+            raise ValueError("admin_password and session_secret must be set together")
+        if self.session_secret is not None and len(self.session_secret) < 32:
+            raise ValueError("session_secret must be at least 32 characters")
+        return self
 
     @field_validator("database_url")
     @classmethod

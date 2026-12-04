@@ -10,6 +10,8 @@ dependencies = [
     "asyncpg>=0.29",
     "alembic>=1.13",
     "pydantic-settings>=2.4",
+    "sqladmin>=0.32.0",
+    "itsdangerous>=2.2.0",
 ]
 
 [dependency-groups]
