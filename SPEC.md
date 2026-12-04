@@ -65,9 +65,9 @@ Wszystkie tabele mają `id` (UUID) i `created_at`.
 | `oauth_accounts` | `user_id`, `provider`, `provider_user_id` | unikalne (`provider`, `provider_user_id`) |
 | `tracks` | `slug`, `name` | np. `python-fullstack` |
 | `categories` | `track_id`, `slug`, `name`, `is_locked_by_default` | bazy danych, devops, frontend, AI, web development |
-| `questions` | `category_id`, `difficulty` (1–5), `correct_index` (0–3), `time_limit_s`, `status` (`draft`/`approved`/`retired`), `source` | `correct_index` odnosi się do kanonicznej kolejności opcji |
+| `questions` | `category_id`, `external_id` (unikalny), `difficulty` (1–5), `correct_index` (0–3), `time_limit_s`, `status` (`draft`/`approved`/`retired`), `source` (`ai`/`manual`), `source_url` | `correct_index` odnosi się do kanonicznej kolejności opcji |
 | `question_translations` | `question_id`, `locale`, `body_md`, `options` (JSONB, 4 teksty markdown), `explanation_md` | unikalne (`question_id`, `locale`) |
-| `game_sessions` | `user_id` (null dla anonimów), `mode`, `category_id` (null = mieszane), `status` (`active`/`finished`/`abandoned`), `score`, `lifelines_used` (JSONB), `finished_at` | indeks (`mode`, `finished_at`, `score`) pod ranking |
+| `game_sessions` | `user_id` (null dla anonimów), `owner_token_hash` (SHA-256 tokenu z ciasteczka; dla anonimów), `mode`, `category_id` (null = mieszane), `status` (`active`/`finished`/`abandoned`), `score`, `lifelines_used` (JSONB), `finished_at` | indeks (`mode`, `finished_at`, `score`) pod ranking |
 | `game_answers` | `session_id`, `position`, `question_id`, `option_order` (JSONB, permutacja), `served_at`, `answered_at`, `chosen_index`, `is_correct` | unikalne (`session_id`, `position`); wiersz powstaje w chwili wydania pytania |
 | `user_question_state` | `user_id`, `question_id`, `box` (1–5), `due_at` | Leitner: odstępy 1, 3, 7, 14, 30 dni |
 | `entitlements` | `user_id`, `resource_type`, `resource_id`, `source` | unikalne (`user_id`, `resource_type`, `resource_id`) |
@@ -80,9 +80,10 @@ Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answ
 | Metoda i ścieżka | Opis |
 |---|---|
 | `GET /tracks`, `GET /tracks/{slug}/categories` | katalog, z flagą dostępu dla zalogowanego |
-| `POST /games` | start sesji: `mode`, `category_slug` |
+| `POST /games` | start sesji: `mode`, `track_slug`, `category_slug` (slug kategorii jest unikalny tylko w ścieżce) |
+| `GET /games/{id}` | stan sesji: status, liczba odpowiedzi i poprawnych (ekran wyniku); `score` tylko w drabince |
 | `GET /games/{id}/question` | bieżące pytanie bez klucza; ponowne wywołanie zwraca to samo pytanie |
-| `POST /games/{id}/answer` | `chosen_index`; zwraca poprawność, poprawny indeks, wyjaśnienie, stan gry |
+| `POST /games/{id}/answer` | `position` i `chosen_index` (indeks wyświetlony); zwraca poprawność, poprawny indeks, wyjaśnienie, stan gry |
 | `POST /games/{id}/lifeline` | `type`: `fifty_fifty` lub `swap` |
 | `POST /games/{id}/resign` | koniec drabinki z zachowaniem wyniku |
 | `GET /leaderboard` | `scope` (`season`/`all_time`), `category_slug`, stronicowanie |
@@ -90,9 +91,9 @@ Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answ
 | `GET /me`, `PATCH /me`, `DELETE /me` | profil, zmiana nicku, usunięcie konta |
 | `GET /me/stats`, `GET /me/reviews` | statystyki per kategoria, pytania do powtórki |
 | `POST /questions/{id}/report` | zgłoszenie błędu |
-| `/admin/*` | tylko `is_admin` |
+| `/admin/*` | tylko `is_admin` (etap 2: SQLAdmin pod `/api/sqladmin`, hasło z `ADMIN_PASSWORD`) |
 
-Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą pozycję zwraca pierwszy wynik). Sesja anonimowa jest identyfikowana losowym tokenem w ciasteczku.
+Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `position` zwraca pierwszy wynik; `position` w żądaniu chroni przed odpowiedzią na następne pytanie przy ponowieniu). Sesja anonimowa jest identyfikowana losowym tokenem w ciasteczku.
 
 ## 7. Bezpieczeństwo i prywatność
 
@@ -131,6 +132,14 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą pozycję
 - Obrazy są budowane na runnerze GitHuba (`linux/amd64`), nie lokalnie (Mac ARM).
 - Node 24 w obrazach i CI (wymóg `@types/node` dla Vitest 5); Next.js 16 z włączonym `cacheComponents`, więc dane na żądanie (np. health) są czytane w `<Suspense>` po `connection()`.
 - Lokalnie: `docker-compose` uruchamiany przez Podmana (`podman compose`). Healthcheck musi używać `CMD-SHELL`, bo Podman rozbija argumenty `CMD` po spacjach.
+
+### Ustalenia z etapu 2
+
+- Anonimowy właściciel sesji: losowy token w ciasteczku (`HttpOnly`, `SameSite=Lax`), w bazie tylko jego hash (`game_sessions.owner_token_hash`). Cudza lub nieznana sesja daje 404.
+- `POST /answer` przyjmuje `position`; odpowiedź na pozycję inną niż bieżąca jest odrzucana, a na już odpowiedzianą zwraca pierwszy wynik.
+- Silnik gry ma I/O i transakcję (blokada wiersza sesji), reguły (`GameRules`) są czyste i dostają pytania przez `QuestionPool`. `LadderRules` ma wejść bez zmian w silniku; największe ryzyko to zapis stanu kół (plan: `lifelines_used` JSONB po `position`).
+- Import z `content/` tworzy pytania jako `draft`, aktualizuje po `external_id` tylko pytania `draft`; pytań `approved` nie nadpisuje (ręczne poprawki w adminie mają pierwszeństwo), tylko raportuje różnice.
+- SQLAdmin (pod `/api/sqladmin`, bo Next.js przekazuje do API tylko `/api/*`) pozwala tworzyć i edytować pytania z tłumaczeniami oraz zmieniać status. Sekrety: `ADMIN_PASSWORD`, `SESSION_SECRET`.
 
 ## 10. Etapy
 
