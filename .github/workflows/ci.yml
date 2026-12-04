@@ -45,6 +45,10 @@ jobs:
       - name: Apply migrations to a real database
         run: uv run alembic upgrade head
       - run: uv run pytest
+      - name: OpenAPI schema is up to date
+        run: |
+          uv run python -m app.cli.export_openapi
+          git diff --exit-code -- ../frontend/lib/api/openapi.json
 
   frontend:
     runs-on: ubuntu-latest
@@ -59,6 +63,10 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - name: Generated API types are up to date
+        run: |
+          npm run gen:api
+          git diff --exit-code -- lib/api/schema.d.ts
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

@@ -1,0 +1,8 @@
+import type { components } from "./schema";
+
+// Friendly aliases for generated schema types; never hand-write API shapes.
+export type Category = components["schemas"]["CategoryOut"];
+export type Track = components["schemas"]["TrackOut"];
+export type GameState = components["schemas"]["GameStateOut"];
+export type Question = components["schemas"]["QuestionOut"];
+export type AnswerResult = components["schemas"]["AnswerOut"];

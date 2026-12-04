@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { fetchHealth } from "@/lib/health";
@@ -20,6 +21,9 @@ export default function Home() {
   return (
     <main>
       <h1>DevQuiz</h1>
+      <p>
+        <Link href="/learn">Zacznij tryb nauki</Link>
+      </p>
       <Suspense fallback={<p>Sprawdzanie API…</p>}>
         <HealthStatus />
       </Suspense>

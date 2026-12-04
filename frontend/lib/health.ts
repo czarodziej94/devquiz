@@ -1,8 +1,6 @@
-// Local type mirroring backend HealthResponse; replaced by the generated OpenAPI type in stage 2.
-export type Health = {
-  status: "ok";
-  db: "ok" | "error";
-};
+import type { components } from "@/lib/api/schema";
+
+export type Health = components["schemas"]["HealthResponse"];
 
 export async function fetchHealth(): Promise<Health | null> {
   // Read at request time (server-only variable, no NEXT_PUBLIC_ prefix).

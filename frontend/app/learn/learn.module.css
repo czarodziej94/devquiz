@@ -1,0 +1,4 @@
+.list { list-style: none; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); margin: 1rem 0; }
+.card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; border: 1px solid #8884; border-radius: 8px; }
+.button { padding: 0.55rem 1.1rem; border-radius: 6px; border: 0; background: #2563eb; color: #fff; font: inherit; cursor: pointer; }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
