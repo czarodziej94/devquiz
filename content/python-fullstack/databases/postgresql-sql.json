@@ -1,0 +1,679 @@
+{
+  "track": "python-fullstack",
+  "category": "databases",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "db-0001",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Które słowo kluczowe usuwa duplikaty z wyniku zapytania `SELECT`?",
+      "options": [
+        "SELECT UNIQUE",
+        "SELECT DIFFERENT",
+        "SELECT DISTINCT",
+        "SELECT SINGLE"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`DISTINCT` usuwa zduplikowane wiersze z wyniku. `UNIQUE` brzmi podobnie, ale jest ograniczeniem w definicji tabeli, a nie modyfikatorem `SELECT`.",
+      "source_url": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "video_hook": "Jedno słowo, które potrafi zmienić wynik zapytania nie do poznania."
+    },
+    {
+      "external_id": "db-0002",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co gwarantuje ograniczenie `PRIMARY KEY` na kolumnie?",
+      "options": [
+        "Unikalność wartości i brak wartości NULL",
+        "Tylko unikalność; NULL jest dozwolony",
+        "Automatyczną numerację kolejnych wierszy",
+        "Że kolumna ma typ całkowitoliczbowy"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`PRIMARY KEY` to połączenie `UNIQUE` i `NOT NULL`. Numeracja wymaga osobnego mechanizmu (np. `IDENTITY`), a typ klucza może być dowolny, np. UUID.",
+      "source_url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "video_hook": "Klucz główny to nie to samo co autoincrement. Wiesz, czym się różnią?"
+    },
+    {
+      "external_id": "db-0003",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Który rodzaj złączenia zwraca wszystkie wiersze z lewej tabeli, także gdy nie mają dopasowania w prawej?",
+      "options": [
+        "INNER JOIN",
+        "CROSS JOIN",
+        "NATURAL JOIN",
+        "LEFT JOIN"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`LEFT JOIN` zachowuje każdy wiersz lewej tabeli, a brakujące kolumny prawej wypełnia wartościami NULL. `INNER JOIN` zwraca tylko pary z dopasowaniem.",
+      "source_url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "video_hook": "Dlaczego twoje zapytanie gubi wiersze, a po zmianie jednego słowa wszystko wraca?"
+    },
+    {
+      "external_id": "db-0004",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Którą klauzulą filtrujemy wyniki po agregacji, np. grupy mające więcej niż 5 wierszy?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "FILTER BY",
+        "GROUP WHERE"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`WHERE` działa na pojedyncze wiersze przed grupowaniem, więc nie widzi wyniku `COUNT(*)`. `HAVING` filtruje już utworzone grupy.",
+      "source_url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "video_hook": "WHERE i HAVING filtrują dane, ale w zupełnie innym momencie."
+    },
+    {
+      "external_id": "db-0005",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Która właściwość ACID oznacza, że transakcja wykona się w całości albo wcale?",
+      "options": [
+        "Consistency (spójność)",
+        "Isolation (izolacja)",
+        "Atomicity (atomowość)",
+        "Durability (trwałość)"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Atomowość oznacza „wszystko albo nic”: błąd w środku transakcji cofa wszystkie jej zmiany. Trwałość dotyczy tego, że zatwierdzone dane przetrwają awarię.",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "video_hook": "Przelew pieniędzy, który zabiera środki, ale ich nie dodaje. Jak baza temu zapobiega?"
+    },
+    {
+      "external_id": "db-0006",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy indeks w bazie danych?",
+      "options": [
+        "Przyspiesza wyszukiwanie wierszy kosztem miejsca i wolniejszych zapisów",
+        "Gwarantuje unikalność każdej kolumny w tabeli",
+        "Przechowuje kopię zapasową danych tabeli",
+        "Zmienia fizyczną kolejność kolumn w tabeli"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Indeks to dodatkowa struktura danych, która przyspiesza odczyty, ale musi być aktualizowana przy każdym zapisie. Unikalność to osobne ograniczenie, choć bywa realizowane indeksem.",
+      "source_url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+      "video_hook": "Dodanie jednej linii potrafi przyspieszyć zapytanie 1000 razy. Jakiej?"
+    },
+    {
+      "external_id": "db-0007",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co zapewnia ograniczenie `FOREIGN KEY`?",
+      "options": [
+        "Że wartość jest unikalna w obu tabelach",
+        "Że tabele są automatycznie łączone w każdym zapytaniu",
+        "Że usunięcie wiersza zawsze usuwa powiązane wiersze",
+        "Że wartość wskazuje na istniejący wiersz w tabeli docelowej (albo jest NULL)"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Klucz obcy pilnuje integralności referencyjnej. Usuwanie kaskadowe działa tylko po jawnym wskazaniu `ON DELETE CASCADE`, a złączenia trzeba pisać samemu.",
+      "source_url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "video_hook": "Baza, która nie pozwala zapisać zamówienia nieistniejącego klienta. Jak to robi?"
+    },
+    {
+      "external_id": "db-0008",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co zwraca `SELECT COUNT(*) FROM t`?",
+      "options": [
+        "Liczbę kolumn w tabeli",
+        "Liczbę wszystkich wierszy tabeli, także tych z wartościami NULL",
+        "Liczbę wierszy z niepustą wartością w pierwszej kolumnie",
+        "Liczbę unikalnych wierszy"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`COUNT(*)` liczy wiersze, niezależnie od ich zawartości. Dopiero `COUNT(kolumna)` pomija NULL, a unikalne wartości daje `COUNT(DISTINCT ...)`.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "video_hook": "COUNT(*) i COUNT(kolumna) to nie to samo. Zgadniesz, kiedy różnią się wynikiem?"
+    },
+    {
+      "external_id": "db-0009",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jaki wynik zwraca `SELECT NULL = NULL`?",
+      "options": [
+        "true",
+        "false",
+        "NULL",
+        "Błąd wykonania"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Porównanie z NULL daje NULL (wartość nieznana), nie `true` ani `false`. Do sprawdzania pustych wartości służy `IS NULL` albo `IS NOT DISTINCT FROM`.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "video_hook": "NULL nie jest równy samemu sobie. Dlaczego?"
+    },
+    {
+      "external_id": "db-0010",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Który poziom izolacji transakcji w PostgreSQL jest domyślny?",
+      "options": [
+        "Read Committed",
+        "Read Uncommitted",
+        "Repeatable Read",
+        "Serializable"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Domyślny jest Read Committed: każde zapytanie widzi dane zatwierdzone przed jego rozpoczęciem. Dwa kolejne zapytania w jednej transakcji mogą więc zobaczyć różne dane.",
+      "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "video_hook": "Dwa zapytania w jednej transakcji mogą zobaczyć różne dane. Wiesz dlaczego?"
+    },
+    {
+      "external_id": "db-0011",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Czym różni się `UNION ALL` od `UNION`?",
+      "options": [
+        "`UNION ALL` usuwa duplikaty, a `UNION` je zachowuje",
+        "`UNION ALL` wymaga takich samych nazw kolumn, a `UNION` nie",
+        "`UNION ALL` łączy tylko dwa zapytania, a `UNION` dowolną liczbę",
+        "`UNION ALL` nie usuwa duplikatów, więc zwykle działa szybciej"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`UNION` musi dodatkowo wyeliminować duplikaty, co kosztuje sortowanie lub haszowanie. Jeśli duplikaty nie przeszkadzają albo ich nie ma, `UNION ALL` jest tańszy.",
+      "source_url": "https://www.postgresql.org/docs/current/queries-union.html",
+      "video_hook": "Jedno słowo więcej w zapytaniu i działa szybciej. Które?"
+    },
+    {
+      "external_id": "db-0012",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co stanie się z wierszami podrzędnymi po usunięciu wiersza nadrzędnego, gdy klucz obcy ma `ON DELETE CASCADE`?",
+      "options": [
+        "Ich klucz obcy zostanie ustawiony na NULL",
+        "Zostaną automatycznie usunięte",
+        "Usunięcie zostanie zablokowane błędem",
+        "Zostaną przeniesione do osobnej tabeli archiwalnej"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`CASCADE` usuwa wiersze zależne razem z nadrzędnym. Ustawienie NULL to osobna akcja (`SET NULL`), a blokadę daje domyślne `NO ACTION` lub `RESTRICT`.",
+      "source_url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "video_hook": "Usuwasz jednego użytkownika, a znikają jego zamówienia. Zamierzone czy pułapka?"
+    },
+    {
+      "external_id": "db-0013",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Która wartość pasuje do wzorca `LIKE 'ab%'`?",
+      "options": [
+        "cab",
+        "a",
+        "abcdef",
+        "xab"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Wzorzec wymaga, żeby tekst zaczynał się od `ab`, a `%` zastępuje dowolny ciąg znaków, także pusty. `cab` zawiera `ab`, ale nie na początku.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-matching.html",
+      "video_hook": "Prosty wzorzec LIKE potrafi zadecydować, czy indeks zadziała."
+    },
+    {
+      "external_id": "db-0014",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co robi polecenie `ROLLBACK` bez dodatkowych argumentów?",
+      "options": [
+        "Cofa wszystkie zmiany wykonane w bieżącej transakcji",
+        "Zatwierdza zmiany i zamyka transakcję",
+        "Cofa tylko ostatnie polecenie SQL",
+        "Odtwarza bazę z kopii zapasowej"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`ROLLBACK` przerywa transakcję i odrzuca wszystko, co w niej zrobiono. Cofnięcie tylko części wymaga `SAVEPOINT` i `ROLLBACK TO`.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-rollback.html",
+      "video_hook": "Pomyłka na produkcji, ale na szczęście byłeś w transakcji. Co dalej?"
+    },
+    {
+      "external_id": "db-0015",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jaki jest główny cel normalizacji schematu bazy danych?",
+      "options": [
+        "Przyspieszenie każdego zapytania SELECT",
+        "Zmniejszenie liczby tabel do jednej",
+        "Szyfrowanie danych w tabelach",
+        "Ograniczenie redundancji i anomalii przy aktualizacji danych"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Normalizacja rozdziela dane tak, by każdy fakt był zapisany w jednym miejscu. Często spowalnia odczyty przez dodatkowe złączenia, dlatego bywa świadomie łamana (denormalizacja).",
+      "source_url": "",
+      "video_hook": "Ten sam adres klienta w pięciu tabelach. Co może pójść nie tak?"
+    },
+    {
+      "external_id": "db-0016",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jak najskuteczniej chronić aplikację przed SQL injection?",
+      "options": [
+        "Ręcznie podwajać apostrofy w każdym wejściu",
+        "Przekazywać dane przez zapytania parametryzowane (bound parameters)",
+        "Ukrywać komunikaty błędów bazy",
+        "Ograniczać długość pól formularza"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Przy parametrach dane nigdy nie są interpretowane jako kod SQL, bo sterownik wysyła je osobno od zapytania. Ręczne escapowanie łatwo pominąć, a ukrywanie błędów nie usuwa podatności.",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "video_hook": "Jeden apostrof w polu loginu i baza oddaje wszystkie hasła."
+    },
+    {
+      "external_id": "db-0017",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co zwróci `COUNT(kolumna)`, jeśli część wartości w tej kolumnie to NULL?",
+      "options": [
+        "Liczbę wszystkich wierszy, tak jak `COUNT(*)`",
+        "NULL, jeśli choć jedna wartość jest NULL",
+        "Liczbę wierszy, w których kolumna nie jest NULL",
+        "Liczbę unikalnych wartości"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Funkcje agregujące z argumentem pomijają NULL. Dlatego `COUNT(kolumna)` bywa mniejszy niż `COUNT(*)`.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "video_hook": "Dwa COUNT-y na tej samej tabeli i dwa różne wyniki. Skąd różnica?"
+    },
+    {
+      "external_id": "db-0018",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co robi `INSERT ... ON CONFLICT (id) DO NOTHING`?",
+      "options": [
+        "Pomija wstawienie wiersza, jeśli narusza unikalność `id`, bez zgłaszania błędu",
+        "Zastępuje istniejący wiersz nowymi wartościami",
+        "Cofa całą transakcję przy konflikcie",
+        "Wstawia wiersz z nowym, wolnym `id`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Konflikt jest po cichu ignorowany, a reszta transakcji działa dalej. Zastąpienie wartości wymaga `DO UPDATE`.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "video_hook": "Wstaw, jeśli nie istnieje. Jak zrobić to w jednej, bezpiecznej instrukcji?"
+    },
+    {
+      "external_id": "db-0019",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Tabela `t` ma kolumnę `x` z wartościami 1, 2, NULL, 3. Co zwróci zapytanie?\n\n```sql\nSELECT COUNT(*), COUNT(x), SUM(x) FROM t;\n```",
+      "options": [
+        "4, 4, 6",
+        "3, 3, NULL",
+        "4, 3, NULL",
+        "4, 3, 6"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`COUNT(*)` liczy wszystkie 4 wiersze, `COUNT(x)` pomija NULL (3), a `SUM` także ignoruje NULL i daje 1+2+3=6. `SUM` zwraca NULL dopiero wtedy, gdy nie ma żadnej wartości innej niż NULL.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "video_hook": "Trzy agregaty, trzy różne wyniki z tych samych czterech wierszy."
+    },
+    {
+      "external_id": "db-0020",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Tabela `t` zawiera wiersze z `x` równym 1, 2 i 3. Ile wierszy zwróci zapytanie?\n\n```sql\nSELECT * FROM t WHERE x NOT IN (1, NULL);\n```",
+      "options": [
+        "2 wiersze (x = 2 i x = 3)",
+        "0 wierszy",
+        "1 wiersz",
+        "Błąd wykonania"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`x NOT IN (1, NULL)` rozwija się do `x <> 1 AND x <> NULL`. Drugi warunek zawsze daje NULL, więc całość nigdy nie jest prawdą. Z tego powodu `NOT IN` z podzapytaniem, które może zwrócić NULL, bywa źródłem trudnych błędów.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-subquery.html",
+      "video_hook": "NOT IN potrafi zwrócić zero wierszy, choć dane na pewno pasują. Jedna wartość NULL i po zabawie."
+    },
+    {
+      "external_id": "db-0021",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różni się `EXPLAIN ANALYZE` od samego `EXPLAIN`?",
+      "options": [
+        "`ANALYZE` tylko odświeża statystyki tabeli, bez planu",
+        "`ANALYZE` pokazuje ten sam plan, ale w formacie JSON",
+        "`ANALYZE` faktycznie wykonuje zapytanie i podaje rzeczywiste czasy oraz liczby wierszy",
+        "`ANALYZE` wykonuje zapytanie w osobnej transakcji, którą zawsze cofa"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Samo `EXPLAIN` pokazuje plan szacowany. `EXPLAIN ANALYZE` uruchamia zapytanie naprawdę, więc `UPDATE` czy `DELETE` zmienią dane, dlatego warto je opakować w transakcję i cofnąć.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-explain.html",
+      "video_hook": "Sprawdzasz plan zapytania DELETE i nagle znikają dane. Co się stało?"
+    },
+    {
+      "external_id": "db-0022",
+      "difficulty": 3,
+      "time_limit_s": 30,
+      "body_md": "W Read Committed dwa kolejne `SELECT` w jednej transakcji zwracają różne wartości tego samego wiersza, bo inna transakcja go zatwierdziła między nimi. Jak nazywa się to zjawisko?",
+      "options": [
+        "Non-repeatable read",
+        "Dirty read",
+        "Phantom read",
+        "Lost update"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Dirty read to odczyt niezatwierdzonych danych, czego PostgreSQL nigdy nie dopuszcza. Phantom read dotyczy pojawienia się nowych wierszy spełniających warunek, a nie zmiany odczytanego wiersza.",
+      "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "video_hook": "Odczytujesz saldo dwa razy w jednej transakcji i dostajesz dwie różne wartości."
+    },
+    {
+      "external_id": "db-0023",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co jest błędem w tym zapytaniu w PostgreSQL?\n\n```sql\nSELECT dept, name, COUNT(*) FROM emp GROUP BY dept;\n```",
+      "options": [
+        "`COUNT(*)` nie może być używane z `GROUP BY`",
+        "Brakuje klauzuli `HAVING`",
+        "Nazwa kolumny `dept` musi być w cudzysłowie",
+        "Kolumna `name` nie występuje w `GROUP BY` ani w funkcji agregującej"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Dla każdej grupy `dept` istnieje wiele różnych `name`, więc baza nie wie, którą wartość pokazać. Trzeba dodać kolumnę do `GROUP BY` albo zastosować agregat, np. `MIN(name)`.",
+      "source_url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "video_hook": "Które imię ma pokazać baza dla całego działu? Zapytanie nie wie."
+    },
+    {
+      "external_id": "db-0024",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Jak zachowuje się to zapytanie?\n\n```sql\nSELECT * FROM a\nLEFT JOIN b ON a.id = b.a_id\nWHERE b.status = 'ok';\n```",
+      "options": [
+        "Jak `LEFT JOIN`, nadal zwraca wszystkie wiersze z `a`",
+        "Jak `INNER JOIN`, bo warunek w `WHERE` odrzuca wiersze z NULL po stronie `b`",
+        "Jak `CROSS JOIN`",
+        "Jak `FULL OUTER JOIN`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Wiersze bez dopasowania mają `b.status = NULL`, a `NULL = 'ok'` nie jest prawdą, więc `WHERE` je usuwa. Aby zachować `LEFT JOIN`, warunek na `b` należy przenieść do klauzuli `ON`.",
+      "source_url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "video_hook": "LEFT JOIN, który po cichu zamienia się w INNER JOIN. Jedna linijka robi różnicę."
+    },
+    {
+      "external_id": "db-0025",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Po błędzie w środku transakcji w PostgreSQL (bez `SAVEPOINT`) kolejne polecenia w tej transakcji:",
+      "options": [
+        "wykonują się normalnie, a błędne polecenie jest pomijane",
+        "wykonują się, a `COMMIT` zapisze tylko poprawne polecenia",
+        "są odrzucane aż do `ROLLBACK`, bo transakcja jest przerwana",
+        "powodują automatyczne zatwierdzenie dotychczasowych zmian"
+      ],
+      "correct_index": 2,
+      "explanation_md": "PostgreSQL zgłasza „current transaction is aborted, commands ignored until end of transaction block”. Częściowe odzyskanie umożliwia dopiero `ROLLBACK TO SAVEPOINT`.",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "video_hook": "Jeden błąd i cała transakcja przestaje przyjmować polecenia."
+    },
+    {
+      "external_id": "db-0026",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Wyniki graczy to 90, 90 i 80. Jakie wartości zwróci `RANK() OVER (ORDER BY score DESC)`?",
+      "options": [
+        "1, 1, 3",
+        "1, 2, 3",
+        "1, 1, 2",
+        "1, 1, 1"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`RANK()` nadaje remisom ten sam numer i zostawia lukę po nich, więc po dwóch „jedynkach” jest trójka. Wariant bez luk (1, 1, 2) daje `DENSE_RANK()`.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-window.html",
+      "video_hook": "Dwóch graczy na pierwszym miejscu. Kto jest trzeci, a kto drugi?"
+    },
+    {
+      "external_id": "db-0027",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego zwykły indeks na `email` nie przyspieszy zapytania `WHERE lower(email) = 'a@b.pl'`?",
+      "options": [
+        "`lower()` zawsze wymusza skan sekwencyjny",
+        "Indeksy B-tree nie obsługują typu `text`",
+        "Porównanie niezależne od wielkości liter jest niemożliwe z indeksem",
+        "Indeks zawiera wartości kolumny, a nie wynik `lower()`, więc potrzebny jest indeks funkcyjny"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Planista może użyć indeksu tylko dla wyrażenia, na którym został zbudowany. Rozwiązaniem jest `CREATE INDEX ON t (lower(email))`.",
+      "source_url": "https://www.postgresql.org/docs/current/indexes-expressional.html",
+      "video_hook": "Masz indeks na kolumnie, a zapytanie i tak skanuje całą tabelę. Dlaczego?"
+    },
+    {
+      "external_id": "db-0028",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Skąd bierze się problem „N+1” w aplikacji używającej ORM?",
+      "options": [
+        "Z braku indeksu na kluczu głównym",
+        "Z pobrania listy N rekordów, a potem osobnego zapytania o powiązane dane dla każdego z nich",
+        "Z użycia zbyt wysokiego poziomu izolacji transakcji",
+        "Z buforowania wyników zapytań w aplikacji"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Zamiast jednego zapytania ze złączeniem powstaje 1 zapytanie o listę i N zapytań o szczegóły. Rozwiązaniem jest eager loading albo jawne złączenie.",
+      "source_url": "",
+      "video_hook": "Strona ładuje się 3 sekundy, a w logach 200 prawie identycznych zapytań."
+    },
+    {
+      "external_id": "db-0029",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego paginacja `OFFSET 100000 LIMIT 20` jest wolna na dużej tabeli?",
+      "options": [
+        "`OFFSET` wyłącza użycie indeksów",
+        "`LIMIT` blokuje tabelę na czas zapytania",
+        "Baza musi odczytać i odrzucić 100000 wierszy, zanim zwróci właściwe 20",
+        "Wynik jest za każdym razem sortowany ponownie w aplikacji"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Przesunięcie nie przeskakuje do pozycji, tylko przetwarza i pomija wiersze. Szybsza jest paginacja kluczem (`WHERE id > ostatni_id ORDER BY id LIMIT 20`).",
+      "source_url": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "video_hook": "Pierwsza strona wyników ładuje się natychmiast, a tysięczna minutę."
+    },
+    {
+      "external_id": "db-0030",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co robi `SELECT ... FOR UPDATE`?",
+      "options": [
+        "Blokuje wybrane wiersze do końca transakcji, więc inne transakcje nie mogą ich zmienić",
+        "Aktualizuje wiersze natychmiast po odczycie",
+        "Blokuje całą tabelę także dla odczytów",
+        "Tworzy kopię wierszy do późniejszej edycji"
+      ],
+      "correct_index": 0,
+      "explanation_md": "To blokada wierszy na poziomie wiersza, a zwykłe `SELECT` nadal je odczytają. Zwalnia się ją przy `COMMIT` lub `ROLLBACK`. Wzorzec służy np. do bezpiecznego odczytu i zmiany salda.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-select.html",
+      "video_hook": "Dwa równoległe żądania odejmują to samo saldo. Jak zapobiec zgubionej aktualizacji?"
+    },
+    {
+      "external_id": "db-0031",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dwie transakcje aktualizują wiersze A i B w odwrotnej kolejności i czekają na siebie nawzajem. Co zrobi PostgreSQL?",
+      "options": [
+        "Zawiesi obie transakcje bezterminowo",
+        "Wykona je po kolei i obie zakończy sukcesem",
+        "Cofnie obie transakcje i zablokuje tabele",
+        "Wykryje deadlock i przerwie jedną z transakcji z błędem"
+      ],
+      "correct_index": 3,
+      "explanation_md": "PostgreSQL okresowo wykrywa cykle oczekiwania i przerywa jedną z uczestniczących transakcji. Aplikacja powinna ją powtórzyć. Zapobiega się temu stałą kolejnością blokowania wierszy.",
+      "source_url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "video_hook": "Dwa przelewy w przeciwne strony i oba stoją. Który przegra?"
+    },
+    {
+      "external_id": "db-0032",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy `autovacuum` w PostgreSQL?",
+      "options": [
+        "Do defragmentacji plików i sortowania wierszy według klucza głównego",
+        "Do odzyskiwania miejsca po martwych wersjach wierszy powstałych przez `UPDATE` i `DELETE`",
+        "Do czyszczenia logów WAL po każdym `COMMIT`",
+        "Do usuwania nieużywanych indeksów"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Przy MVCC stare wersje wierszy nie znikają od razu. `VACUUM` oznacza ich miejsce jako wolne do ponownego użycia, a `autovacuum` robi to automatycznie w tle.",
+      "source_url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+      "video_hook": "Usunąłeś połowę tabeli, a plik na dysku wcale nie zmalał."
+    },
+    {
+      "external_id": "db-0033",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czy w PostgreSQL można wstawić wiele wierszy z wartością NULL do kolumny z ograniczeniem `UNIQUE` (domyślne ustawienia)?",
+      "options": [
+        "Nie, dozwolony jest co najwyżej jeden NULL",
+        "Tak, ale tylko jeśli kolumna ma wartość domyślną",
+        "Tak, bo NULL nie jest uznawany za równy innym NULL",
+        "Nie, `UNIQUE` wymaga `NOT NULL`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Zgodnie ze standardem dwa NULL są traktowane jako różne, więc ograniczenie ich nie łączy. Zachowanie można zmienić opcją `NULLS NOT DISTINCT` (od PostgreSQL 15).",
+      "source_url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "video_hook": "UNIQUE, które pozwala na milion takich samych wartości. Zgadniesz, jakich?"
+    },
+    {
+      "external_id": "db-0034",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Plan zapytania pokazuje `Seq Scan` na tabeli z kilkudziesięcioma wierszami, choć indeks istnieje. Co jest najbardziej prawdopodobną przyczyną?",
+      "options": [
+        "Planista uznał skan sekwencyjny za tańszy niż użycie indeksu przy tak małej tabeli",
+        "Indeks jest uszkodzony i trzeba go odbudować",
+        "PostgreSQL ignoruje indeksy, dopóki nie wywołamy `ANALYZE` ręcznie",
+        "Indeksy działają tylko na tabelach z kluczem głównym"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Przy małych tabelach przeczytanie wszystkiego jest tańsze niż skakanie po indeksie. To decyzja oparta na szacunku kosztów, a nie błąd.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-explain.html",
+      "video_hook": "Masz indeks, a baza go ignoruje. I dobrze robi."
+    },
+    {
+      "external_id": "db-0035",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Jak PostgreSQL realizuje MVCC przy `UPDATE`?",
+      "options": [
+        "Nadpisuje wiersz w miejscu i trzyma starą wersję w segmencie undo",
+        "Blokuje wiersz do odczytu aż do `COMMIT`",
+        "Kopiuje całą tabelę na czas transakcji",
+        "Tworzy nową wersję wiersza, a starą zostawia do czasu `VACUUM`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Każdy `UPDATE` to w praktyce wstawienie nowej wersji i oznaczenie starej jako nieaktualnej. Dzięki temu czytelnicy nie blokują piszących, ale potrzebne jest sprzątanie. Segmenty undo to podejście m.in. Oracle i InnoDB.",
+      "source_url": "https://www.postgresql.org/docs/current/mvcc-intro.html",
+      "video_hook": "Czytelnicy nie blokują piszących. Za jaką cenę?"
+    },
+    {
+      "external_id": "db-0036",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy `FOR UPDATE SKIP LOCKED`?",
+      "options": [
+        "Do czekania na zwolnienie blokady maksymalnie 1 sekundę",
+        "Do pomijania wierszy zablokowanych przez inne transakcje, np. w kolejce zadań",
+        "Do odblokowywania wierszy zajętych przez inne sesje",
+        "Do pomijania wierszy, do których brakuje uprawnień"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Dzięki temu wielu workerów może pobierać różne zadania z jednej tabeli bez wzajemnego czekania. Czekanie ograniczone czasem to `lock_timeout`, a natychmiastowy błąd daje `NOWAIT`.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-select.html",
+      "video_hook": "Kolejka zadań w samej bazie, bez Redisa i bez wyścigów."
+    },
+    {
+      "external_id": "db-0037",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego zwykły indeks B-tree zazwyczaj nie pomaga w `WHERE name LIKE '%abc'`?",
+      "options": [
+        "B-tree nie obsługuje typu `text`",
+        "`LIKE` zawsze wymusza skan sekwencyjny niezależnie od wzorca",
+        "Wzorzec zaczyna się symbolem wieloznacznym, więc nie ma stałego prefiksu do przeszukania drzewa",
+        "Indeks działa tylko dla operatora równości"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Drzewo jest uporządkowane od początku wartości, więc może szybko znaleźć tylko wzorce o stałym początku, np. `'abc%'`. Wyszukiwanie fragmentów wymaga np. indeksu trigramowego (`pg_trgm`).",
+      "source_url": "https://www.postgresql.org/docs/current/indexes-types.html",
+      "video_hook": "LIKE 'abc%' jest szybkie, a LIKE '%abc' wolne. Co je różni?"
+    },
+    {
+      "external_id": "db-0038",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jaki wynik da to zapytanie w PostgreSQL?\n\n```sql\nSELECT 7 / 2, 7 % 2, -7 / 2;\n```",
+      "options": [
+        "3, 1, -3",
+        "3, 1, -4",
+        "3.5, 1, -3.5",
+        "4, 1, -4"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Dla liczb całkowitych `/` obcina część ułamkową w stronę zera, więc `-7 / 2` to `-3`, a nie `-4`. Aby uzyskać wynik ułamkowy, trzeba rzutować jeden argument, np. `7::numeric / 2`.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-math.html",
+      "video_hook": "Dzielenie dwóch liczb całkowitych i nieoczekiwany wynik."
+    },
+    {
+      "external_id": "db-0039",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Co może się zdarzyć w PostgreSQL na poziomie Repeatable Read, gdy dwie transakcje równolegle zmieniają ten sam wiersz?",
+      "options": [
+        "Druga poczeka i nadpisze zmianę bez błędu",
+        "Odczyty zobaczą niezatwierdzone zmiany",
+        "Obie zakończą się sukcesem, a wynik będzie losowy",
+        "Jedna z nich może dostać błąd serializacji i trzeba ją powtórzyć"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Gdy wiersz zmieniony przez inną zatwierdzoną transakcję nie pasuje do migawki, PostgreSQL zgłasza „could not serialize access due to concurrent update”. Aplikacja musi wtedy ponowić całą transakcję.",
+      "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "video_hook": "Baza celowo zwraca błąd, a ty musisz napisać pętlę ponowień."
+    },
+    {
+      "external_id": "db-0040",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Które zdanie o `TRUNCATE` w PostgreSQL jest prawdziwe?",
+      "options": [
+        "Nie można go cofnąć, ponieważ jest to polecenie DDL",
+        "Jest transakcyjny, więc można go cofnąć poleceniem `ROLLBACK`",
+        "Wywołuje triggery `ON DELETE` dla każdego usuwanego wiersza",
+        "Nie zwalnia miejsca na dysku aż do `VACUUM`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "W PostgreSQL nawet polecenia DDL są transakcyjne. `TRUNCATE` nie uruchamia triggerów wierszowych i od razu zwalnia miejsce, w przeciwieństwie do `DELETE` bez `WHERE`.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-truncate.html",
+      "video_hook": "Nieodwracalne polecenie, które okazuje się odwracalne."
+    },
+    {
+      "external_id": "db-0041",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Jak działa `CREATE INDEX CONCURRENTLY`?",
+      "options": [
+        "Buduje indeks wewnątrz bieżącej transakcji, więc można go cofnąć `ROLLBACK`",
+        "Buduje indeks w wielu wątkach, blokując tabelę krócej",
+        "Buduje indeks bez blokowania zapisów do tabeli, kosztem dłuższego czasu pracy",
+        "Buduje indeks w tle, ale blokuje odczyty"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Zwykłe `CREATE INDEX` blokuje zapisy na czas budowy. Wariant `CONCURRENTLY` robi więcej pracy, by tabela pozostała dostępna, ale nie może działać wewnątrz bloku transakcji.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+      "video_hook": "Dodanie indeksu na produkcji bez przestoju. Jak?"
+    },
+    {
+      "external_id": "db-0042",
+      "difficulty": 5,
+      "time_limit_s": 45,
+      "body_md": "Który poziom izolacji w PostgreSQL chroni przed anomalią write skew?",
+      "options": [
+        "Serializable",
+        "Repeatable Read",
+        "Read Committed",
+        "Read Uncommitted"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Write skew powstaje, gdy dwie transakcje czytają nakładające się dane i zapisują różne wiersze, łamiąc wspólny warunek. Repeatable Read (snapshot isolation) go dopuszcza, a Serializable wykrywa i przerywa taką transakcję.",
+      "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "video_hook": "Dwóch lekarzy rezygnuje z dyżuru jednocześnie i nikt nie zostaje na oddziale. Który poziom izolacji to zatrzyma?"
+    }
+  ]
+}
