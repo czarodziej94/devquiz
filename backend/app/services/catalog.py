@@ -1,0 +1,44 @@
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models import Category, Question, QuestionTranslation, Track
+from app.models.enums import QuestionStatus
+from app.schemas.catalog import CategoryOut, TrackOut
+from app.services.game.engine import DEFAULT_LOCALE
+from app.services.game.errors import CategoryNotFound
+from app.services.game.learning import LearningRules
+
+
+async def list_tracks(session: AsyncSession) -> list[TrackOut]:
+    tracks = await session.scalars(select(Track).order_by(Track.name))
+    return [TrackOut(slug=t.slug, name=t.name) for t in tracks]
+
+
+async def list_categories(session: AsyncSession, track_slug: str) -> list[CategoryOut]:
+    track = await session.scalar(select(Track).where(Track.slug == track_slug))
+    if track is None:
+        raise CategoryNotFound(track_slug)
+
+    rows = await session.execute(
+        select(Question.category_id, func.count())
+        .join(QuestionTranslation, QuestionTranslation.question_id == Question.id)
+        .where(
+            Question.status == QuestionStatus.APPROVED,
+            QuestionTranslation.locale == DEFAULT_LOCALE,
+        )
+        .group_by(Question.category_id)
+    )
+    counts = {category_id: n for category_id, n in rows}
+    categories = await session.scalars(
+        select(Category).where(Category.track_id == track.id).order_by(Category.name)
+    )
+    needed = LearningRules.total_questions
+    return [
+        CategoryOut(
+            slug=c.slug,
+            name=c.name,
+            question_count=counts.get(c.id, 0),
+            playable=not c.is_locked_by_default and counts.get(c.id, 0) >= needed,
+        )
+        for c in categories
+    ]
