@@ -5,6 +5,7 @@ Temporary access control: a single password from ``ADMIN_PASSWORD`` until accoun
 """
 
 import json
+import re
 import secrets
 from uuid import UUID
 
@@ -15,6 +16,7 @@ from sqladmin.filters import ForeignKeyFilter, StaticValuesFilter
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncEngine
 from starlette.responses import RedirectResponse
+from starlette.types import ASGIApp, Receive, Scope, Send
 from wtforms import SelectField
 
 from app.config import Settings
@@ -22,6 +24,34 @@ from app.models import Category, Question, QuestionTranslation, Track
 from app.models.enums import QuestionSource, QuestionStatus
 
 BASE_URL = "/api/sqladmin"
+
+
+_HOST_RE = re.compile(r"^[A-Za-z0-9.-]+(:\d{1,5})?$")
+
+
+class ForwardedHostMiddleware:
+    """Make SQLAdmin build links and redirects with the public host.
+
+    Behind the Next.js rewrite the API sees its own internal host, so absolute redirects
+    (e.g. to the login page) would send the browser to the internal address. Next.js passes the
+    public host in ``X-Forwarded-Host``. Limited to the admin path: the header is client
+    controlled, and here it can only change URLs in the caller's own response.
+    """
+
+    def __init__(self, app: ASGIApp, prefix: str) -> None:
+        self.app = app
+        self.prefix = prefix
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope["path"].startswith(self.prefix):
+            headers = scope["headers"]
+            forwarded = next((v for k, v in headers if k == b"x-forwarded-host"), None)
+            if forwarded is not None and _HOST_RE.match(forwarded.decode("latin-1")):
+                scope = dict(scope)
+                scope["headers"] = [(k, v) for k, v in headers if k != b"host"] + [
+                    (b"host", forwarded)
+                ]
+        await self.app(scope, receive, send)
 
 
 class PasswordAuth(AuthenticationBackend):
@@ -66,6 +96,8 @@ class QuestionAdmin(ModelView, model=Question):
         Question.status,
         Question.source,
     ]
+    page_size = 50
+    page_size_options = [25, 50, 100]
     column_searchable_list = [Question.external_id]
     column_default_sort = [(Question.external_id, False)]
     column_filters = [
@@ -184,6 +216,7 @@ def setup_admin(app: FastAPI, engine: AsyncEngine, settings: Settings) -> Admin 
     auth = PasswordAuth(
         settings.admin_password, settings.session_secret, https_only=settings.env == "prod"
     )
+    app.add_middleware(ForwardedHostMiddleware, prefix=BASE_URL)
     admin = Admin(app, engine, authentication_backend=auth, base_url=BASE_URL, title="DevQuiz")
     for view in (QuestionAdmin, QuestionTranslationAdmin, CategoryAdmin, TrackAdmin):
         admin.add_view(view)

@@ -72,3 +72,20 @@ async def test_correct_password_gives_access_to_questions(admin_client: AsyncCli
     listing = await admin_client.get("/api/sqladmin/question/list")
     assert listing.status_code == 200
     assert "Questions" in listing.text
+
+
+async def test_redirects_use_the_public_host_from_x_forwarded_host(
+    admin_client: AsyncClient,
+) -> None:
+    resp = await admin_client.get(
+        "/api/sqladmin/", headers={"Host": "internal:8000", "X-Forwarded-Host": "quiz.example.com"}
+    )
+    assert resp.headers["location"] == "http://quiz.example.com/api/sqladmin/login"
+
+
+async def test_malformed_forwarded_host_is_ignored(admin_client: AsyncClient) -> None:
+    resp = await admin_client.get(
+        "/api/sqladmin/",
+        headers={"Host": "internal:8000", "X-Forwarded-Host": "evil.com/path?x=1"},
+    )
+    assert resp.headers["location"].startswith("http://internal:8000/")
