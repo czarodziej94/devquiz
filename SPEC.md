@@ -39,12 +39,14 @@ Struktura repo: `backend/`, `frontend/`, `content/` (pytania w JSON), `scripts/`
 - Nie daje żadnych punktów.
 
 ### Tryb drabinki (rankingowy)
-- Wymaga logowania. 12 pytań o rosnącej trudności (1–5), z kategorii lub mieszane.
+- Wymaga logowania i ustawionego nicku. 12 pytań o rosnącej trudności (1–5), z kategorii lub mieszane (wszystkie kategorie).
 - Limit czasu z pola `questions.time_limit_s` (30–60 s) plus 2 s tolerancji na sieć. Przekroczenie = błędna odpowiedź.
 - Błąd kończy grę. Progi gwarantowane po pytaniu 4 i 8. Można zrezygnować i zachować wynik.
 - Punkty za pytanie n: `100 * n` (pełna drabinka = 7800). Błąd: wynik spada do sumy z ostatniego progu.
 - Koła, każde raz na grę: 50/50 oraz zamiana pytania.
 - Pytania widziane przez gracza w ostatnich 30 dniach są losowane na końcu.
+- Trudność pytania wg pozycji: 1–2 → 1, 3–4 → 2, 5–7 → 3, 8–10 → 4, 11–12 → 5. Gdy w paśmie brak pytań, wybierane jest najbliższe trudnością (gra nigdy nie przerywa się z braku puli).
+- Trudność pytania (1–5) jest pokazywana graczowi przy każdym pytaniu, także w trybie nauki.
 
 ### Dwa rodzaje punktów
 - **Wynik sezonowy**: najlepsza drabinka w miesiącu kalendarzowym. Podstawa rankingu; jest też tabela all-time (najlepsza gra w historii).
@@ -68,7 +70,7 @@ Wszystkie tabele mają `id` (UUID) i `created_at`.
 | `categories` | `track_id`, `slug`, `name`, `is_locked_by_default` | python, bazy danych, devops, frontend, AI, web development |
 | `questions` | `category_id`, `external_id` (unikalny), `difficulty` (1–5), `correct_index` (0–3), `time_limit_s`, `status` (`draft`/`approved`/`retired`), `source` (`ai`/`manual`), `source_url` | `correct_index` odnosi się do kanonicznej kolejności opcji |
 | `question_translations` | `question_id`, `locale`, `body_md`, `options` (JSONB, 4 teksty markdown), `explanation_md` | unikalne (`question_id`, `locale`) |
-| `game_sessions` | `user_id` (null dla anonimów), `owner_token_hash` (SHA-256 tokenu z ciasteczka; dla anonimów), `mode`, `category_id` (null = mieszane), `status` (`active`/`finished`/`abandoned`), `score`, `lifelines_used` (JSONB), `finished_at` | indeks (`mode`, `finished_at`, `score`) pod ranking |
+| `game_sessions` | `user_id` (null dla anonimów), `owner_token_hash` (SHA-256 tokenu z ciasteczka; dla anonimów), `mode`, `category_id` (null = mieszane), `status` (`active`/`finished`/`abandoned`), `score`, `lifelines_used` (JSONB), `finished_at` | indeksy pod ranking: (`mode`, `finished_at`, `score`) dla sezonu i częściowy (`user_id`, `score` DESC, `finished_at`) dla all-time; częściowy unikalny (`user_id`) dla aktywnej drabinki |
 | `game_answers` | `session_id`, `position`, `question_id`, `option_order` (JSONB, permutacja), `served_at`, `answered_at`, `chosen_index`, `is_correct` | unikalne (`session_id`, `position`); wiersz powstaje w chwili wydania pytania |
 | `user_question_state` | `user_id`, `question_id`, `box` (1–5), `due_at` | Leitner: odstępy 1, 3, 7, 14, 30 dni |
 | `entitlements` | `user_id`, `resource_type`, `resource_id`, `source` | unikalne (`user_id`, `resource_type`, `resource_id`) |
@@ -81,13 +83,13 @@ Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answ
 | Metoda i ścieżka | Opis |
 |---|---|
 | `GET /tracks`, `GET /tracks/{slug}/categories` | katalog, z flagą dostępu dla zalogowanego |
-| `POST /games` | start sesji: `mode`, `track_slug`, `category_slug` (slug kategorii jest unikalny tylko w ścieżce) |
+| `POST /games` | start sesji: `mode`, `track_slug`, `category_slug` (slug kategorii jest unikalny tylko w ścieżce; brak = drabinka mieszana). Drabinka: 401 bez logowania, 403 bez nicku, 409 `ActiveLadderExists` z `game_id` trwającej gry |
 | `GET /games/{id}` | stan sesji: status, liczba odpowiedzi i poprawnych (ekran wyniku); `score` tylko w drabince |
-| `GET /games/{id}/question` | bieżące pytanie bez klucza; ponowne wywołanie zwraca to samo pytanie |
+| `GET /games/{id}/question` | bieżące pytanie bez klucza; ponowne wywołanie zwraca to samo pytanie. Zawiera `difficulty`; w drabince też `time_limit_s`, `seconds_left` (liczone przez serwer) i `hidden_options` po 50/50 |
 | `POST /games/{id}/answer` | `position` i `chosen_index` (indeks wyświetlony); zwraca poprawność, poprawny indeks, wyjaśnienie, stan gry |
-| `POST /games/{id}/lifeline` | `type`: `fifty_fifty` lub `swap` |
-| `POST /games/{id}/resign` | koniec drabinki z zachowaniem wyniku |
-| `GET /leaderboard` | `scope` (`season`/`all_time`), `category_slug`, stronicowanie |
+| `POST /games/{id}/lifeline` | `type`: `fifty_fifty` lub `swap` oraz `position` bieżącego pytania; zwraca pytanie po użyciu koła. Powtórzenie tego samego wywołania jest idempotentne, użycie drugi raz na innej pozycji to 409 |
+| `POST /games/{id}/resign` | koniec drabinki z zachowaniem wyniku (po upływie czasu pytania liczone jak przekroczenie czasu) |
+| `GET /leaderboard` | publiczny; `scope` (`season`/`all_time`), `track_slug` z `category_slug`, `limit` (do 100), `offset`; odpowiedź ma `has_more` zamiast sumy |
 | `GET /auth/{provider}/login`, `GET /auth/{provider}/callback`, `POST /auth/logout` | OAuth |
 | `GET /me`, `PATCH /me`, `DELETE /me` | profil, zmiana nicku, usunięcie konta |
 | `GET /me/stats`, `GET /me/reviews` | statystyki per kategoria, pytania do powtórki |
@@ -153,6 +155,18 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - Nick: 3–20 znaków (litery, cyfry, `_`, `-`), unikalny bez rozróżniania wielkości liter (indeks na `lower(display_name)`). Lista zakazanych nicków i moderacja: otwarta decyzja.
 - Po zalogowaniu sesje anonimowe z ciasteczka `dq_anon` są przypisywane do konta (`user_id` ustawiony, `owner_token_hash` wyczyszczony).
 
+### Ustalenia z etapu 4
+
+- Czas liczy wyłącznie serwer: `served_at` z chwili wydania pytania, limit `time_limit_s` plus 2 s tolerancji. Klient nie wysyła żadnego czasu. Przekroczenie to odpowiedź błędna i koniec gry (wynik z ostatniego progu).
+- Nie ma crona: wygasłe pytanie jest rozliczane leniwie przy następnym żądaniu dotyczącym gry (`GET` stanu lub pytania, `POST /games`, `/lifeline`, `/resign`). Porzucona gra nie blokuje nowej i dopiero wtedy trafia do rankingu.
+- Jedna aktywna drabinka na użytkownika gwarantuje częściowy unikalny indeks, bo blokada wiersza nie chroni przed równoległym startem. Pozostałe operacje serializuje `SELECT ... FOR UPDATE` na wierszu gry.
+- Koła: stan w `game_sessions.lifelines_used` (JSONB) per `position`. 50/50 zapisuje ukryte opcje, więc odświeżenie ich nie losuje na nowo. Zamiana podmienia oczekujący wiersz w miejscu (nowe pytanie tej samej trudności, nowy `served_at`), a odrzucone pytanie jest pamiętane i nie wróci w tej grze.
+- Punkty trwałe są doliczane w tej samej transakcji co przejście do `finished`, raz. Punkty daje tylko drabinka.
+- Ranking: najlepsza zakończona gra gracza (`DISTINCT ON`), kolejność `score DESC`, `finished_at`, `user_id`; wyniki 0 pomijane. Sezon to miesiąc kalendarzowy w strefie `Europe/Warsaw` (przedział na surowej kolumnie `finished_at`). W filtrze kategorii nie ma gier mieszanych.
+- Pomiar indeksu (200 tys. gier, 20 tys. graczy): all-time 111 → 43 ms po dodaniu częściowego indeksu; indeks z `category_id` (23 → 14 ms, 10 MB) odrzucony.
+- Licznik w przeglądarce: z `seconds_left` serwera i zegara monotonicznego (`performance.now()`), tylko do wyświetlania. Po 0 ekran się blokuje i po czasie tolerancji pyta serwer o wynik. Następne pytanie jest pobierane dopiero po kliknięciu, bo jego zegar startuje przy wydaniu.
+- Bank pytań: po etapie 4 jest 8 kategorii po co najmniej 60 pytań, w tym `llm-rag`, `backend-api`, `devops`, `frontend`.
+
 ## 10. Etapy
 
 Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.md`.
@@ -177,3 +191,9 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Przejście infrastruktury na Terraform (na razie zasoby założone ręcznie przez `gcloud`, opisane w `infra/README.md`).
 - Sprzątanie wygasłych wierszy `user_sessions` (na razie tylko ignorowane przy odczycie) i moderacja nicków (etap 6).
 - Pomijanie pytań w trybie nauki (zgłoszone przy testach etapu 2): czy pominięte pytanie wraca później w sesji i jak liczy się w podsumowaniu.
+- Pytanie zamienione kołem nie jest zapisywane jako „widziane” do reguły 30 dni (znika z `game_answers`); pamięta je tylko ta gra.
+- Ograniczanie liczby gier (rate limit na `POST /games` i `/answer`) przeciw zwiadowi „zagraj i pomyl się celowo” oraz botom: etap 6.
+- Przegląd historycznych sezonów w rankingu (na razie tylko bieżący miesiąc) i pozycja zalogowanego gracza poza pierwszą stroną.
+- Przy bardzo dużej liczbie gier: tabela `user_best_scores` aktualizowana przy końcu gry zamiast zapytania po `game_sessions`.
+- Wyrównanie długości opcji w pierwotnych 180 pytaniach: poprawna odpowiedź jest najdłuższa w ok. 57% (w nowych kategoriach ok. 33%, losowo 25%).
+- Nazwy nowych kategorii powstają ze sluga (np. „Llm Rag”); do poprawienia w adminie.
