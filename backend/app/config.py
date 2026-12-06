@@ -15,6 +15,12 @@ class Settings(BaseSettings):
     admin_password: str | None = None
     session_secret: str | None = None
 
+    @field_validator("admin_password", "session_secret", mode="before")
+    @classmethod
+    def empty_means_unset(cls, v: str | None) -> str | None:
+        # docker compose passes unset variables as empty strings.
+        return v or None
+
     @model_validator(mode="after")
     def admin_settings_are_all_or_nothing(self) -> "Settings":
         if (self.admin_password is None) != (self.session_secret is None):

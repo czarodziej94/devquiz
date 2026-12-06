@@ -25,6 +25,11 @@ def test_admin_settings_must_be_set_together() -> None:
         settings(session_secret=SECRET)
 
 
+def test_empty_admin_settings_mean_not_configured() -> None:
+    cfg = settings(admin_password="", session_secret="")
+    assert cfg.admin_password is None and cfg.session_secret is None
+
+
 def test_session_secret_must_be_long_enough() -> None:
     with pytest.raises(ValidationError):
         settings(admin_password="pw", session_secret="short")

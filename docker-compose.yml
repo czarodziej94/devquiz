@@ -25,6 +25,10 @@ services:
     environment:
       DATABASE_URL: postgresql+asyncpg://devquiz:devquiz@postgres:5432/devquiz
       ENV: local
+      # Admin panel (/api/sqladmin). Put real values in the git-ignored .env file next to this
+      # compose file; when empty the panel is simply not mounted.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
     # Single instance locally, so running migrations at start is safe here.
     command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
     ports:
