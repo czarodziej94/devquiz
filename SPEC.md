@@ -63,6 +63,7 @@ Wszystkie tabele mają `id` (UUID) i `created_at`.
 |---|---|---|
 | `users` | `email`, `display_name` (unikalny, publiczny), `plan` (`free`), `is_admin`, `permanent_points`, `deleted_at` | `display_name` wybiera użytkownik, nie bierzemy imienia z OAuth |
 | `oauth_accounts` | `user_id`, `provider`, `provider_user_id` | unikalne (`provider`, `provider_user_id`) |
+| `user_sessions` | `user_id`, `token_hash`, `expires_at` | sesja logowania; w ciasteczku losowy token, w bazie jego hash |
 | `tracks` | `slug`, `name` | np. `python-fullstack` |
 | `categories` | `track_id`, `slug`, `name`, `is_locked_by_default` | python, bazy danych, devops, frontend, AI, web development |
 | `questions` | `category_id`, `external_id` (unikalny), `difficulty` (1–5), `correct_index` (0–3), `time_limit_s`, `status` (`draft`/`approved`/`retired`), `source` (`ai`/`manual`), `source_url` | `correct_index` odnosi się do kanonicznej kolejności opcji |
@@ -91,7 +92,7 @@ Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answ
 | `GET /me`, `PATCH /me`, `DELETE /me` | profil, zmiana nicku, usunięcie konta |
 | `GET /me/stats`, `GET /me/reviews` | statystyki per kategoria, pytania do powtórki |
 | `POST /questions/{id}/report` | zgłoszenie błędu |
-| `/admin/*` | tylko `is_admin` (etap 2: SQLAdmin pod `/api/sqladmin`, hasło z `ADMIN_PASSWORD`) |
+| `/admin/*` | tylko `is_admin` (SQLAdmin pod `/api/sqladmin`; od etapu 3 kontrola `is_admin` zamiast hasła) |
 
 Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `position` zwraca pierwszy wynik; `position` w żądaniu chroni przed odpowiedzią na następne pytanie przy ponowieniu). Sesja anonimowa jest identyfikowana losowym tokenem w ciasteczku.
 
@@ -141,6 +142,15 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - Import z `content/` tworzy pytania jako `draft`, aktualizuje po `external_id` tylko pytania `draft`; pytań `approved` nie nadpisuje (ręczne poprawki w adminie mają pierwszeństwo), tylko raportuje różnice.
 - Pierwsze kategorie: `databases` (PostgreSQL/SQL) i `python` (język, asyncio, FastAPI, pytest). Pytania o wynik kodu są weryfikowane wykonaniem kodu na Pythonie 3.12 przy generowaniu, a pozostałe drugim, ślepym przebiegiem; zatwierdza człowiek.
 - SQLAdmin (pod `/api/sqladmin`, bo Next.js przekazuje do API tylko `/api/*`) pozwala tworzyć i edytować pytania z tłumaczeniami oraz zmieniać status. Sekrety: `ADMIN_PASSWORD`, `SESSION_SECRET`.
+
+### Ustalenia z etapu 3
+
+- Sesja logowania: tabela `user_sessions` z hashem losowego tokenu (ciasteczko `dq_session`), nie podpisane ciasteczko bez stanu: logout i unieważnianie naprawdę działają. Nowy token przy każdym logowaniu.
+- Konto wymaga zweryfikowanego e-maila od dostawcy; bez niego logowanie jest odrzucane. Po e-mailu łączymy tylko konta ze zweryfikowanym adresem; zawsze najpierw szukamy po (`provider`, `provider_user_id`).
+- `display_name` jest NULL do czasu wyboru nicku przy pierwszym logowaniu (`/welcome`); nick jest unikalny bez rozróżniania wielkości liter.
+- `redirect_uri` jest budowany z `PUBLIC_BASE_URL` (API widzi wewnętrzny host). Żądania modyfikujące z sesją użytkownika muszą mieć nagłówek `Origin` równy `PUBLIC_BASE_URL`.
+- Pierwszy admin: polecenie CLI `python -m app.cli.make_admin <email>`; `ADMIN_PASSWORD` przestaje istnieć.
+- Po zalogowaniu sesje anonimowe z ciasteczka `dq_anon` są przypisywane do konta (`user_id` ustawiony, `owner_token_hash` wyczyszczony).
 
 ## 10. Etapy
 
