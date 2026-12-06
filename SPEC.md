@@ -164,3 +164,4 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Włączenie kopii zapasowych Cloud SQL i odtwarzania do punktu w czasie (etap 6; do tego czasu baza nie ma kopii).
 - Polityka czyszczenia Artifact Registry (zastosowana: 5 najnowszych wersji, starsze niż 14 dni usuwane); sprawdzić po kilku wdrożeniach, czy nie usuwa obrazu aktualnie wdrożonej rewizji.
 - Przejście infrastruktury na Terraform (na razie zasoby założone ręcznie przez `gcloud`, opisane w `infra/README.md`).
+- Pomijanie pytań w trybie nauki (zgłoszone przy testach etapu 2): czy pominięte pytanie wraca później w sesji i jak liczy się w podsumowaniu.
