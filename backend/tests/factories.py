@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Category, Question, QuestionTranslation, Track
+from app.models import Category, Question, QuestionTranslation, Track, User
 from app.models.enums import QuestionStatus
 
 
@@ -57,3 +57,24 @@ async def seed_category(
         by_body[body] = (options, correct, explanation)
     await session.flush()
     return Seeded(track.slug, category.slug, category, by_body)
+
+
+async def make_user(
+    session: AsyncSession,
+    *,
+    display_name: str | None = None,
+    is_admin: bool = False,
+    email: str | None = None,
+) -> tuple["User", str]:
+    """Create a user with a login session; returns the user and the raw session token."""
+    from app.services import auth
+
+    user = User(
+        email=email or f"u-{uuid.uuid4().hex[:10]}@example.com",
+        display_name=display_name,
+        is_admin=is_admin,
+    )
+    session.add(user)
+    await session.flush()
+    token = await auth.create_session(session, user)
+    return user, token

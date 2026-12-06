@@ -1,0 +1,43 @@
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db import get_session
+from app.deps import CurrentUser
+from app.schemas.me import MeOut, MePatch, MeStatsOut
+from app.services import auth, stats
+
+router = APIRouter(prefix="/api/me", tags=["me"])
+
+Db = Annotated[AsyncSession, Depends(get_session)]
+
+
+def me_out(user) -> MeOut:  # noqa: ANN001
+    return MeOut(
+        id=user.id, email=user.email, display_name=user.display_name, is_admin=user.is_admin
+    )
+
+
+@router.get("")
+async def get_me(user: CurrentUser) -> MeOut:
+    return me_out(user)
+
+
+@router.patch("")
+async def patch_me(body: MePatch, user: CurrentUser, session: Db) -> MeOut:
+    try:
+        await auth.set_display_name(session, user, body.display_name)
+    except auth.InvalidNickname as exc:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, detail="InvalidNickname"
+        ) from exc
+    except auth.NicknameTaken as exc:
+        raise HTTPException(status.HTTP_409_CONFLICT, detail="NicknameTaken") from exc
+    await session.commit()
+    return me_out(user)
+
+
+@router.get("/stats")
+async def get_stats(user: CurrentUser, session: Db) -> MeStatsOut:
+    return await stats.user_stats(session, user.id)

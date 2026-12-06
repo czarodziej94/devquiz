@@ -1,12 +1,11 @@
 """SQLAdmin panel for browsing, editing and approving questions.
 
-Temporary access control: a single password from ``ADMIN_PASSWORD`` until accounts exist
-(stage 3). Mounted under ``/api/sqladmin`` because Next.js proxies only ``/api/*`` to this app.
+Access: a logged-in account with ``is_admin`` (the ``dq_session`` cookie). Mounted under
+``/api/sqladmin`` because Next.js proxies only ``/api/*`` to this app.
 """
 
 import json
 import re
-import secrets
 from uuid import UUID
 
 from fastapi import FastAPI, Request
@@ -14,7 +13,7 @@ from sqladmin import Admin, ModelView, action
 from sqladmin.authentication import AuthenticationBackend
 from sqladmin.filters import ForeignKeyFilter, StaticValuesFilter
 from sqlalchemy import update
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from starlette.responses import RedirectResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 from wtforms import SelectField
@@ -22,6 +21,7 @@ from wtforms import SelectField
 from app.config import Settings
 from app.models import Category, Question, QuestionTranslation, Track
 from app.models.enums import QuestionSource, QuestionStatus
+from app.services import auth, user_session
 
 BASE_URL = "/api/sqladmin"
 
@@ -64,28 +64,27 @@ class ForwardedHostMiddleware:
         await self.app(scope, receive, send)
 
 
-class PasswordAuth(AuthenticationBackend):
-    def __init__(self, password: str, secret_key: str, *, https_only: bool) -> None:
-        super().__init__(
-            secret_key=secret_key, https_only=https_only, same_site="lax", path=BASE_URL
-        )
-        self._password = password.encode()
+class AdminAuth(AuthenticationBackend):
+    """Access for logged-in users with ``is_admin``; everyone else goes to the site login."""
+
+    def __init__(self, secret_key: str, sessionmaker: async_sessionmaker[AsyncSession]) -> None:
+        super().__init__(secret_key=secret_key)
+        self._sessionmaker = sessionmaker
 
     async def login(self, request: Request) -> bool:
-        form = await request.form()
-        supplied = str(form.get("password", "")).encode()
-        # Constant-time comparison: no timing side channel on the password.
-        if secrets.compare_digest(supplied, self._password):
-            request.session.update({"admin": True})
-            return True
-        return False
+        return False  # there is no admin password; accounts are the only way in
 
     async def logout(self, request: Request) -> bool:
-        request.session.clear()
         return True
 
-    async def authenticate(self, request: Request) -> bool:
-        return request.session.get("admin") is True
+    async def authenticate(self, request: Request) -> bool | RedirectResponse:
+        token = user_session.token_from_request(request)
+        if token is not None:
+            async with self._sessionmaker() as session:
+                user = await auth.user_for_token(session, token)
+            if user is not None and user.is_admin:
+                return True
+        return RedirectResponse("/login")
 
 
 def _choices(enum: type[QuestionStatus] | type[QuestionSource]) -> dict[str, object]:
@@ -219,15 +218,14 @@ class TrackAdmin(ModelView, model=Track):
     form_columns = [Track.slug, Track.name]
 
 
-def setup_admin(app: FastAPI, engine: AsyncEngine, settings: Settings) -> Admin | None:
-    """Mount the panel; do nothing when ADMIN_PASSWORD / SESSION_SECRET are not configured."""
-    if settings.admin_password is None or settings.session_secret is None:
-        return None
-    auth = PasswordAuth(
-        settings.admin_password, settings.session_secret, https_only=settings.env == "prod"
+def setup_admin(app: FastAPI, engine: AsyncEngine, settings: Settings) -> Admin:
+    auth_backend = AdminAuth(
+        settings.session_secret, async_sessionmaker(engine, expire_on_commit=False)
     )
     app.add_middleware(ForwardedHostMiddleware, prefix=BASE_URL, force_https=settings.env == "prod")
-    admin = Admin(app, engine, authentication_backend=auth, base_url=BASE_URL, title="DevQuiz")
+    admin = Admin(
+        app, engine, authentication_backend=auth_backend, base_url=BASE_URL, title="DevQuiz"
+    )
     for view in (QuestionAdmin, QuestionTranslationAdmin, CategoryAdmin, TrackAdmin):
         admin.add_view(view)
     return admin

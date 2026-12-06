@@ -4,6 +4,8 @@ from typing import Literal
 from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+DEV_SESSION_SECRET = "dev-only-secret-do-not-use-in-production"
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
@@ -11,22 +13,42 @@ class Settings(BaseSettings):
     database_url: str
     env: Literal["local", "test", "prod"] = "local"
 
-    # Admin panel (SQLAdmin) is mounted only when both are set; until accounts exist (stage 3).
-    admin_password: str | None = None
-    session_secret: str | None = None
+    # Public origin of the site (the Next.js host). The API sees only its internal host, so
+    # OAuth redirect URIs and the Origin check are built from this value.
+    public_base_url: str = "http://localhost:3000"
 
-    @field_validator("admin_password", "session_secret", mode="before")
+    # Signs the short-lived OAuth state cookie and the SQLAdmin session. Must be set in prod.
+    session_secret: str = DEV_SESSION_SECRET
+
+    # An OAuth provider is enabled only when both its id and secret are set.
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    github_client_id: str | None = None
+    github_client_secret: str | None = None
+
+    @field_validator(
+        "google_client_id",
+        "google_client_secret",
+        "github_client_id",
+        "github_client_secret",
+        mode="before",
+    )
     @classmethod
     def empty_means_unset(cls, v: str | None) -> str | None:
         # docker compose passes unset variables as empty strings.
         return v or None
 
+    @field_validator("public_base_url")
+    @classmethod
+    def normalize_public_base_url(cls, v: str) -> str:
+        return v.rstrip("/")
+
     @model_validator(mode="after")
-    def admin_settings_are_all_or_nothing(self) -> "Settings":
-        if (self.admin_password is None) != (self.session_secret is None):
-            raise ValueError("admin_password and session_secret must be set together")
-        if self.session_secret is not None and len(self.session_secret) < 32:
+    def check_secrets(self) -> "Settings":
+        if len(self.session_secret) < 32:
             raise ValueError("session_secret must be at least 32 characters")
+        if self.env == "prod" and self.session_secret == DEV_SESSION_SECRET:
+            raise ValueError("session_secret must be set explicitly in prod")
         return self
 
     @field_validator("database_url")
@@ -35,6 +57,14 @@ class Settings(BaseSettings):
         if not v.startswith("postgresql+asyncpg://"):
             raise ValueError("database_url must start with postgresql+asyncpg://")
         return v
+
+    def provider_credentials(self, provider: str) -> tuple[str, str] | None:
+        pairs = {
+            "google": (self.google_client_id, self.google_client_secret),
+            "github": (self.github_client_id, self.github_client_secret),
+        }
+        client_id, secret = pairs.get(provider, (None, None))
+        return (client_id, secret) if client_id and secret else None
 
 
 @lru_cache

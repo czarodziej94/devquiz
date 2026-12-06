@@ -35,6 +35,14 @@ def utcnow() -> datetime:
 
 
 @dataclass(frozen=True)
+class Owner:
+    """Who a game belongs to: a logged-in user, or an anonymous browser (hashed cookie token)."""
+
+    user_id: UUID | None = None
+    token_hash: str | None = None
+
+
+@dataclass(frozen=True)
 class GameState:
     id: UUID
     mode: GameMode
@@ -90,7 +98,7 @@ class GameEngine:
         mode: GameMode,
         track_slug: str,
         category_slug: str,
-        owner_token_hash: str,
+        owner: Owner,
     ) -> GameState:
         rules = self._rules(mode)
         category = await self._session.scalar(
@@ -105,7 +113,8 @@ class GameEngine:
         game = GameSession(
             mode=mode,
             category_id=category.id,
-            owner_token_hash=owner_token_hash,
+            user_id=owner.user_id,
+            owner_token_hash=None if owner.user_id else owner.token_hash,
             status=SessionStatus.ACTIVE,
             score=0,
             lifelines_used={},
@@ -116,13 +125,13 @@ class GameEngine:
         await self._session.commit()
         return state
 
-    async def get_state(self, game_id: UUID, owner_token_hash: str) -> GameState:
-        game = await self._load_game(game_id, owner_token_hash)
+    async def get_state(self, game_id: UUID, owner: Owner) -> GameState:
+        game = await self._load_game(game_id, owner)
         return await self._state(game, self._rules(game.mode))
 
-    async def current_question(self, game_id: UUID, owner_token_hash: str) -> ServedQuestion:
+    async def current_question(self, game_id: UUID, owner: Owner) -> ServedQuestion:
         """Serve the pending question; repeated calls return the same question and order."""
-        game = await self._load_game(game_id, owner_token_hash, lock=True)
+        game = await self._load_game(game_id, owner, lock=True)
         rules = self._rules(game.mode)
         if game.status != SessionStatus.ACTIVE:
             raise GameFinished()
@@ -168,12 +177,12 @@ class GameEngine:
     async def answer(
         self,
         game_id: UUID,
-        owner_token_hash: str,
+        owner: Owner,
         position: int,
         displayed_index: int,
     ) -> AnswerResult:
         """Record the answer. Answering an already answered position returns the first result."""
-        game = await self._load_game(game_id, owner_token_hash, lock=True)
+        game = await self._load_game(game_id, owner, lock=True)
         rules = self._rules(game.mode)
 
         turn_row = await self._session.scalar(
@@ -224,12 +233,14 @@ class GameEngine:
         await self._session.commit()
         return result
 
-    async def _load_game(
-        self, game_id: UUID, owner_token_hash: str, *, lock: bool = False
-    ) -> GameSession:
-        stmt = select(GameSession).where(
-            GameSession.id == game_id, GameSession.owner_token_hash == owner_token_hash
-        )
+    async def _load_game(self, game_id: UUID, owner: Owner, *, lock: bool = False) -> GameSession:
+        if owner.user_id is not None:
+            owned = GameSession.user_id == owner.user_id
+        elif owner.token_hash is not None:
+            owned = GameSession.owner_token_hash == owner.token_hash
+        else:
+            raise GameNotFound(game_id)
+        stmt = select(GameSession).where(GameSession.id == game_id, owned)
         if lock:
             stmt = stmt.with_for_update()
         game = await self._session.scalar(stmt)
