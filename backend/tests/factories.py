@@ -22,6 +22,7 @@ async def seed_category(
     approved: int = 12,
     drafts: int = 0,
     locked: bool = False,
+    difficulties: list[int] | None = None,
 ) -> Seeded:
     """Create a unique track/category so tests never collide with data already in the database."""
     suffix = uuid.uuid4().hex[:8]
@@ -44,7 +45,7 @@ async def seed_category(
         question = Question(
             category_id=category.id,
             external_id=f"{suffix}-{i}",
-            difficulty=1 + i % 5,
+            difficulty=difficulties[i] if difficulties else 1 + i % 5,
             correct_index=correct,
             status=status,
         )

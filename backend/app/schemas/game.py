@@ -41,7 +41,8 @@ class AnswerIn(BaseModel):
 class AnswerOut(BaseModel):
     position: int
     is_correct: bool
-    chosen_index: int
+    # None only when the game was settled as a timeout before the client answered.
+    chosen_index: int | None
     correct_index: int
     explanation_md: str
     state: GameStateOut

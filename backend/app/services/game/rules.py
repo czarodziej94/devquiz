@@ -5,9 +5,9 @@ plain data and return plain data, and reach the database only through ``Question
 That is what lets ``LadderRules`` (stage 4) be added without touching the engine's
 question/answer flow.
 
-Known extension point, intentionally NOT designed yet: lifelines and resign are actions
-outside "answer a question". They will be added in stage 4 as an additive method on this
-protocol plus new engine entry points; the answer flow stays unchanged.
+Lifelines and resign are ladder-only actions outside "answer a question". They are not part of
+this protocol: the engine reaches them through ``LadderRules`` (``isinstance`` check), so the answer
+flow stays identical for every mode.
 """
 
 from collections.abc import Sequence

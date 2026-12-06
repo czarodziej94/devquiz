@@ -214,7 +214,7 @@ async def test_session_cookie_is_httponly_and_stores_only_a_hash(
     assert row != token and len(row) == 64
 
 
-async def test_unknown_category_and_unavailable_mode(
+async def test_unknown_category_and_anonymous_ladder(
     api: AsyncClient, db_session: AsyncSession
 ) -> None:
     seeded = await seed_category(db_session)
@@ -223,7 +223,10 @@ async def test_unknown_category_and_unavailable_mode(
         json={"mode": "learning", "track_slug": seeded.track_slug, "category_slug": "nope"},
     )
     assert missing.status_code == 404
-    assert (await start(api, seeded, mode="ladder")).status_code == 400
+    # The ladder awards points, so an anonymous start is refused (401), not "unavailable".
+    anon_ladder = await start(api, seeded, mode="ladder")
+    assert anon_ladder.status_code == 401
+    assert anon_ladder.json()["detail"] == "LoginRequired"
 
 
 async def test_catalog_lists_categories_with_playable_flag(

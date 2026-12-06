@@ -21,3 +21,8 @@ class SessionStatus(StrEnum):
     ACTIVE = "active"
     FINISHED = "finished"
     ABANDONED = "abandoned"
+
+
+class Lifeline(StrEnum):
+    FIFTY_FIFTY = "fifty_fifty"
+    SWAP = "swap"

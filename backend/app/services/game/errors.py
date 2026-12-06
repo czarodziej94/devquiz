@@ -1,5 +1,7 @@
 """Domain errors raised by the game engine. Routers translate them to HTTP statuses."""
 
+from uuid import UUID
+
 
 class GameError(Exception):
     """Base class for all game domain errors."""
@@ -27,3 +29,27 @@ class GameFinished(GameError):
 
 class InvalidPosition(GameError):
     """The client tried to answer a position that was never served."""
+
+
+class LoginRequired(GameError):
+    """The mode awards points, so it needs an account."""
+
+
+class NicknameRequired(GameError):
+    """The public ranking shows ``display_name``; the player has to choose one first."""
+
+
+class ActiveLadderExists(GameError):
+    """One active ladder per user; ``extra`` tells the client which game to continue."""
+
+    def __init__(self, game_id: UUID) -> None:
+        super().__init__(str(game_id))
+        self.extra = {"game_id": str(game_id)}
+
+
+class LifelineNotAvailable(GameError):
+    """Lifelines and resigning exist only in ladder mode."""
+
+
+class LifelineAlreadyUsed(GameError):
+    pass

@@ -1,11 +1,12 @@
 from app.models.enums import GameMode
 from app.services.game.errors import ModeNotAvailable
+from app.services.game.ladder import LadderRules
 from app.services.game.learning import LearningRules
 from app.services.game.rules import GameRules
 
-# LadderRules is registered here in stage 4.
 RULES: dict[GameMode, GameRules] = {
     GameMode.LEARNING: LearningRules(),
+    GameMode.LADDER: LadderRules(),
 }
 
 
