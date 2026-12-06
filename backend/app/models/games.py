@@ -27,8 +27,9 @@ class GameSession(IdMixin, Base):
         Index("ix_game_sessions_ranking", "mode", "finished_at", "score"),
     )
 
-    # No FK yet: the users table arrives with accounts (stage 3).
-    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id"), index=True, nullable=True
+    )
     # SHA-256 of the anonymous owner token from the cookie (only the hash is stored).
     owner_token_hash: Mapped[str | None] = mapped_column(String(64), index=True)
     mode: Mapped[str] = mapped_column(String(16))
