@@ -106,3 +106,9 @@ async def test_prod_builds_https_links_behind_tls_termination() -> None:
         resp = await c.get("/api/sqladmin/", headers={"X-Forwarded-Host": "quiz.example.com"})
     await engine.dispose()
     assert resp.headers["location"] == "https://quiz.example.com/api/sqladmin/login"
+
+
+async def test_bare_admin_path_does_not_redirect_to_a_slash(admin_client: AsyncClient) -> None:
+    # A redirect to "/api/sqladmin/" loops behind the Next.js proxy, which strips the slash.
+    resp = await admin_client.get("/api/sqladmin")
+    assert resp.headers["location"].endswith("/api/sqladmin/login")

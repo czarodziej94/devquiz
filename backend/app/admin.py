@@ -46,13 +46,18 @@ class ForwardedHostMiddleware:
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] == "http" and scope["path"].startswith(self.prefix):
+            scope = dict(scope)
             if self.force_https:
-                scope = dict(scope)
                 scope["scheme"] = "https"
+            if scope["path"] == self.prefix:
+                # The admin index lives at "<prefix>/". Serve the bare path directly instead of
+                # redirecting: behind the Next.js proxy the slash is stripped again, which
+                # would make the two redirects loop forever.
+                scope["path"] = self.prefix + "/"
+                scope["raw_path"] = scope["path"].encode()
             headers = scope["headers"]
             forwarded = next((v for k, v in headers if k == b"x-forwarded-host"), None)
             if forwarded is not None and _HOST_RE.match(forwarded.decode("latin-1")):
-                scope = dict(scope)
                 scope["headers"] = [(k, v) for k, v in headers if k != b"host"] + [
                     (b"host", forwarded)
                 ]
