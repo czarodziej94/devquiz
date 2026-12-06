@@ -1,0 +1,759 @@
+{
+  "track": "python-fullstack",
+  "category": "web",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "web-0001",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(typeof null, typeof undefined, typeof [])\n```",
+      "options": [
+        "null undefined array",
+        "object undefined array",
+        "null object object",
+        "object undefined object"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`typeof null` zwraca `\"object\"` z powodów historycznych (to znany błąd języka), a tablice też są obiektami, więc `typeof []` to `\"object\"`. Tablicę rozpoznajesz przez `Array.isArray`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof",
+      "video_hook": "typeof null to object. Dlaczego ten błąd żyje od 1995 roku?"
+    },
+    {
+      "external_id": "web-0002",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(1 + \"2\", \"3\" - 1, true + 1)\n```",
+      "options": [
+        "3 2 2",
+        "12 2 2",
+        "12 31 2",
+        "12 2 true1"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`+` z napisem skleja (`1 + \"2\"` to `\"12\"`), a `-` zawsze liczy, więc `\"3\" - 1` to 2. `true` w działaniu liczbowym ma wartość 1.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators",
+      "video_hook": "Plus skleja, minus liczy. Zgadniesz wynik?"
+    },
+    {
+      "external_id": "web-0003",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(a);\nvar a = 5;\n```",
+      "options": [
+        "ReferenceError",
+        "5",
+        "undefined",
+        "null"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Deklaracja `var` jest „wynoszona” na górę zakresu (hoisting), ale przypisanie zostaje na swoim miejscu. W momencie `console.log` zmienna istnieje i ma wartość `undefined`. Z `let` i `const` byłby `ReferenceError`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting",
+      "video_hook": "Używasz zmiennej, zanim ją zadeklarujesz, i nic się nie dzieje."
+    },
+    {
+      "external_id": "web-0004",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");\n```",
+      "options": [
+        "A | D | C | B",
+        "A | B | C | D",
+        "A | D | B | C",
+        "A | C | D | B"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Najpierw wykonuje się kod synchroniczny (A, D). Potem pętla zdarzeń opróżnia kolejkę mikrozadań (callback promisa, C), a dopiero potem kolejkę zadań (setTimeout, B), nawet przy opóźnieniu 0.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "video_hook": "setTimeout 0 nie znaczy „od razu”. Kto wygrywa wyścig?"
+    },
+    {
+      "external_id": "web-0005",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nfor (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);\n```",
+      "options": [
+        "0 | 1 | 2",
+        "2 | 2 | 2",
+        "0 | 0 | 0",
+        "3 | 3 | 3"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`var` ma zakres funkcji, więc wszystkie callbacki widzą tę samą zmienną, która po pętli ma wartość 3. Z `let` każda iteracja ma własną zmienną i wynik to 0, 1, 2.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
+      "video_hook": "Zamień jedno słowo na let i wynik się zmienia. Które i dlaczego?"
+    },
+    {
+      "external_id": "web-0006",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(0 == \"\", 0 === \"\", null == undefined, null === undefined)\n```",
+      "options": [
+        "true true true true",
+        "true false true false",
+        "false false true false",
+        "true false false false"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`==` robi konwersję typów (`0 == \"\"` to true, a `null == undefined` to true), a `===` porównuje bez konwersji. Dlatego zwykle używa się `===`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness",
+      "video_hook": "== i === to nie to samo. Po której stronie stoisz?"
+    },
+    {
+      "external_id": "web-0007",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log([10, 9, 1].sort().join(\",\"))\n```",
+      "options": [
+        "1,9,10",
+        "10,9,1",
+        "1,10,9",
+        "9,10,1"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`sort()` bez funkcji porównującej sortuje elementy jako napisy, więc `\"10\"` jest przed `\"9\"`. Do liczb potrzebna jest funkcja `(a, b) => a - b`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "video_hook": "Posortowałeś liczby i dostałeś nonsens."
+    },
+    {
+      "external_id": "web-0008",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(parseInt(\"08\"), parseInt(\"12px\"), Number(\"12px\"))\n```",
+      "options": [
+        "8 12 NaN",
+        "0 12 NaN",
+        "8 NaN NaN",
+        "8 12 12"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`parseInt` czyta liczbę od początku i zatrzymuje się na pierwszym znaku spoza liczby (`\"12px\"` daje 12), a `Number` wymaga całego napisu i daje `NaN`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt",
+      "video_hook": "Dwie funkcje do liczb, dwa różne wyniki dla tego samego napisu."
+    },
+    {
+      "external_id": "web-0009",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconst a = { x: { y: 1 } };\nconst b = { ...a };\nb.x.y = 2;\nconsole.log(a.x.y);\n```",
+      "options": [
+        "1",
+        "undefined",
+        "TypeError",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Operator spread kopiuje tylko pierwszy poziom (kopia płytka), więc `a.x` i `b.x` to ten sam obiekt. Głęboką kopię daje `structuredClone`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+      "video_hook": "Skopiowałeś obiekt, a oryginał też się zmienił. Znasz to z Pythona."
+    },
+    {
+      "external_id": "web-0010",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nasync function f() {\n  console.log(1);\n  await null;\n  console.log(2);\n}\nf();\nconsole.log(3);\n```",
+      "options": [
+        "1 | 2 | 3",
+        "1 | 3 | 2",
+        "3 | 1 | 2",
+        "2 | 1 | 3"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Funkcja `async` wykonuje się synchronicznie do pierwszego `await` (wypisuje 1), po czym oddaje sterowanie. Reszta (2) wykona się później jako mikrozadanie, więc `3` pojawia się wcześniej.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+      "video_hook": "await nie zatrzymuje programu, tylko tę jedną funkcję."
+    },
+    {
+      "external_id": "web-0011",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log([\"1\", \"2\", \"3\"].map(parseInt).join(\",\"))\n```",
+      "options": [
+        "1,2,3",
+        "1,2,NaN",
+        "1,NaN,NaN",
+        "NaN,NaN,NaN"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`map` przekazuje do callbacku trzy argumenty (element, indeks, tablicę), więc `parseInt` dostaje indeks jako podstawę systemu liczbowego. `parseInt(\"2\", 1)` i `parseInt(\"3\", 2)` dają `NaN`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "video_hook": "Najsłynniejsza pułapka w JavaScripcie: map z parseInt."
+    },
+    {
+      "external_id": "web-0012",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(NaN === NaN, Object.is(NaN, NaN), [NaN].includes(NaN), [NaN].indexOf(NaN))\n```",
+      "options": [
+        "false true true -1",
+        "true true true 0",
+        "false false true -1",
+        "false true false -1"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`NaN` jako jedyna wartość nie jest równa sobie przy `===`, a `indexOf` używa tego porównania. `Object.is` i `includes` traktują `NaN` jako równe.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NaN",
+      "video_hook": "Jedyna wartość w JavaScripcie, która nie jest równa samej sobie."
+    },
+    {
+      "external_id": "web-0013",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(JSON.stringify({ a: undefined, b: () => 1, c: null, d: NaN }))\n```",
+      "options": [
+        "{\"a\":null,\"b\":null,\"c\":null,\"d\":null}",
+        "{\"c\":null}",
+        "{\"a\":undefined,\"c\":null,\"d\":NaN}",
+        "{\"c\":null,\"d\":null}"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`JSON.stringify` pomija właściwości z wartością `undefined` i funkcjami, a `NaN` zamienia na `null`. JSON nie ma tych wartości.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+      "video_hook": "Wysyłasz obiekt do API i część pól po cichu znika."
+    },
+    {
+      "external_id": "web-0014",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co zrobi kompilator TypeScript?\n\n```ts\nlet x: unknown = \"a\";\nx.toUpperCase();\n```",
+      "options": [
+        "Skompiluje bez błędu, bo wartość to napis",
+        "Zgłosi błąd: wartość typu `unknown` trzeba najpierw zawęzić",
+        "Zgłosi błąd tylko w czasie wykonania",
+        "Zamieni `unknown` na `string`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`unknown` to bezpieczny odpowiednik `any`: zanim użyjesz wartości, musisz sprawdzić jej typ (np. `typeof x === \"string\"`). Kompilator nie zakłada typu na podstawie przypisania, bo zmienna jest zadeklarowana jako `unknown`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown",
+      "video_hook": "any wyłącza typy, unknown je wymusza. Różnica jest ogromna."
+    },
+    {
+      "external_id": "web-0015",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co zgłosi kompilator TypeScript?\n\n```ts\nfunction f(x: string | number) {\n  return x.toFixed(2);\n}\n```",
+      "options": [
+        "Kod się skompiluje, a błąd wystąpi dopiero dla napisu",
+        "Błąd: funkcja nie ma zadeklarowanego typu zwracanego",
+        "Błąd: `toFixed` nie istnieje w typie `string`, trzeba zawęzić typ",
+        "Kod się skompiluje, bo `number` ma `toFixed`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Dla unii typów dozwolone są tylko operacje poprawne dla każdego członu. Po zawężeniu `if (typeof x === \"number\")` kompilator pozwoli użyć `toFixed`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "video_hook": "TypeScript wie, że to może być napis, zanim ty o tym pomyślisz."
+    },
+    {
+      "external_id": "web-0016",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Który wiersz zgłosi błąd i jaki jest typ `Dir`?\n\n```ts\nconst dirs = [\"up\", \"down\"] as const;\ntype Dir = (typeof dirs)[number];\n\nconst ok: Dir = \"up\";\nconst bad: Dir = \"left\";\n```",
+      "options": [
+        "Błąd w ostatnim wierszu; `Dir` to `\"up\" | \"down\"`",
+        "Błąd w wierszu z `ok`; `Dir` to `string`",
+        "Brak błędów; `Dir` to `string[]`",
+        "Błąd w ostatnim wierszu; `Dir` to `string`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`as const` zamraża tablicę do krotki literałów tylko do odczytu, a `(typeof dirs)[number]` wyciąga unię jej elementów. Dzięki temu lista wartości jest jednym źródłem prawdy dla typu i danych.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types",
+      "video_hook": "Jedna lista, z której powstaje i tablica, i typ."
+    },
+    {
+      "external_id": "web-0017",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co zrobi kompilator TypeScript?\n\n```ts\nconst p: Readonly<{ x: number }> = { x: 1 };\np.x = 2;\n```",
+      "options": [
+        "Zmieni wartość, a `Readonly` działa tylko w czasie wykonania",
+        "Zgłosi błąd dopiero przy uruchomieniu programu",
+        "Zamrozi obiekt i zignoruje przypisanie",
+        "Zgłosi błąd: właściwość `x` jest tylko do odczytu"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`Readonly` działa tylko na poziomie typów: kompilator blokuje przypisanie, ale w JavaScripcie obiekt nie jest zamrożony. Zamrożenie w czasie wykonania daje `Object.freeze`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype",
+      "video_hook": "Typy znikają po kompilacji, więc czy readonly naprawdę chroni dane?"
+    },
+    {
+      "external_id": "web-0018",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Którą metodę HTTP specyfikacja definiuje jako idempotentną?",
+      "options": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "CONNECT"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Metoda idempotentna daje ten sam skutek przy jednym i wielu identycznych wywołaniach. `PUT` zastępuje zasób, więc ponowienie niczego nie zmienia, a `POST` zwykle tworzy kolejny zasób.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+      "video_hook": "Kliknąłeś „zapłać” dwa razy. Która metoda HTTP jest na to odporna?"
+    },
+    {
+      "external_id": "web-0019",
+      "difficulty": 1,
+      "time_limit_s": 45,
+      "body_md": "Co oznacza kod odpowiedzi HTTP 401, a czym różni się od 403?",
+      "options": [
+        "401: zasób nie istnieje; 403: zasób został przeniesiony",
+        "401: błąd serwera; 403: błąd klienta",
+        "401: brak lub błędne uwierzytelnienie; 403: uwierzytelniony, ale bez uprawnień",
+        "401: brak uprawnień; 403: brak uwierzytelnienia"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`401 Unauthorized` oznacza w praktyce „nie wiem, kim jesteś”, a `403 Forbidden` „wiem, kim jesteś, ale nie masz dostępu”. Pomylenie ich to częsty błąd w API.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401",
+      "video_hook": "401 i 403 brzmią podobnie, a znaczą co innego."
+    },
+    {
+      "external_id": "web-0020",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jaki kod odpowiedzi jest najwłaściwszy po poprawnym utworzeniu zasobu przez `POST`?",
+      "options": [
+        "201 Created",
+        "200 OK",
+        "202 Accepted",
+        "204 No Content"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`201` informuje, że zasób powstał, i zwykle zawiera nagłówek `Location` z jego adresem. `202` oznacza przyjęcie do przetworzenia później, a `204` brak treści.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/201",
+      "video_hook": "Zwracasz 200 po każdym POST. Czy to na pewno poprawne?"
+    },
+    {
+      "external_id": "web-0021",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Który kod przekierowania oznacza trwałą zmianę adresu i nakazuje zachować metodę żądania (np. `POST`)?",
+      "options": [
+        "301",
+        "302",
+        "303",
+        "308"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`301` i `302` w praktyce pozwalają przeglądarkom zmienić `POST` na `GET`. `308` (trwałe) i `307` (tymczasowe) wymagają zachowania metody i ciała żądania.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/308",
+      "video_hook": "Cztery kody przekierowań i tylko jeden robi dokładnie to, o co prosisz."
+    },
+    {
+      "external_id": "web-0022",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Który kod odpowiedzi HTTP sygnalizuje przekroczenie limitu liczby żądań?",
+      "options": [
+        "408",
+        "429",
+        "413",
+        "503"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`429 Too Many Requests` informuje klienta, że wysłał zbyt wiele żądań, a nagłówek `Retry-After` może podpowiadać, kiedy ponowić. `503` oznacza niedostępność usługi, a `408` przekroczenie czasu żądania.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+      "video_hook": "Serwer mówi „zwolnij”. Jakim kodem?"
+    },
+    {
+      "external_id": "web-0023",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co robi atrybut `HttpOnly` ciasteczka?",
+      "options": [
+        "Wysyła ciasteczko tylko przez HTTPS",
+        "Ogranicza ciasteczko do jednej domeny",
+        "Ukrywa ciasteczko przed JavaScriptem (`document.cookie`)",
+        "Szyfruje wartość ciasteczka"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`HttpOnly` utrudnia kradzież ciasteczka sesji przez wstrzyknięty skrypt (XSS), ale nie chroni przed CSRF. Wysyłanie tylko przez HTTPS to `Secure`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "video_hook": "Ciasteczko, którego nie widzi nawet twój własny JavaScript. Po co?"
+    },
+    {
+      "external_id": "web-0024",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Kiedy przeglądarka dołącza ciasteczko z `SameSite=Lax` do żądania wysłanego z innej witryny?",
+      "options": [
+        "Przy nawigacji najwyższego poziomu metodą bezpieczną, np. po kliknięciu linku (GET)",
+        "Nigdy, w żadnym żądaniu",
+        "Zawsze, tak jak bez atrybutu SameSite",
+        "Tylko przy żądaniach POST z formularzy"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`Lax` blokuje ciasteczko w żądaniach pobocznych (obrazki, `fetch`, formularze POST z innej witryny), ale przepuszcza zwykłe wejście przez link. `Strict` blokuje także to.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "video_hook": "Link z maila działa i jesteś zalogowany, a formularz z obcej strony nie."
+    },
+    {
+      "external_id": "web-0025",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Kto egzekwuje politykę CORS?",
+      "options": [
+        "Serwer, który odrzuca żądania spoza swojej domeny",
+        "Protokół HTTP na poziomie sieci",
+        "Zapora sieciowa przed serwerem",
+        "Przeglądarka, na podstawie nagłówków odpowiedzi serwera"
+      ],
+      "correct_index": 3,
+      "explanation_md": "CORS to mechanizm przeglądarki: serwer tylko wysyła nagłówki (`Access-Control-Allow-Origin`), a przeglądarka decyduje, czy skrypt dostanie odpowiedź. Narzędzia takie jak `curl` w ogóle go nie stosują.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "video_hook": "Błąd CORS w konsoli, a w curlu wszystko działa. Dlaczego?"
+    },
+    {
+      "external_id": "web-0026",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Kiedy przeglądarka wysyła żądanie preflight (`OPTIONS`) przed właściwym żądaniem?",
+      "options": [
+        "Przed każdym żądaniem GET",
+        "Przed „niesimple” żądaniem międzydomenowym, np. z metodą PUT lub niestandardowym nagłówkiem",
+        "Tylko po wcześniejszym błędzie serwera",
+        "Tylko przy połączeniach WebSocket"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Preflight pyta serwer, czy dozwolone jest właściwe żądanie. Proste żądania (GET, POST z prostym typem treści i bez własnych nagłówków) go nie wymagają.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "video_hook": "Wysyłasz jedno żądanie, a w sieci widać dwa. Skąd drugie?"
+    },
+    {
+      "external_id": "web-0027",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co najlepiej chroni przed CSRF przy sesji opartej na ciasteczku?",
+      "options": [
+        "Atrybut `HttpOnly` na ciasteczku",
+        "Samo użycie HTTPS",
+        "`SameSite` oraz sprawdzanie nagłówka `Origin` lub token CSRF",
+        "Ukrycie adresu endpointu"
+      ],
+      "correct_index": 2,
+      "explanation_md": "CSRF wykorzystuje to, że przeglądarka sama dołącza ciasteczka do żądań z obcej strony. `HttpOnly` chroni przed odczytem ciasteczka przez skrypt, a nie przed jego wysłaniem.",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "video_hook": "Obca strona wysyła żądanie w twoim imieniu. Jak to zablokować?"
+    },
+    {
+      "external_id": "web-0028",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Jak najskuteczniej zapobiegać XSS przy wyświetlaniu danych użytkownika?",
+      "options": [
+        "Kodować (escapować) dane w kontekście, w którym są wstawiane (HTML, atrybut, JavaScript)",
+        "Ograniczyć długość pól formularza",
+        "Używać wyłącznie HTTPS",
+        "Przechowywać tokeny w localStorage"
+      ],
+      "correct_index": 0,
+      "explanation_md": "XSS powstaje, gdy dane użytkownika są interpretowane jako kod. Frameworki takie jak React domyślnie escapują treść, więc ryzyko pojawia się np. przy `dangerouslySetInnerHTML`.",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "video_hook": "Komentarz użytkownika, który wykonuje się jak kod na twojej stronie."
+    },
+    {
+      "external_id": "web-0029",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego trzymanie tokenu sesji w `localStorage` jest ryzykowne?",
+      "options": [
+        "localStorage jest czyszczony po każdym żądaniu",
+        "Token jest automatycznie wysyłany do wszystkich domen",
+        "localStorage nie przechowuje napisów",
+        "Dowolny skrypt na stronie (np. po XSS) może go odczytać"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Dane w `localStorage` są dostępne dla całego JavaScriptu na stronie. Ciasteczko `HttpOnly` jest niedostępne dla skryptów, dlatego jest bezpieczniejsze dla sesji.",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "video_hook": "JWT w localStorage to popularny samouczek i popularna luka."
+    },
+    {
+      "external_id": "web-0030",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co oznacza nagłówek `Cache-Control: no-store`?",
+      "options": [
+        "Odpowiedź można przechowywać, ale trzeba ją za każdym razem rewalidować",
+        "Odpowiedzi nie wolno zapisywać w żadnej pamięci podręcznej",
+        "Odpowiedź można cache’ować tylko w przeglądarce",
+        "Odpowiedź jest ważna zero sekund, ale można użyć ETag"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`no-store` zabrania zapisu odpowiedzi, a `no-cache` pozwala ją zapisać, ale wymaga rewalidacji przed użyciem. Dla danych wrażliwych używa się `no-store`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control",
+      "video_hook": "no-cache wcale nie znaczy „bez cache”. Co znaczy?"
+    },
+    {
+      "external_id": "web-0031",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy nagłówek `ETag` razem z `If-None-Match`?",
+      "options": [
+        "Do szyfrowania treści odpowiedzi",
+        "Do identyfikacji sesji użytkownika",
+        "Do warunkowego pobierania: serwer zwraca 304 bez treści, jeśli zasób się nie zmienił",
+        "Do kompresji odpowiedzi"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Klient odsyła ostatnio otrzymany `ETag` w `If-None-Match`. Jeśli zasób jest ten sam, serwer odpowiada `304 Not Modified` i oszczędza transfer.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag",
+      "video_hook": "Serwer odpowiada „nic się nie zmieniło” i to wystarczy."
+    },
+    {
+      "external_id": "web-0032",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co zapewnia TLS w HTTPS?",
+      "options": [
+        "Szyfrowanie transmisji, jej integralność i uwierzytelnienie serwera",
+        "Szyfrowanie danych zapisanych w bazie serwera",
+        "Uwierzytelnienie użytkownika aplikacji",
+        "Ochronę przed XSS i CSRF"
+      ],
+      "correct_index": 0,
+      "explanation_md": "TLS chroni dane w drodze między przeglądarką a serwerem oraz potwierdza tożsamość serwera certyfikatem. Nie chroni danych w spoczynku ani przed błędami aplikacji.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+      "video_hook": "Kłódka w przeglądarce to nie to samo co bezpieczna aplikacja."
+    },
+    {
+      "external_id": "web-0033",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co oznacza bezstanowość (stateless) w REST?",
+      "options": [
+        "Serwer nie może korzystać z bazy danych",
+        "Odpowiedzi nigdy nie mogą być zapisywane w cache",
+        "Klient nie może wysyłać nagłówków",
+        "Każde żądanie zawiera informacje potrzebne do jego obsłużenia, a serwer nie trzyma stanu rozmowy z klientem między żądaniami"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Bezstanowość upraszcza skalowanie: każda instancja serwera może obsłużyć dowolne żądanie. Uwierzytelnienie jest dołączane do każdego żądania, np. w ciasteczku lub nagłówku.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/REST",
+      "video_hook": "Serwer nie pamięta, kim jesteś. A jednak jesteś zalogowany. Jak?"
+    },
+    {
+      "external_id": "web-0034",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Który selektor CSS ma najwyższą specyficzność?",
+      "options": [
+        "`.nav.item.active.link`",
+        "`#menu`",
+        "`ul li a:hover`",
+        "`div.card > p`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Specyficzność porównuje się po kolei: identyfikatory, potem klasy i pseudoklasy, na końcu elementy. Jeden `#id` wygrywa z dowolną liczbą klas.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+      "video_hook": "Cztery klasy przegrywają z jednym identyfikatorem. Dlaczego?"
+    },
+    {
+      "external_id": "web-0035",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Jak działa `box-sizing: border-box`?",
+      "options": [
+        "Margines wlicza się do szerokości elementu",
+        "Padding jest doliczany poza szerokością elementu",
+        "Szerokość i wysokość elementu obejmują padding oraz border",
+        "Border jest pomijany w obliczeniach"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Domyślnie (`content-box`) padding i border powiększają element ponad ustawioną szerokość. Z `border-box` rozmiar jest przewidywalny, dlatego wiele projektów ustawia go globalnie.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing",
+      "video_hook": "Element ma 200 px szerokości, a na ekranie 240. Skąd różnica?"
+    },
+    {
+      "external_id": "web-0036",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Kiedy Server-Sent Events (SSE) wystarczą zamiast WebSocket?",
+      "options": [
+        "Gdy dane płyną tylko od serwera do klienta, np. powiadomienia lub postęp zadania",
+        "Gdy potrzebna jest dwukierunkowa komunikacja binarna",
+        "Gdy klient wysyła strumień plików do serwera",
+        "Gdy przeglądarki mają łączyć się bezpośrednio między sobą"
+      ],
+      "correct_index": 0,
+      "explanation_md": "SSE to jednokierunkowy strumień tekstu po zwykłym HTTP z automatycznym ponawianiem połączenia. WebSocket jest potrzebny, gdy obie strony wysyłają dane w dowolnym momencie.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events",
+      "video_hook": "Czat potrzebuje WebSocket, a pasek postępu już nie."
+    },
+    {
+      "external_id": "web-0037",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego w Reakcie nie należy mutować stanu (np. `items.push(x)` na tablicy ze stanu)?",
+      "options": [
+        "`push` jest zabroniony przez język JavaScript",
+        "Stan jest zamrożony i `push` zawsze zgłasza błąd",
+        "Mutacja usuwa istniejące elementy tablicy",
+        "React porównuje referencje, więc mutacja bez nowej referencji może nie wywołać ponownego renderowania"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Stan należy traktować jak niezmienny: zamiast mutacji tworzymy nową tablicę (`[...items, x]`) i przekazujemy ją do settera. Wtedy React wie, że coś się zmieniło.",
+      "source_url": "https://react.dev/learn/updating-arrays-in-state",
+      "video_hook": "Zmieniasz stan, a ekran stoi w miejscu."
+    },
+    {
+      "external_id": "web-0038",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Kiedy wykona się efekt `useEffect(fn, [])`?",
+      "options": [
+        "Przy każdym renderze komponentu",
+        "Po zamontowaniu komponentu, a nie po kolejnych renderach (w trybie deweloperskim Strict Mode uruchamia go dodatkowo ponownie)",
+        "Tylko przy odmontowaniu komponentu",
+        "Przed pierwszym renderem"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Pusta tablica zależności oznacza „bez zależności”, więc efekt nie jest uruchamiany ponownie po zmianach. W trybie deweloperskim React celowo montuje komponent dwa razy, żeby wykryć niepoprawne czyszczenie.",
+      "source_url": "https://react.dev/reference/react/useEffect",
+      "video_hook": "Efekt uruchomił się dwa razy. To nie błąd, tylko Strict Mode."
+    },
+    {
+      "external_id": "web-0039",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Po co w Reakcie przekazujemy `key` do elementów listy?",
+      "options": [
+        "Służy do stylowania elementów",
+        "Służy do sortowania listy",
+        "Pozwala Reactowi rozpoznać, który element listy jest który między kolejnymi renderami",
+        "Szyfruje dane elementu"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Stabilne, unikalne klucze (np. identyfikator z bazy) pozwalają zachować stan i uniknąć zbędnych przebudowań. Indeks tablicy jako klucz psuje się, gdy kolejność się zmienia.",
+      "source_url": "https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key",
+      "video_hook": "Usunąłeś jeden element z listy, a w formularzu zmieniła się zła wartość."
+    },
+    {
+      "external_id": "web-0040",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Który komponent w Next.js (App Router) musi mieć dyrektywę `\"use client\"`?",
+      "options": [
+        "Taki, który używa stanu (`useState`) lub obsługi zdarzeń w przeglądarce",
+        "Taki, który pobiera dane z bazy danych",
+        "Każdy komponent zawierający JSX",
+        "Taki, który renderuje listę elementów"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Domyślnie komponenty są serwerowe. Dyrektywa jest potrzebna tylko tam, gdzie jest interakcja (stan, efekty, zdarzenia) albo API przeglądarki.",
+      "source_url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "video_hook": "Jedna dyrektywa decyduje, gdzie wykonuje się twój kod."
+    },
+    {
+      "external_id": "web-0041",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co dzieje się z kodem Server Componentu po stronie przeglądarki?",
+      "options": [
+        "Cały kod komponentu jest pobierany i uruchamiany w przeglądarce",
+        "Przeglądarka wykonuje zapytania do bazy danych",
+        "Kod jest wysyłany, ale zaciemniony",
+        "Kod komponentu i jego zależności nie trafiają do paczki JavaScript; przeglądarka dostaje wynik renderowania"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Server Components renderują się na serwerze i wysyłają do przeglądarki gotowy wynik, bez własnego JavaScriptu. Dzięki temu paczka jest mniejsza, a sekrety (klucze, zapytania do bazy) zostają na serwerze.",
+      "source_url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "video_hook": "Ciężka biblioteka na stronie, która nie dodaje ani kilobajta do przeglądarki."
+    },
+    {
+      "external_id": "web-0042",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym jest zasada tego samego pochodzenia (same-origin policy)?",
+      "options": [
+        "Zakaz wysyłania jakichkolwiek żądań do innych domen",
+        "Skrypt z jednego źródła (schemat, host, port) nie może odczytać odpowiedzi z innego źródła bez zgody tego źródła",
+        "Wymóg, by wszystkie zasoby były serwowane przez HTTPS",
+        "Ograniczenie strony do jednej karty przeglądarki"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Żądania do innych źródeł zwykle wychodzą, ale przeglądarka nie pozwala skryptowi odczytać odpowiedzi. CORS to sposób, w jaki serwer może na to zezwolić.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
+      "video_hook": "Przeglądarka wysyła żądanie, ale nie pokaże ci odpowiedzi."
+    },
+    {
+      "external_id": "web-0043",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Po co w przepływie OAuth stosuje się parametr `state`?",
+      "options": [
+        "Przechowuje token dostępu użytkownika",
+        "Wskazuje adres, na który wraca użytkownik po wylogowaniu",
+        "Chroni przed CSRF: callback musi zwrócić tę samą wartość, którą aplikacja wysłała na początku",
+        "Szyfruje kod autoryzacyjny"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Aplikacja generuje losową wartość, zapisuje ją w sesji i porównuje z tą, która wróciła w callbacku. Bez tego atakujący mógłby podsunąć użytkownikowi własny kod autoryzacyjny.",
+      "source_url": "https://datatracker.ietf.org/doc/html/rfc6749#section-10.12",
+      "video_hook": "Logujesz się przez Google i ktoś podmienia ci konto. Jak temu zapobiec?"
+    },
+    {
+      "external_id": "web-0044",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różni się `<script defer>` od `<script async>`?",
+      "options": [
+        "`defer` wykonuje skrypty po sparsowaniu dokumentu, w kolejności; `async` wykonuje skrypt zaraz po pobraniu, bez gwarancji kolejności",
+        "`defer` blokuje parsowanie strony, a `async` nie",
+        "`async` wykonuje skrypty w kolejności, a `defer` losowo",
+        "Oba działają identycznie"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Oba pobierają skrypt równolegle z parsowaniem HTML. `defer` zachowuje kolejność i czeka na koniec dokumentu, a `async` uruchamia się, gdy tylko skrypt jest gotowy.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script",
+      "video_hook": "Dwa słowa kluczowe, które przyspieszają stronę. Czym się różnią?"
+    },
+    {
+      "external_id": "web-0045",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy nagłówek `Strict-Transport-Security` (HSTS)?",
+      "options": [
+        "Blokuje wykonywanie skryptów z obcych domen",
+        "Włącza kompresję odpowiedzi",
+        "Wymusza uwierzytelnienie użytkownika",
+        "Nakazuje przeglądarce łączyć się z domeną wyłącznie przez HTTPS przez podany czas"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Po otrzymaniu HSTS przeglądarka sama zamienia `http://` na `https://` dla tej domeny, co chroni przed atakami z obniżeniem szyfrowania. Blokowanie obcych skryptów to zadanie CSP.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+      "video_hook": "Wpisujesz http, a przeglądarka i tak łączy się przez https."
+    },
+    {
+      "external_id": "web-0046",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Przed czym głównie chroni `Content-Security-Policy`?",
+      "options": [
+        "Przed atakami typu DDoS",
+        "Ogranicza źródła skryptów i zasobów, utrudniając wykonanie wstrzykniętego kodu (XSS)",
+        "Przed przechwyceniem ruchu w sieci",
+        "Przed odgadnięciem hasła"
+      ],
+      "correct_index": 1,
+      "explanation_md": "CSP to lista dozwolonych źródeł skryptów, stylów i innych zasobów. Nawet jeśli atakujący wstrzyknie `<script>`, przeglądarka go nie uruchomi, jeśli nie pasuje do polityki.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+      "video_hook": "Drugi mur obronny, gdy escapowanie zawiedzie."
+    },
+    {
+      "external_id": "web-0047",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Po co klient dołącza nagłówek `Idempotency-Key` do żądania `POST`?",
+      "options": [
+        "Aby zaszyfrować treść żądania",
+        "Aby przyspieszyć odpowiedź dzięki cache",
+        "Aby bezpiecznie ponowić żądanie bez podwójnego wykonania operacji",
+        "Aby uwierzytelnić klienta"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Serwer zapamiętuje wynik pierwszego żądania z danym kluczem i przy ponowieniu zwraca ten sam wynik zamiast powtarzać operację. To ochrona przed podwójną płatnością przy timeoutach.",
+      "source_url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "video_hook": "Sieć zamrożona, kliknąłeś dwa razy. Czy zapłacisz dwa razy?"
+    }
+  ]
+}
