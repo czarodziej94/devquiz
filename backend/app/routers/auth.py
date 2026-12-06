@@ -101,7 +101,11 @@ async def _google_profile(token: dict) -> ProviderProfile:
 @router.get("/{provider}/login")
 async def login(provider: str, request: Request) -> Response:
     client = _client(provider, get_oauth())
-    return await client.authorize_redirect(request, _redirect_uri(provider))  # type: ignore[no-any-return]
+    # Without ``prompt`` both providers silently reuse the account the browser is already signed
+    # in with, so the user could never pick a different one.
+    return await client.authorize_redirect(  # type: ignore[no-any-return]
+        request, _redirect_uri(provider), prompt="select_account"
+    )
 
 
 @router.get("/{provider}/callback")

@@ -239,6 +239,7 @@ async def test_login_redirects_to_the_provider_with_a_state_and_public_redirect_
     assert url.netloc == "github.com"
     query = dict(p.split("=", 1) for p in url.query.split("&"))
     assert len(query["state"]) >= 16
+    assert query["prompt"] == "select_account"  # lets the user choose a different account
     assert query["redirect_uri"].startswith(ORIGIN.replace(":", "%3A").replace("/", "%2F"))
     cookie = resp.headers["set-cookie"].lower()
     assert "dq_oauth=" in cookie and "httponly" in cookie and "samesite=lax" in cookie
