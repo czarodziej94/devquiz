@@ -13,6 +13,7 @@ from app.routers.auth import router as auth_router
 from app.routers.catalog import router as catalog_router
 from app.routers.games import router as games_router
 from app.routers.health import router as health_router
+from app.routers.leaderboard import router as leaderboard_router
 from app.routers.me import router as me_router
 
 
@@ -27,6 +28,7 @@ app = FastAPI(title="DevQuiz API", lifespan=lifespan)
 app.include_router(health_router)
 app.include_router(catalog_router)
 app.include_router(games_router)
+app.include_router(leaderboard_router)
 app.include_router(auth_router)
 app.include_router(me_router)
 register_error_handlers(app)

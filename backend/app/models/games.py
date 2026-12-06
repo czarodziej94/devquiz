@@ -25,6 +25,15 @@ class GameSession(IdMixin, Base):
         CheckConstraint("mode IN ('learning', 'ladder')", name="mode_valid"),
         CheckConstraint("status IN ('active', 'finished', 'abandoned')", name="status_valid"),
         Index("ix_game_sessions_ranking", "mode", "finished_at", "score"),
+        # Serves the all-time board: best finished game per player via DISTINCT ON (user_id), as
+        # an index-only scan. Measured on 200k games / 20k players: 111 ms -> 43 ms.
+        Index(
+            "ix_game_sessions_best_per_user",
+            "user_id",
+            text("score DESC"),
+            "finished_at",
+            postgresql_where=text("mode = 'ladder' AND status = 'finished' AND score > 0"),
+        ),
         # At most one active ladder per user, enforced by the database: two parallel
         # "start ladder" requests cannot both succeed (a row lock cannot help, no row exists yet).
         Index(

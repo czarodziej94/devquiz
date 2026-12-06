@@ -160,6 +160,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/leaderboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Leaderboard */
+        get: operations["get_leaderboard_api_leaderboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/{provider}/login": {
         parameters: {
             query?: never;
@@ -375,6 +392,35 @@ export interface components {
              */
             db: "ok" | "error";
         };
+        /** LeaderboardEntryOut */
+        LeaderboardEntryOut: {
+            /** Rank */
+            rank: number;
+            /** Display Name */
+            display_name: string;
+            /** Score */
+            score: number;
+            /**
+             * Finished At
+             * Format: date-time
+             */
+            finished_at: string;
+        };
+        /** LeaderboardOut */
+        LeaderboardOut: {
+            /** Scope */
+            scope: string;
+            /** Season */
+            season: string | null;
+            /** Entries */
+            entries: components["schemas"]["LeaderboardEntryOut"][];
+            /** Has More */
+            has_more: boolean;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
         /**
          * Lifeline
          * @enum {string}
@@ -437,6 +483,11 @@ export interface components {
              */
             hidden_options: number[];
         };
+        /**
+         * Scope
+         * @enum {string}
+         */
+        Scope: "season" | "all_time";
         /**
          * SessionStatus
          * @enum {string}
@@ -725,6 +776,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GameStateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_leaderboard_api_leaderboard_get: {
+        parameters: {
+            query?: {
+                scope?: components["schemas"]["Scope"];
+                track_slug?: string | null;
+                category_slug?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaderboardOut"];
                 };
             };
             /** @description Validation Error */
