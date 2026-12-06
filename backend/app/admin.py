@@ -97,7 +97,7 @@ class QuestionAdmin(ModelView, model=Question):
         Question.source,
     ]
     page_size = 50
-    page_size_options = [25, 50, 100]
+    page_size_options = [25, 50, 100, 250]
     column_searchable_list = [Question.external_id]
     column_default_sort = [(Question.external_id, False)]
     column_filters = [
