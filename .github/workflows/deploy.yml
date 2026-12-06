@@ -50,7 +50,7 @@ jobs:
             --image "$REGISTRY/api:${{ github.sha }}" \
             --service-account "$API_SA" \
             --set-cloudsql-instances "$SQL_INSTANCE" \
-            --set-secrets DATABASE_URL=database-url:latest \
+            --set-secrets DATABASE_URL=database-url:latest,SESSION_SECRET=session-secret:latest \
             --set-env-vars ENV=prod \
             --command alembic \
             --args upgrade,head \
@@ -67,7 +67,7 @@ jobs:
             --image "$REGISTRY/api:${{ github.sha }}" \
             --service-account "$API_SA" \
             --set-cloudsql-instances "$SQL_INSTANCE" \
-            --set-secrets DATABASE_URL=database-url:latest \
+            --set-secrets DATABASE_URL=database-url:latest,SESSION_SECRET=session-secret:latest \
             --set-env-vars ENV=prod \
             --command python \
             --args=-m,app.cli.import_questions,content \
@@ -77,6 +77,13 @@ jobs:
       - name: Import questions (new ones arrive as drafts)
         run: gcloud run jobs execute devquiz-import --region "$REGION" --wait
 
+      - name: Read web URL
+        id: web
+        run: |
+          # The web service already exists; its URL is the public origin used by OAuth.
+          url=$(gcloud run services describe devquiz-web --region "$REGION" --format='value(status.url)')
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
       - name: Deploy api
         run: |
           gcloud run deploy devquiz-api \
@@ -84,8 +91,8 @@ jobs:
             --image "$REGISTRY/api:${{ github.sha }}" \
             --service-account "$API_SA" \
             --set-cloudsql-instances "$SQL_INSTANCE" \
-            --set-secrets DATABASE_URL=database-url:latest,ADMIN_PASSWORD=admin-password:latest,SESSION_SECRET=session-secret:latest \
-            --set-env-vars ENV=prod \
+            --set-secrets DATABASE_URL=database-url:latest,SESSION_SECRET=session-secret:latest,GOOGLE_CLIENT_ID=google-client-id:latest,GOOGLE_CLIENT_SECRET=google-client-secret:latest,GITHUB_CLIENT_ID=github-client-id:latest,GITHUB_CLIENT_SECRET=github-client-secret:latest \
+            --set-env-vars ENV=prod,PUBLIC_BASE_URL="${{ steps.web.outputs.url }}" \
             --allow-unauthenticated \
             --min-instances 0 \
             --max-instances 2 \

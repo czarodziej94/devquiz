@@ -10,14 +10,14 @@ Everything below was created once with `gcloud` (no Terraform at this stage). No
 | Artifact Registry | `devquiz` (Docker) | cleanup policy: `artifact-registry-cleanup.json` |
 | Cloud SQL | `devquiz-db`, PostgreSQL 17, `db-f1-micro`, 10 GB SSD, zonal, **no backups yet** | enable backups in stage 6 |
 | Secret Manager | `database-url` | `postgresql+asyncpg://...` URL using the Cloud SQL socket |
-| Secret Manager | `admin-password`, `session-secret` | SQLAdmin login password and session signing key (random, created in stage 2); read the password with `gcloud secrets versions access latest --secret=admin-password` |
+| Secret Manager | `session-secret`, `google-client-id`, `google-client-secret`, `github-client-id`, `github-client-secret` | `session-secret` signs the OAuth state cookie (random, from stage 2); the OAuth app credentials come from the Google and GitHub consoles (stage 3). `admin-password` is no longer used: the panel is for accounts with `is_admin` (`python -m app.cli.make_admin`) |
 | Cloud Run services | `devquiz-api`, `devquiz-web` | `min-instances=0`, `max-instances=2` |
 | Cloud Run job | `devquiz-migrate` | runs `alembic upgrade head` before each `api` deploy |
 | Cloud Run job | `devquiz-import` | imports `content/*.json` (baked into the `api` image) as drafts; never overwrites approved questions |
 
 ## Service accounts
 
-- `devquiz-api`: runtime of `api` and the migration/import jobs. `roles/cloudsql.client` (project) and `roles/secretmanager.secretAccessor` on `database-url`, `admin-password` and `session-secret` only.
+- `devquiz-api`: runtime of `api` and the migration/import jobs. `roles/cloudsql.client` (project) and `roles/secretmanager.secretAccessor` on `database-url`, `session-secret` and the four OAuth secrets only.
 - `devquiz-web`: runtime of `web`. No roles.
 - `github-deployer`: used by GitHub Actions. `roles/run.admin` (project), `roles/artifactregistry.writer` on the `devquiz` repository, `roles/iam.serviceAccountUser` on the two runtime accounts.
 
