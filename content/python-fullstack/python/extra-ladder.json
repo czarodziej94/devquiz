@@ -1,0 +1,263 @@
+{
+  "track": "python-fullstack",
+  "category": "python",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "py-0046",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Który z tych typów wbudowanych w Pythonie jest niemutowalny?",
+      "options": [
+        "`list`",
+        "`dict`",
+        "`tuple`",
+        "`set`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Krotka (`tuple`) nie pozwala zmieniać, dodawać ani usuwać elementów po utworzeniu. Listy, słowniki i zbiory są mutowalne.",
+      "source_url": "https://docs.python.org/3/library/stdtypes.html#immutable-sequence-types",
+      "video_hook": "Jedna z tych czterech struktur nie pozwala niczego zmienić."
+    },
+    {
+      "external_id": "py-0047",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Który operator wykonuje dzielenie całkowite (z zaokrągleniem w dół)?",
+      "options": [
+        "`%`",
+        "`**`",
+        "`/`",
+        "`//`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`//` zwraca wynik dzielenia zaokrąglony w dół, np. `7 // 2` to `3`. `/` zawsze zwraca `float`, `%` to reszta, a `**` potęgowanie.",
+      "source_url": "https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations",
+      "video_hook": "Jeden ukośnik czy dwa? To robi różnicę."
+    },
+    {
+      "external_id": "py-0048",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co robi instrukcja `pass`?",
+      "options": [
+        "Nie robi nic; jest pustym miejscem tam, gdzie składnia wymaga instrukcji",
+        "Pomija bieżącą iterację pętli",
+        "Zgłasza wyjątek `NotImplementedError`",
+        "Przerywa działanie pętli"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`pass` to pusta instrukcja, przydatna np. w pustej klasie lub funkcji. Przerwanie pętli to `break`, a pominięcie iteracji to `continue`.",
+      "source_url": "https://docs.python.org/3/reference/simple_stmts.html#the-pass-statement",
+      "video_hook": "Najkrótsza instrukcja w Pythonie nic nie robi."
+    },
+    {
+      "external_id": "py-0049",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co zwraca `bool([])`?",
+      "options": [
+        "`True`",
+        "`False`",
+        "`None`",
+        "`TypeError`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Puste kolekcje (`[]`, `{}`, `()`, `\"\"`), `0` i `None` są w kontekście logicznym fałszywe. Dlatego `if items:` sprawdza, czy lista nie jest pusta.",
+      "source_url": "https://docs.python.org/3/library/stdtypes.html#truth-value-testing",
+      "video_hook": "Pusta lista jest prawdą czy fałszem?"
+    },
+    {
+      "external_id": "py-0050",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Po co w skrypcie pisze się `if __name__ == \"__main__\":`?",
+      "options": [
+        "Żeby oznaczyć funkcję jako publiczną",
+        "Żeby Python wykonał plik w osobnym wątku",
+        "Żeby kod pod warunkiem uruchamiał się tylko wtedy, gdy plik jest uruchamiany bezpośrednio, a nie importowany",
+        "Żeby przyspieszyć import modułu"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Gdy plik jest uruchamiany bezpośrednio, `__name__` ma wartość `\"__main__\"`. Przy imporcie `__name__` jest nazwą modułu, więc kod pod warunkiem się nie wykona.",
+      "source_url": "https://docs.python.org/3/library/__main__.html",
+      "video_hook": "Dlaczego import pliku nie powinien nic uruchamiać?"
+    },
+    {
+      "external_id": "py-0051",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint(list(range(2, 8, 2)))\n```",
+      "options": [
+        "`[2, 3, 4, 5, 6, 7]`",
+        "`[4, 6, 8]`",
+        "`[2, 4, 6, 8]`",
+        "`[2, 4, 6]`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`range(start, stop, step)` nie zawiera `stop`, więc od 2 co 2 dochodzimy do 6.",
+      "source_url": "https://docs.python.org/3/library/stdtypes.html#range",
+      "video_hook": "Zakres, w którym ostatnia liczba nigdy nie wchodzi."
+    },
+    {
+      "external_id": "py-0052",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ndef f():\n    try:\n        return \"try\"\n    finally:\n        return \"finally\"\n\nprint(f())\n```",
+      "options": [
+        "`finally`",
+        "`try` i `finally` w dwóch liniach",
+        "`None`",
+        "`try`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Blok `finally` wykonuje się zawsze, a jego `return` zastępuje wcześniejszą wartość zwracaną (i tłumi wyjątek). Dlatego `return` w `finally` jest uważany za złą praktykę.",
+      "source_url": "https://docs.python.org/3/reference/compound_stmts.html#the-try-statement",
+      "video_hook": "Zwracasz wartość w try, a funkcja i tak oddaje coś innego."
+    },
+    {
+      "external_id": "py-0053",
+      "difficulty": 4,
+      "time_limit_s": 30,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint(round(0.5), round(1.5), round(2.5))\n```",
+      "options": [
+        "`1 2 3`",
+        "`0 2 2`",
+        "`0 1 2`",
+        "`1 2 2`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`round` zaokrągla połówki do najbliższej liczby parzystej (zaokrąglanie bankierskie), więc `0.5` to `0`, `1.5` to `2`, a `2.5` to `2`.",
+      "source_url": "https://docs.python.org/3/library/functions.html#round",
+      "video_hook": "round(2.5) to nie 3. Dlaczego?"
+    },
+    {
+      "external_id": "py-0054",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nimport asyncio\n\n\nasync def boom():\n    raise ValueError(\"x\")\n\n\nasync def main():\n    result = await asyncio.gather(boom(), asyncio.sleep(0, \"ok\"), return_exceptions=True)\n    print(result)\n\n\nasyncio.run(main())\n```",
+      "options": [
+        "`ValueError: x` (program kończy się wyjątkiem)",
+        "`['ok']`",
+        "`[ValueError('x'), 'ok']`",
+        "`[None, 'ok']`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Z `return_exceptions=True` wyjątek nie jest propagowany, tylko trafia do listy wyników na pozycji zadania, które go zgłosiło. Kolejność wyników odpowiada kolejności argumentów.",
+      "source_url": "https://docs.python.org/3/library/asyncio-task.html#asyncio.gather",
+      "video_hook": "gather bez przerywania, gdy jedno zadanie pada."
+    },
+    {
+      "external_id": "py-0055",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass A:\n    xs = [1, 2]\n    ys = [x * k for x in xs for k in xs]\n```",
+      "options": [
+        "`ys == [1, 2, 2, 4]` bez błędu",
+        "`TypeError`",
+        "`AttributeError`: klasa `A` nie ma atrybutu `xs`",
+        "`NameError`: `xs` nie jest zdefiniowane"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Wyrażenie po pierwszym `for` jest liczone w zakresie klasy, ale reszta składanej listy działa we własnym zakresie, który nie widzi zmiennych klasy. Drugie `xs` w `for k in xs` zgłasza więc `NameError`.",
+      "source_url": "https://docs.python.org/3/reference/executionmodel.html#resolution-of-names",
+      "video_hook": "Zmienna klasy widoczna w pierwszej pętli, a w drugiej już nie."
+    },
+    {
+      "external_id": "py-0056",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ntry:\n    raise ExceptionGroup(\"g\", [ValueError(1), TypeError(2)])\nexcept* ValueError as e:\n    print(\"V\", len(e.exceptions))\nexcept* TypeError as e:\n    print(\"T\", len(e.exceptions))\n```",
+      "options": [
+        "`V 1` i w kolejnej linii `T 1`",
+        "Tylko `V 1`, bo pierwsza pasująca klauzula kończy obsługę",
+        "`V 1`, a potem wyjątek `TypeError` nieobsłużony",
+        "`V 2`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`except*` dzieli grupę wyjątków: każda klauzula dostaje podgrupę pasujących wyjątków i wykonują się wszystkie klauzule, do których coś pasuje. Dlatego wypisane zostaną obie linie.",
+      "source_url": "https://docs.python.org/3/reference/compound_stmts.html#except-star",
+      "video_hook": "Jeden raise, dwa różne wyjątki i dwie obsłużone gałęzie."
+    },
+    {
+      "external_id": "py-0057",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ne = \"before\"\ntry:\n    raise ValueError\nexcept ValueError as e:\n    pass\nprint(e)\n```",
+      "options": [
+        "`None`",
+        "`NameError`: `e` nie jest zdefiniowane",
+        "`before`",
+        "`ValueError()`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Po wyjściu z bloku `except ... as e` Python usuwa nazwę `e`, żeby uniknąć cyklu referencji z śladem stosu. Usunięta zostaje też wcześniejsza wartość zmiennej o tej samej nazwie.",
+      "source_url": "https://docs.python.org/3/reference/compound_stmts.html#except-clause",
+      "video_hook": "Zmienna znika razem z blokiem except."
+    },
+    {
+      "external_id": "py-0058",
+      "difficulty": 5,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint(False == False in [False])\n```",
+      "options": [
+        "`TypeError`",
+        "`False`",
+        "`True`",
+        "`SyntaxError`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Operatory porównania się łączą: wyrażenie to `(False == False) and (False in [False])`, czyli `True and True`. Wartość środkowa jest liczona raz, a nie jako `(False == False) in [False]`.",
+      "source_url": "https://docs.python.org/3/reference/expressions.html#comparisons",
+      "video_hook": "Trzy operatory w jednym wyrażeniu i niespodziewany wynik."
+    },
+    {
+      "external_id": "py-0059",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass D:\n    def __get__(self, obj, owner=None):\n        return \"descriptor\"\n\n    def __set__(self, obj, value):\n        pass\n\n\nclass A:\n    x = D()\n\n\na = A()\na.__dict__[\"x\"] = \"instance\"\nprint(a.x)\n```",
+      "options": [
+        "`AttributeError`",
+        "`None`",
+        "`instance`",
+        "`descriptor`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Deskryptor z `__set__` (data descriptor) ma pierwszeństwo przed słownikiem instancji. Gdyby miał tylko `__get__`, wygrałaby wartość z `a.__dict__`.",
+      "source_url": "https://docs.python.org/3/howto/descriptor.html#descriptor-protocol",
+      "video_hook": "Wartość jest w obiekcie, a Python i tak jej nie zwraca."
+    },
+    {
+      "external_id": "py-0060",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ndef g():\n    try:\n        yield 1\n    except ValueError:\n        yield \"caught\"\n\n\nit = g()\nnext(it)\nprint(it.throw(ValueError))\n```",
+      "options": [
+        "`caught`",
+        "`1`",
+        "`StopIteration`",
+        "`ValueError` (wyjątek wychodzi na zewnątrz)"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`throw` wstrzykuje wyjątek w miejscu ostatniego `yield`. Generator go obsługuje i wykonuje kolejne `yield`, a `throw` zwraca wartość z tego `yield`.",
+      "source_url": "https://docs.python.org/3/reference/expressions.html#generator.throw",
+      "video_hook": "Wyjątek można wrzucić do generatora z zewnątrz."
+    },
+    {
+      "external_id": "py-0061",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nimport asyncio\n\n\nasync def slow():\n    await asyncio.sleep(1)\n    print(\"slow done\")\n\n\nasync def bad():\n    raise ValueError\n\n\nasync def main():\n    try:\n        async with asyncio.TaskGroup() as tg:\n            tg.create_task(slow())\n            tg.create_task(bad())\n    except* ValueError:\n        print(\"caught\")\n\n\nasyncio.run(main())\n```",
+      "options": [
+        "`slow done`, a potem `caught`",
+        "Tylko `caught`",
+        "Tylko `slow done`",
+        "Program kończy się nieobsłużonym `ExceptionGroup`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Gdy jedno zadanie w `TaskGroup` zgłosi wyjątek, grupa anuluje pozostałe, a po wyjściu z `async with` zgłasza `ExceptionGroup`. `slow` zostaje anulowane, zanim zdąży wypisać tekst.",
+      "source_url": "https://docs.python.org/3/library/asyncio-task.html#task-groups",
+      "video_hook": "Jedno zadanie pada i grupa zabija resztę."
+    }
+  ]
+}

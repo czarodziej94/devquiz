@@ -1,0 +1,263 @@
+{
+  "track": "python-fullstack",
+  "category": "claude",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "cl-0047",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest token w kontekście dużych modeli językowych?",
+      "options": [
+        "Fragmentem tekstu (np. częścią słowa), na jakie model dzieli wejście i wyjście",
+        "Jednym pełnym zdaniem",
+        "Jednostką pamięci karty graficznej",
+        "Hasłem dostępu do API"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Model przetwarza tekst jako sekwencję tokenów, czyli fragmentów słów, znaków lub symboli. Od liczby tokenów zależą limity kontekstu i koszt wywołań.",
+      "source_url": "",
+      "video_hook": "Model nie czyta słów. Czyta coś innego."
+    },
+    {
+      "external_id": "cl-0048",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co oznacza okno kontekstu (context window) modelu?",
+      "options": [
+        "Czas, przez jaki model pamięta użytkownika między rozmowami",
+        "Maksymalną liczbę tokenów (wejście wraz z wyjściem), jaką model może uwzględnić w jednym wywołaniu",
+        "Rozmiar interfejsu graficznego aplikacji",
+        "Liczbę równoległych użytkowników modelu"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Okno kontekstu to limit tokenów, które model „widzi” w jednym wywołaniu: prompt, historia rozmowy i generowana odpowiedź. Co się w nim nie mieści, model pomija.",
+      "source_url": "",
+      "video_hook": "Ile model naprawdę jest w stanie „zapamiętać” naraz?"
+    },
+    {
+      "external_id": "cl-0049",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Messages API jest bezstanowe. Co to oznacza dla aplikacji prowadzącej rozmowę?",
+      "options": [
+        "Historia jest zapamiętywana po adresie IP klienta",
+        "Serwer sam przechowuje historię rozmowy między wywołaniami",
+        "Aplikacja musi przy każdym wywołaniu odesłać całą potrzebną historię wiadomości",
+        "Rozmowa może mieć najwyżej jedną wiadomość użytkownika"
+      ],
+      "correct_index": 2,
+      "explanation_md": "API nie zapamiętuje wcześniejszych wywołań. Żeby model znał kontekst, klient wysyła w każdym żądaniu całą istotną historię (lub jej streszczenie).",
+      "source_url": "https://docs.claude.com/en/api/messages",
+      "video_hook": "Model nie pamięta Twojej poprzedniej wiadomości, dopóki mu jej nie odeślesz."
+    },
+    {
+      "external_id": "cl-0050",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest halucynacja modelu językowego?",
+      "options": [
+        "Odpowiedzią wygenerowaną zbyt wolno",
+        "Odmową odpowiedzi na pytanie",
+        "Błędem sieciowym podczas wywołania API",
+        "Brzmiącą wiarygodnie, lecz nieprawdziwą lub niepopartą źródłem odpowiedzią"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Halucynacja to wygenerowana treść, która wygląda przekonująco, ale jest fałszywa lub niepoparta danymi. Ogranicza się ją m.in. przez cytowanie źródeł, podanie dokumentów w kontekście i zgodę na odpowiedź „nie wiem”.",
+      "source_url": "",
+      "video_hook": "Pewny siebie, płynny i całkowicie zmyślony."
+    },
+    {
+      "external_id": "cl-0051",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Jaką rolę (`role`) mają wiadomości, które w Messages API generuje model?",
+      "options": [
+        "`assistant`",
+        "`tool`",
+        "`user`",
+        "`system`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Wiadomości modelu mają rolę `assistant`, a wiadomości aplikacji lub użytkownika `user`. Prompt systemowy przekazuje się osobnym parametrem `system`, a wyniki narzędzi wracają jako bloki `tool_result` w wiadomości `user`.",
+      "source_url": "https://docs.claude.com/en/api/messages",
+      "video_hook": "Dwie role w rozmowie i jedna osobna na instrukcje."
+    },
+    {
+      "external_id": "cl-0052",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Model zwrócił blok `tool_use`. Aplikacja wykonała narzędzie, ale w następnym żądaniu wysłała tylko nową wiadomość tekstową użytkownika, bez bloku `tool_result`. Co zwróci API?",
+      "options": [
+        "Odpowiedź, w której model sam zgaduje wynik narzędzia",
+        "Błąd walidacji: każdy `tool_use` musi mieć odpowiadający `tool_result` o tym samym `tool_use_id`",
+        "Wynik wykonania narzędzia po stronie serwera",
+        "Model zignoruje wcześniejsze wywołanie narzędzia i odpowie normalnie"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Każdy blok `tool_use` wymaga w kolejnej wiadomości `user` bloku `tool_result` z pasującym `tool_use_id`. Bez niego API odrzuca żądanie błędem 400.",
+      "source_url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview",
+      "video_hook": "Model prosi o narzędzie, a Ty zapominasz odpowiedzieć. API tego nie wybaczy."
+    },
+    {
+      "external_id": "cl-0053",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Jak w Claude Code hook `PreToolUse` może zablokować wywołanie narzędzia i poinformować o tym model?",
+      "options": [
+        "Usuwając plik `settings.json`",
+        "Hook nie może blokować wywołań, tylko je logować",
+        "Zwracając kod wyjścia 2 i wypisując powód na stderr",
+        "Zwracając kod wyjścia 0 i pustą odpowiedź"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Hook, który zakończy się kodem 2, blokuje wywołanie narzędzia, a tekst ze stderr jest przekazywany Claude'owi. Dzięki temu reguły bezpieczeństwa są wymuszane przez harness, a nie tylko prośbą w prompcie.",
+      "source_url": "https://docs.claude.com/en/docs/claude-code/hooks",
+      "video_hook": "Reguła, której model nie może obejść, bo nie on ją egzekwuje."
+    },
+    {
+      "external_id": "cl-0054",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "W specyfikacji MCP podział na tools, resources i prompts odzwierciedla, kto kontroluje ich użycie. Które przyporządkowanie jest poprawne?",
+      "options": [
+        "Tools: użytkownik; resources: model; prompts: aplikacja",
+        "Wszystkie trzy: tylko model",
+        "Wszystkie trzy: tylko użytkownik",
+        "Tools: model; resources: aplikacja; prompts: użytkownik"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Narzędzia (tools) są wywoływane przez model. Zasoby (resources) są kontekstem wybieranym przez aplikację, a prompty (prompts) wywołuje użytkownik, np. jako polecenie slash.",
+      "source_url": "https://modelcontextprotocol.io/specification",
+      "video_hook": "Trzy prymitywy MCP i trzech różnych decydentów."
+    },
+    {
+      "external_id": "cl-0055",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Używasz drugiego modelu jako sędziego (LLM-as-judge), który porównuje dwie odpowiedzi A i B. Jakie obciążenie warto kontrolować?",
+      "options": [
+        "Sędzia może faworyzować odpowiedź na określonej pozycji lub dłuższą, więc warto zamieniać kolejność i powtarzać ocenę",
+        "Sędzia nie może oceniać tekstów po polsku",
+        "Sędzia daje identyczne wyniki bez względu na prompt",
+        "Sędzia zawsze wybiera krótszą odpowiedź, bo jest tańsza"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Sędziowie LLM mają znane obciążenia, m.in. pozycyjne (faworyzowanie pierwszej lub drugiej odpowiedzi) i na długość. Standardowe środki to zamiana kolejności, jasna rubryka oceny i kalibracja na próbce ocenianej przez człowieka.",
+      "source_url": "",
+      "video_hook": "Sędzia AI, który ma swoje faworyty."
+    },
+    {
+      "external_id": "cl-0056",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Agent ma do dyspozycji kilkadziesiąt narzędzi i coraz częściej wybiera niewłaściwe. Które działanie jest najrozsądniejsze?",
+      "options": [
+        "Wyłączyć opisy narzędzi, żeby zmniejszyć kontekst",
+        "Zawęzić zestaw do narzędzi istotnych dla zadania, poprawić ich nazwy i opisy oraz rozdzielić zakresy",
+        "Wymusić `tool_choice` na jednym narzędziu przy każdym kroku",
+        "Dodać kolejne narzędzia, żeby pokryć więcej przypadków"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Duża liczba podobnych narzędzi zwiększa liczbę pomyłek i zużycie kontekstu. Pomaga dobór podzbioru narzędzi do zadania (np. przez routing lub subagenta), jednoznaczne opisy i rozłączne zakresy. Wymuszanie jednego narzędzia odbiera agentowi elastyczność.",
+      "source_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "video_hook": "Więcej narzędzi, gorsze decyzje."
+    },
+    {
+      "external_id": "cl-0057",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Asystent ma dostęp do prywatnych danych użytkownika, czyta niezaufane treści (np. e-maile z zewnątrz) i może wysyłać dane na zewnątrz (np. zapytania HTTP). Dlaczego ta kombinacja jest szczególnie niebezpieczna?",
+      "options": [
+        "Bo model nie potrafi wtedy używać narzędzi",
+        "Bo model będzie wtedy odpowiadał wolniej",
+        "Bo ukryte w niezaufanej treści instrukcje (prompt injection) mogą skłonić agenta do wyniesienia prywatnych danych",
+        "Bo API nie pozwala łączyć tych trzech możliwości"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Jednoczesne połączenie dostępu do prywatnych danych, niezaufanej treści i kanału komunikacji z zewnątrz umożliwia exfiltrację przez prompt injection. Bezpieczna konstrukcja odbiera agentowi co najmniej jeden z tych trzech elementów albo wymaga potwierdzenia człowieka.",
+      "source_url": "",
+      "video_hook": "Trzy uprawnienia, które osobno są niewinne, a razem grożą wyciekiem."
+    },
+    {
+      "external_id": "cl-0058",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Agent wywołuje narzędzie `send_invoice` i z powodu limitu czasu nie dostaje odpowiedzi. Pętla agenta powtarza wywołanie. Co najlepiej chroni przed podwójną fakturą?",
+      "options": [
+        "Dodać do odpowiedzi narzędzia zdanie „nie powtarzaj”",
+        "Zakazać modelowi powtarzania wywołań w prompcie",
+        "Zwiększyć `temperature`",
+        "Zaprojektować narzędzie jako idempotentne, np. z kluczem idempotencji przekazywanym do systemu faktur"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Powtórzenia zdarzają się z przyczyn niezależnych od modelu: timeouty, retry w pętli, restart procesu. Skutki uboczne trzeba więc zabezpieczyć w narzędziu, np. kluczem idempotencji. Prośba w prompcie jest tylko wskazówką, a nie gwarancją.",
+      "source_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "video_hook": "Dwa takie same wywołania i klient płaci dwa razy."
+    },
+    {
+      "external_id": "cl-0059",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Agent jest niedeterministyczny. Skuteczność na zadaniu to 90%. Jak oceniać jego niezawodność, jeśli w produkcji ma wykonać to samo zadanie 5 razy pod rząd bez błędu?",
+      "options": [
+        "Uruchamiać zadanie wielokrotnie i mierzyć odsetek prób, w których wszystkie powtórzenia się udały (pass^k, a nie tylko pass@k)",
+        "Wyłączyć losowość przez `temperature` 0 i uznać wynik za deterministyczny",
+        "Oceniać tylko styl odpowiedzi",
+        "Wystarczy jedno uruchomienie, bo 90% to dużo"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Jedno uruchomienie nie mówi nic o rozrzucie wyników. Gdy każde powtórzenie musi się udać, rośnie znaczenie miary pass^k: przy 90% na próbę szansa na pięć sukcesów z rzędu to około 59%. Miara pass@k mówi tylko, że co najmniej jedna próba się udała.",
+      "source_url": "",
+      "video_hook": "90% skuteczności i tylko 59% szans na pięć udanych prób z rzędu."
+    },
+    {
+      "external_id": "cl-0060",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "W systemie orkiestrator–workerzy jeden worker zwrócił błąd, a pozostali wyniki. Jak powinien postąpić orkiestrator?",
+      "options": [
+        "Pominąć błąd i przedstawić wynik jako kompletny",
+        "Uwzględnić częściowy wynik, jawnie zgłosić brakującą część i jej przyczynę oraz ewentualnie spróbować ponownie lub inną ścieżką",
+        "Przerwać całe zadanie bez informowania użytkownika",
+        "Wymyślić brakującą część na podstawie pozostałych"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Cichy brak fragmentu wyniku jest groźniejszy niż jawny błąd, bo użytkownik uzna wynik za kompletny. Orkiestrator powinien przekazać status częściowego sukcesu, wskazać, czego brakuje, i podjąć uzasadnione ponowienie.",
+      "source_url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+      "video_hook": "Wynik wygląda na kompletny, ale jednej trzeciej brakuje."
+    },
+    {
+      "external_id": "cl-0061",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Agent prosi o potwierdzenie człowieka przy każdej drobnej akcji, także odczytach. Co jest typowym skutkiem takiego projektu?",
+      "options": [
+        "Szybsze działanie agenta",
+        "Brak możliwości wykonania zadania",
+        "Zmęczenie zatwierdzaniem: ludzie klikają „zgoda” bez czytania, więc potwierdzenie przestaje chronić",
+        "Większe bezpieczeństwo bez żadnych kosztów"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Zbyt częste prośby o zgodę uczą użytkownika zatwierdzania automatycznego. Potwierdzenia należy zarezerwować dla działań nieodwracalnych lub o dużych skutkach, a pozostałe ograniczać regułami i uprawnieniami.",
+      "source_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "video_hook": "Kto kliknął „Zezwól” bez czytania?"
+    },
+    {
+      "external_id": "cl-0062",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "W konfiguracji uprawnień Claude Code ta sama komenda pasuje jednocześnie do reguły `allow` i do reguły `deny`. Jak zostanie potraktowana?",
+      "options": [
+        "Zostanie wykonana po jednym pytaniu o zgodę",
+        "Wygra reguła zdefiniowana wcześniej w pliku",
+        "Zostanie wykonana, bo `allow` ma wyższy priorytet",
+        "Zostanie zablokowana, bo reguły `deny` mają pierwszeństwo"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Reguły odmowy (`deny`) mają pierwszeństwo przed regułami zezwolenia. Dzięki temu można bezpiecznie zablokować np. odczyt plików z sekretami nawet wtedy, gdy szersza reguła `allow` je obejmuje.",
+      "source_url": "https://docs.claude.com/en/docs/claude-code/settings",
+      "video_hook": "Zezwolenie i zakaz w jednym pliku. Które wygrywa?"
+    }
+  ]
+}

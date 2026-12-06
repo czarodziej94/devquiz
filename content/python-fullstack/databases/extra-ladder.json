@@ -1,0 +1,295 @@
+{
+  "track": "python-fullstack",
+  "category": "databases",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "db-0043",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Ile wierszy zwróci zapytanie?\n\n```sql\nSELECT * FROM generate_series(1, 5) AS g WHERE g BETWEEN 2 AND 4;\n```",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`BETWEEN` jest domknięty z obu stron: `g BETWEEN 2 AND 4` to `g >= 2 AND g <= 4`, więc pasują 2, 3 i 4.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "video_hook": "BETWEEN: czy końce przedziału wchodzą, czy nie?"
+    },
+    {
+      "external_id": "db-0044",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co zwróci `SELECT COALESCE(NULL, 3, 4);`?",
+      "options": [
+        "`4`",
+        "`3`",
+        "`7`",
+        "`NULL`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`COALESCE` zwraca pierwszy argument różny od `NULL`, czyli `3`. Kolejne argumenty nie są nawet obliczane.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-conditional.html#FUNCTIONS-COALESCE-NVL-IFNULL",
+      "video_hook": "Jedna funkcja zamiast długiego CASE na NULL-e."
+    },
+    {
+      "external_id": "db-0045",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Ile wierszy zwróci zapytanie?\n\n```sql\nSELECT 'tak' WHERE 1 NOT IN (2, NULL);\n```",
+      "options": [
+        "Jeden wiersz z wartością `NULL`",
+        "Jeden wiersz: `tak`",
+        "Zero wierszy",
+        "Błąd składni"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`1 NOT IN (2, NULL)` to `1 <> 2 AND 1 <> NULL`. Drugi składnik daje `NULL` (nieznane), więc całość nie jest prawdą i wiersz jest odrzucany. Dlatego `NOT IN` z podzapytaniem, które może zwrócić `NULL`, jest niebezpieczne; `NOT EXISTS` nie ma tego problemu.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-NOTIN",
+      "video_hook": "NOT IN, który po cichu nic nie zwraca."
+    },
+    {
+      "external_id": "db-0046",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co jest prawdą o `now()` i `clock_timestamp()` wywołanych kilkakrotnie w jednej transakcji?",
+      "options": [
+        "Oba zwracają czas wywołania, więc różnią się przy każdym wywołaniu",
+        "Oba zwracają czas rozpoczęcia transakcji",
+        "`clock_timestamp()` jest stały w transakcji, a `now()` rośnie",
+        "`now()` zwraca czas rozpoczęcia transakcji, a `clock_timestamp()` rzeczywisty czas w chwili wywołania"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`now()` (jak `CURRENT_TIMESTAMP`) jest stałe w obrębie transakcji i oznacza jej początek. `clock_timestamp()` zwraca aktualny czas zegara przy każdym wywołaniu.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT",
+      "video_hook": "Dwie transakcje, dwie różne wersje „teraz”."
+    },
+    {
+      "external_id": "db-0047",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Tabela ma kolumnę `id serial`. Co zwróci ostatnie zapytanie?\n\n```sql\nBEGIN;\nINSERT INTO s (v) VALUES (1);\nROLLBACK;\nINSERT INTO s (v) VALUES (2);\nSELECT id FROM s;\n```",
+      "options": [
+        "`2`",
+        "`1`",
+        "`3`",
+        "Błąd, bo sekwencja jest w nieokreślonym stanie"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Sekwencje nie podlegają transakcjom: `nextval` nie jest cofane przez `ROLLBACK`. Pierwszy `INSERT` zużył wartość 1, więc drugi dostał 2. Dlatego kolumn z sekwencją nie wolno traktować jako ciągłych bez dziur.",
+      "source_url": "https://www.postgresql.org/docs/current/functions-sequence.html",
+      "video_hook": "ROLLBACK cofa wiersze, ale nie numerację."
+    },
+    {
+      "external_id": "db-0048",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Kolumna `x` ma ograniczenie `CHECK (x > 0)`. Co się stanie przy `INSERT ... VALUES (NULL)`?",
+      "options": [
+        "Błąd składni",
+        "Wstawienie się powiedzie",
+        "Wstawiona zostanie wartość domyślna `0`",
+        "Błąd naruszenia ograniczenia, bo `NULL > 0` nie jest prawdą"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`CHECK` odrzuca wiersz tylko wtedy, gdy wyrażenie jest `FALSE`. Wynik `NULL` (nieznany) przechodzi. Żeby zabronić `NULL`, potrzebne jest też `NOT NULL`.",
+      "source_url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS",
+      "video_hook": "Ograniczenie, które przepuszcza NULL."
+    },
+    {
+      "external_id": "db-0049",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Co zapewnia ten indeks?\n\n```sql\nCREATE UNIQUE INDEX one_active_game\n    ON games (user_id) WHERE status = 'active';\n```",
+      "options": [
+        "Szybsze wyszukiwanie tylko zakończonych gier",
+        "Błąd, bo indeks unikalny nie może mieć warunku `WHERE`",
+        "Co najwyżej jeden wiersz o statusie `active` na użytkownika, bez ograniczeń dla pozostałych statusów",
+        "Unikalność `user_id` w całej tabeli"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Częściowy indeks unikalny obejmuje tylko wiersze spełniające warunek. Może więc istnieć wiele gier zakończonych, ale tylko jedna aktywna na użytkownika, a gwarantuje to baza, nie kod aplikacji.",
+      "source_url": "https://www.postgresql.org/docs/current/indexes-partial.html",
+      "video_hook": "Reguła „jedna aktywna rzecz na użytkownika” w jednej linii SQL."
+    },
+    {
+      "external_id": "db-0050",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jaką wartość będzie miała kolumna `n` po wykonaniu tych poleceń?\n\n```sql\nCREATE TABLE t (k int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 10);\nINSERT INTO t VALUES (1, 5)\n    ON CONFLICT (k) DO UPDATE SET n = t.n + EXCLUDED.n;\nSELECT n FROM t;\n```",
+      "options": [
+        "Błąd naruszenia klucza głównego",
+        "`5`",
+        "`10`",
+        "`15`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Przy konflikcie klucza wykonuje się `DO UPDATE`. `t.n` to istniejąca wartość (10), a `EXCLUDED.n` to wartość, którą próbowano wstawić (5), więc wynik to 15.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT",
+      "video_hook": "Upsert, który dodaje zamiast nadpisywać."
+    },
+    {
+      "external_id": "db-0051",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Wartości `x` w tabeli to 1, 2, 2, 3. Jakie wartości zwróci `sum(x) OVER (ORDER BY x)` w kolejnych wierszach?",
+      "options": [
+        "1, 5, 5, 8",
+        "1, 2, 2, 3",
+        "8, 8, 8, 8",
+        "1, 3, 5, 8"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Domyślna ramka z `ORDER BY` to `RANGE ... CURRENT ROW`, która obejmuje wszystkie wiersze o równym kluczu (peers). Oba wiersze z `x = 2` widzą więc sumę 1 + 2 + 2 = 5. Wynik `1, 3, 5, 8` dałoby `ROWS UNBOUNDED PRECEDING`.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS",
+      "video_hook": "Suma narastająca, która daje dwa razy tę samą wartość."
+    },
+    {
+      "external_id": "db-0052",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Tabela `a` ma wiersze o `id` 1 i 2, a tabela `b` jeden wiersz: `a_id = 1, ok = true`. Ile wierszy zwróci zapytanie?\n\n```sql\nSELECT * FROM a\nLEFT JOIN b ON b.a_id = a.id\nWHERE b.ok = true;\n```",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Wiersz z `a.id = 2` dostaje po `LEFT JOIN` same `NULL`-e z `b`, a `WHERE b.ok = true` go odrzuca. Filtr po prawej tabeli w `WHERE` zamienia `LEFT JOIN` w praktyce w `INNER JOIN`. Warunek w `ON` zachowałby oba wiersze.",
+      "source_url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-FROM",
+      "video_hook": "LEFT JOIN, który nagle przestaje być LEFT."
+    },
+    {
+      "external_id": "db-0053",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego plan `Index Only Scan` może mimo to pokazywać duże `Heap Fetches`?",
+      "options": [
+        "Bo `Index Only Scan` zawsze czyta także tabelę",
+        "Bo tabela ma za mało wierszy",
+        "Bo mapa widoczności (visibility map) nie oznacza stron jako w pełni widocznych, więc trzeba sprawdzić wiersze w tabeli",
+        "Bo indeks nie zawiera wszystkich kolumn zapytania"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Indeks nie przechowuje informacji o widoczności wersji wierszy (MVCC). Jeśli strona nie jest oznaczona w visibility map jako all-visible (np. po wielu zmianach, przed `VACUUM`), silnik sprawdza wiersz w tabeli. Regularny `VACUUM` poprawia ten wskaźnik.",
+      "source_url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html",
+      "video_hook": "Index Only Scan, który i tak zagląda do tabeli."
+    },
+    {
+      "external_id": "db-0054",
+      "difficulty": 5,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego jedna transakcja w stanie `idle in transaction`, otwarta od wielu godzin, może powodować puchnięcie tabel (bloat)?",
+      "options": [
+        "Zapełnia bufor współdzielony i wymusza `VACUUM FULL`",
+        "Trzyma blokadę `ACCESS EXCLUSIVE` na wszystkich tabelach",
+        "Wyłącza indeksy na tabelach, których dotknęła",
+        "`VACUUM` nie może usunąć martwych wersji wierszy, które ta transakcja jeszcze potencjalnie widzi"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`VACUUM` usuwa tylko wersje wierszy, których nie widzi już żadna aktywna migawka. Stara, otwarta transakcja przytrzymuje horyzont, więc martwe wersje się kumulują. Dlatego warto ustawiać `idle_in_transaction_session_timeout` i krótko trzymać transakcje.",
+      "source_url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+      "video_hook": "Jedno zapomniane BEGIN i tabela puchnie."
+    },
+    {
+      "external_id": "db-0055",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "W Read Committed transakcja A zrobiła `UPDATE job SET status = 'done' WHERE id = 1` (jeszcze bez `COMMIT`). Wiersz miał `status = 'new'`. Transakcja B uruchamia `UPDATE job SET n = n + 1 WHERE status = 'new'`. Co się stanie po zatwierdzeniu A?",
+      "options": [
+        "B zaktualizuje 0 wierszy: po odblokowaniu ponownie sprawdza `WHERE` na nowej wersji wiersza",
+        "B zakończy się błędem serializacji",
+        "B nie czeka na A i zaktualizuje 1 wiersz od razu",
+        "B zaktualizuje 1 wiersz, bo widziała stary status"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`UPDATE` w B czeka na blokadę wiersza. Gdy A zatwierdzi, B pobiera najnowszą wersję wiersza i sprawdza warunek `WHERE` ponownie. Nowa wersja ma `status = 'done'`, więc B nic nie zmienia. Błąd serializacji wystąpiłby dopiero w Repeatable Read.",
+      "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED",
+      "video_hook": "Dwie transakcje, jedno zadanie i zero zmienionych wierszy."
+    },
+    {
+      "external_id": "db-0056",
+      "difficulty": 5,
+      "time_limit_s": 45,
+      "body_md": "Transakcja na poziomie Serializable kończy się błędem `40001` (`serialization_failure`). Co powinna zrobić aplikacja?",
+      "options": [
+        "Obniżyć poziom izolacji do Read Committed i powtórzyć tylko ostatnie polecenie",
+        "Powtórzyć całą transakcję od początku",
+        "Zwiększyć `statement_timeout` i powtórzyć ostatnie polecenie",
+        "Zignorować błąd, bo dane zostały zapisane"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Błąd `40001` oznacza, że transakcja została wycofana, by zachować serializowalność. Poprawna reakcja to ponowienie całej transakcji, łącznie z odczytami, od których zależały decyzje. Aplikacja używająca Serializable musi mieć taką pętlę ponowień.",
+      "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-SERIALIZABLE",
+      "video_hook": "Baza mówi „spróbuj jeszcze raz” i tak ma być."
+    },
+    {
+      "external_id": "db-0057",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Kiedy `UPDATE` w PostgreSQL może być operacją HOT (heap-only tuple)?",
+      "options": [
+        "Gdy aktualizowany jest dokładnie jeden wiersz",
+        "Gdy tabela nie ma klucza głównego",
+        "Gdy nie zmienia żadnej kolumny objętej indeksem, a nowa wersja wiersza mieści się na tej samej stronie",
+        "Gdy transakcja działa na poziomie Serializable"
+      ],
+      "correct_index": 2,
+      "explanation_md": "HOT pozwala zapisać nową wersję wiersza na tej samej stronie bez dodawania wpisów do indeksów, o ile żadna indeksowana kolumna się nie zmienia i jest miejsce. Daje to mniej zapisu i mniejszy bloat. Pomaga w tym obniżony `fillfactor`.",
+      "source_url": "https://www.postgresql.org/docs/current/storage-hot.html",
+      "video_hook": "UPDATE, który nie dotyka indeksów."
+    },
+    {
+      "external_id": "db-0058",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Aplikacja łączy się przez PgBouncera w trybie `transaction`. Co może przestać działać poprawnie?",
+      "options": [
+        "Złączenia `JOIN` na dużych tabelach",
+        "Używanie indeksów",
+        "Transakcje składające się z wielu poleceń",
+        "Ustawienia sesji (np. `SET` poza transakcją) i blokady doradcze na poziomie sesji, bo kolejne transakcje mogą trafić na inne połączenie z serwerem"
+      ],
+      "correct_index": 3,
+      "explanation_md": "W trybie `transaction` połączenie z serwerem jest przypisane klientowi tylko na czas transakcji. Stan sesji (`SET`, `LISTEN`, session-level advisory locks) nie jest zachowany między transakcjami. Zamiast tego używa się `SET LOCAL` i blokad transakcyjnych.",
+      "source_url": "https://www.pgbouncer.org/features.html",
+      "video_hook": "Pula połączeń, która „zapomina”, kim jesteś."
+    },
+    {
+      "external_id": "db-0059",
+      "difficulty": 5,
+      "time_limit_s": 45,
+      "body_md": "Czym poziom Repeatable Read w PostgreSQL różni się od minimum, które wymaga standard SQL dla tego poziomu?",
+      "options": [
+        "Nie dopuszcza także odczytów fantomów, bo transakcja widzi jedną migawkę danych",
+        "Dopuszcza brudne odczyty",
+        "Jest identyczny z Read Committed",
+        "Blokuje wszystkie odczyty do końca innych transakcji"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Standard dopuszcza fantomy na poziomie Repeatable Read. W PostgreSQL transakcja pracuje na migawce z początku pierwszego zapytania, więc nie widzi też nowych wierszy dodanych później. Nie chroni to jednak przed write skew, które wymaga Serializable.",
+      "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-REPEATABLE-READ",
+      "video_hook": "PostgreSQL jest bardziej rygorystyczny niż standard."
+    },
+    {
+      "external_id": "db-0060",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Kolumna `k` w tabeli `u` ma ograniczenie `UNIQUE`, a `id` to `serial`. Jaką wartość `id` zwróci ostatnie polecenie?\n\n```sql\nINSERT INTO u (k) VALUES (1);\nINSERT INTO u (k) VALUES (1) ON CONFLICT DO NOTHING;\nINSERT INTO u (k) VALUES (2) RETURNING id;\n```",
+      "options": [
+        "`2`",
+        "`3`",
+        "`1`",
+        "Błąd naruszenia unikalności"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Wartość domyślna `id` jest obliczana przed wykryciem konfliktu, więc `INSERT ... ON CONFLICT DO NOTHING` zużywa wartość sekwencji także wtedy, gdy nic nie wstawia. Trzeci wiersz dostaje więc `3`. To kolejny powód, by nie oczekiwać ciągłości numerów.",
+      "source_url": "https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT",
+      "video_hook": "Nic nie wstawiłeś, a numer przepadł."
+    }
+  ]
+}

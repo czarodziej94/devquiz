@@ -1,0 +1,247 @@
+{
+  "track": "python-fullstack",
+  "category": "web",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "web-0048",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Której metody HTTP używa się zwykle do pobrania zasobu bez zmiany jego stanu na serwerze?",
+      "options": [
+        "`PUT`",
+        "`POST`",
+        "`GET`",
+        "`DELETE`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`GET` służy do odczytu i jest bezpieczna (nie zmienia stanu) oraz idempotentna. `POST` tworzy lub wykonuje akcję, `PUT` zastępuje zasób, a `DELETE` go usuwa.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+      "video_hook": "Cztery czasowniki HTTP i tylko jeden niczego nie zmienia."
+    },
+    {
+      "external_id": "web-0049",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co oznacza kod odpowiedzi HTTP 404?",
+      "options": [
+        "Żądanie ma niepoprawną składnię",
+        "Serwer jest przeciążony",
+        "Brak uprawnień do zasobu",
+        "Serwer nie znalazł żądanego zasobu"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`404 Not Found` oznacza, że serwer nie ma zasobu pod danym adresem. Brak uprawnień to 403 (lub 401), przeciążenie to najczęściej 503, a niepoprawne żądanie to 400.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "video_hook": "Najsłynniejszy kod błędu w internecie."
+    },
+    {
+      "external_id": "web-0050",
+      "difficulty": 1,
+      "time_limit_s": 45,
+      "body_md": "Co się stanie po wykonaniu tego kodu?\n\n```js\nconst x = 1;\nx = 2;\n```",
+      "options": [
+        "Wyjątek `TypeError` przy ponownym przypisaniu",
+        "`x` zostanie `undefined`",
+        "Nic, instrukcja zostanie zignorowana",
+        "`x` będzie miało wartość 2"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Zmiennej zadeklarowanej przez `const` nie można ponownie przypisać; próba kończy się `TypeError: Assignment to constant variable`. `const` nie czyni wartości niemutowalną: obiekt przypisany do `const` nadal można modyfikować.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const",
+      "video_hook": "const nie znaczy, że nic nie możesz zmienić."
+    },
+    {
+      "external_id": "web-0051",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest DOM w przeglądarce?",
+      "options": [
+        "Formatem wymiany danych między przeglądarką a serwerem",
+        "Drzewiastą reprezentacją dokumentu HTML w pamięci, którą skrypty mogą odczytywać i zmieniać",
+        "Językiem stylów dla stron",
+        "Protokołem do pobierania stron z serwera"
+      ],
+      "correct_index": 1,
+      "explanation_md": "DOM (Document Object Model) to obiektowa reprezentacja dokumentu jako drzewa węzłów. JavaScript może przez nią zmieniać zawartość, atrybuty i style strony.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction",
+      "video_hook": "To, co JavaScript widzi, gdy patrzy na Twoją stronę."
+    },
+    {
+      "external_id": "web-0052",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nsetTimeout(() => console.log(\"t\"), 0);\nPromise.resolve().then(() => console.log(\"p1\")).then(() => console.log(\"p2\"));\nqueueMicrotask(() => console.log(\"q\"));\nconsole.log(\"s\");\n```",
+      "options": [
+        "`t`, `s`, `p1`, `q`, `p2`",
+        "`s`, `t`, `p1`, `q`, `p2`",
+        "`s`, `p1`, `q`, `p2`, `t`",
+        "`s`, `p1`, `p2`, `q`, `t`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Najpierw kod synchroniczny (`s`). Potem kolejka mikrozadań w kolejności dodania: `p1`, `q`, a `p2` trafia na koniec kolejki dopiero po wykonaniu `p1`, więc idzie za `q`. Dopiero potem makrozadanie `setTimeout` (`t`).",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "video_hook": "Mikrozadania kontra makrozadania: kto jest pierwszy?"
+    },
+    {
+      "external_id": "web-0053",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Do typu `Shape` dodajemy trzeci wariant `{ kind: \"t\"; b: number }`, ale nie dodajemy odpowiadającego mu `case`. Co się stanie przy kompilacji tej funkcji?\n\n```ts\nfunction area(s: Shape): number {\n  switch (s.kind) {\n    case \"c\": return 3 * s.r ** 2;\n    case \"s\": return s.a ** 2;\n    default: { const _x: never = s; return _x; }\n  }\n}\n```",
+      "options": [
+        "Błąd tylko w czasie wykonania",
+        "Ostrzeżenie, które można zignorować",
+        "Nic, `default` obsłuży nowy wariant",
+        "Błąd kompilacji: nowy wariant nie jest przypisywalny do typu `never`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "W gałęzi `default` zwężony typ `s` powinien być `never`, bo wszystkie warianty są obsłużone. Nowy, nieobsłużony wariant powoduje błąd `TS2322`. Ten wzorzec (exhaustiveness checking) zamienia dodanie wariantu w błąd kompilacji we wszystkich miejscach do poprawienia.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking",
+      "video_hook": "Kompilator wskazuje wszystkie miejsca, których zapomniałeś zaktualizować."
+    },
+    {
+      "external_id": "web-0054",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Wywołanie `fetch` zwróciło odpowiedź z kodem 404. Co dzieje się z obietnicą (`Promise`) zwróconą przez `fetch`?",
+      "options": [
+        "Zostaje rozwiązana, a `response.ok` ma wartość `false`",
+        "Pozostaje w stanie oczekiwania",
+        "Przeglądarka automatycznie ponawia żądanie",
+        "Jest odrzucana (`reject`) z błędem HTTP"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`fetch` odrzuca obietnicę tylko przy błędach sieciowych (np. brak połączenia). Odpowiedź HTTP z kodem błędu to dla niego poprawna odpowiedź, więc trzeba sprawdzić `response.ok` albo `response.status` samodzielnie.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "video_hook": "fetch uznał 404 za sukces. Czy Twój kod też?"
+    },
+    {
+      "external_id": "web-0055",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Komponent React ma stan `count` równy 0. Jaką wartość będzie miał `count` po następnym renderze po kliknięciu?\n\n```tsx\nfunction onClick() {\n  setCount(count + 1);\n  setCount(count + 1);\n}\n```",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Kliknięcie zgłosi błąd"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Obie wartości są liczone na podstawie `count` z bieżącego renderu, czyli 0, więc oba wywołania ustawiają 1. Żeby uzyskać 2, trzeba użyć aktualizacji funkcyjnej: `setCount(c => c + 1)`.",
+      "source_url": "https://react.dev/learn/queueing-a-series-of-state-updates",
+      "video_hook": "Dwa setState pod rząd i tylko jeden efekt."
+    },
+    {
+      "external_id": "web-0056",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Co zmienia HTTP/2 w porównaniu z HTTP/1.1 na poziomie połączenia?",
+      "options": [
+        "Szyfruje ruch bez TLS",
+        "Zwiększa limit rozmiaru nagłówków do nieskończoności",
+        "Pozwala przesyłać wiele żądań i odpowiedzi równolegle (multipleksacja) jednym połączeniem",
+        "Zastępuje TCP protokołem UDP we wszystkich przypadkach"
+      ],
+      "correct_index": 2,
+      "explanation_md": "HTTP/2 multipleksuje wiele strumieni w jednym połączeniu TCP, więc przeglądarka nie musi otwierać wielu połączeń ani czekać na zakończenie poprzedniej odpowiedzi. Dodatkowo kompresuje nagłówki (HPACK). Na UDP działa dopiero HTTP/3.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP",
+      "video_hook": "Jedno połączenie zamiast sześciu."
+    },
+    {
+      "external_id": "web-0057",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod JavaScript?\n\n```js\nconsole.log(typeof undeclared);\ntry {\n  console.log(typeof tdz);\n} catch (e) {\n  console.log(e.name);\n}\nlet tdz = 1;\n```",
+      "options": [
+        "`ReferenceError` i `ReferenceError`",
+        "`undefined` i `number`",
+        "`undefined` i `undefined`",
+        "`undefined` i `ReferenceError`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`typeof` na niezadeklarowanej nazwie zwraca `\"undefined\"` bez błędu. Zmienna `let` jest jednak zadeklarowana od początku bloku, ale niedostępna do chwili inicjalizacji (temporal dead zone), więc `typeof tdz` zgłasza `ReferenceError`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz",
+      "video_hook": "typeof miał być bezpieczny. Nie zawsze."
+    },
+    {
+      "external_id": "web-0058",
+      "difficulty": 5,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze `console.log([] == ![])`?",
+      "options": [
+        "`true`",
+        "`TypeError`",
+        "`undefined`",
+        "`false`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`![]` to `false` (tablica jest prawdziwa). Potem `[] == false`: obie strony sprowadza się do liczb, `[]` przez napis `\"\"` do `0`, a `false` do `0`. Stąd `0 == 0`, czyli `true`. To argument za używaniem `===`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness",
+      "video_hook": "Tablica równa jest swojemu zaprzeczeniu."
+    },
+    {
+      "external_id": "web-0059",
+      "difficulty": 5,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```js\nconsole.log(Number.MAX_SAFE_INTEGER + 2 === Number.MAX_SAFE_INTEGER + 1);\n```",
+      "options": [
+        "`false`, bo to różne liczby całkowite",
+        "`true`, bo powyżej `MAX_SAFE_INTEGER` liczby `number` tracą precyzję",
+        "`TypeError`",
+        "`NaN`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`number` to liczba zmiennoprzecinkowa podwójnej precyzji. Powyżej 2^53 − 1 nie każda liczba całkowita jest reprezentowalna: `MAX_SAFE_INTEGER + 1` i `+ 2` zaokrąglają się do tej samej wartości (9007199254740992). Dla dużych identyfikatorów używa się `BigInt` lub napisów.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER",
+      "video_hook": "Dwa różne ID, które w JS są tą samą liczbą."
+    },
+    {
+      "external_id": "web-0060",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Jaki jest typ `R` w tym kodzie TypeScript?\n\n```ts\ntype T<X> = X extends string ? \"s\" : \"o\";\ntype R = T<string | number>;\n```",
+      "options": [
+        "`\"s\"`",
+        "`\"o\"`",
+        "`\"s\" | \"o\"`",
+        "`never`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Typ warunkowy z gołym parametrem typu jest dystrybutywny: dla unii jest stosowany osobno do każdego członu (`T<string> | T<number>`), co daje `\"s\" | \"o\"`. Opakowanie w krotkę (`[X] extends [string]`) wyłącza dystrybucję i dałoby `\"o\"`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html#distributive-conditional-types",
+      "video_hook": "Typ, który rozbija unię na części."
+    },
+    {
+      "external_id": "web-0061",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Strona z origin `https://app.example` wysyła `fetch(url, { credentials: \"include\" })` do API na innej domenie. API odpowiada `Access-Control-Allow-Origin: *`. Co zrobi przeglądarka?",
+      "options": [
+        "Przekaże odpowiedź normalnie",
+        "Wyśle żądanie ponownie bez ciasteczek",
+        "Przekaże odpowiedź skryptowi, a ciasteczka zostaną pominięte",
+        "Zablokuje odpowiedź: przy żądaniach z danymi uwierzytelniającymi nie wolno używać wildcarda"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Dla żądań z `credentials: \"include\"` serwer musi odesłać konkretny origin w `Access-Control-Allow-Origin` oraz `Access-Control-Allow-Credentials: true`. Wildcard `*` powoduje odrzucenie odpowiedzi przez przeglądarkę, a skrypt dostaje błąd CORS.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#requests_with_credentials",
+      "video_hook": "Gwiazdka zwykle pasuje do wszystkiego. Tu nie."
+    },
+    {
+      "external_id": "web-0062",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "W Next.js (App Router) plik komponentu `Client.tsx` ma dyrektywę `\"use client\"` i importuje komponent `Widget` z pliku bez żadnej dyrektywy. Czym będzie `Widget` w tym drzewie?",
+      "options": [
+        "Komponentem klienckim, bo import z modułu klienckiego włącza go do paczki klienta",
+        "Komponentem renderowanym tylko w czasie buildu",
+        "Server Componentem, bo sam nie ma dyrektywy",
+        "Komponentem, który powoduje błąd budowania"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Dyrektywa `\"use client\"` wyznacza granicę: wszystko, co jest importowane z takiego modułu, trafia do paczki przeglądarki i działa jak komponent kliencki. Server Component można przekazać do komponentu klienckiego jako `children` lub inny prop, ale nie przez `import`.",
+      "source_url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "video_hook": "Jedna dyrektywa i cała gałąź drzewa jedzie do przeglądarki."
+    }
+  ]
+}
