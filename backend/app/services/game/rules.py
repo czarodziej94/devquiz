@@ -27,6 +27,7 @@ class PickContext:
     used_ids: frozenset[UUID]
     user_id: UUID | None
     pool: QuestionPool
+    now: datetime
 
 
 @dataclass(frozen=True)

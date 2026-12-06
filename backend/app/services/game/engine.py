@@ -153,6 +153,7 @@ class GameEngine:
                     used_ids=frozenset(a.question_id for a in answers),
                     user_id=game.user_id,
                     pool=self._pool,
+                    now=self._clock(),
                 )
             )
             pending = GameAnswer(
