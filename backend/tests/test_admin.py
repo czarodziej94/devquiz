@@ -94,3 +94,15 @@ async def test_malformed_forwarded_host_is_ignored(admin_client: AsyncClient) ->
         headers={"Host": "internal:8000", "X-Forwarded-Host": "evil.com/path?x=1"},
     )
     assert resp.headers["location"].startswith("http://internal:8000/")
+
+
+async def test_prod_builds_https_links_behind_tls_termination() -> None:
+    app = FastAPI()
+    engine = create_async_engine(get_settings().database_url, poolclass=NullPool)
+    setup_admin(app, engine, settings(admin_password="pw", session_secret=SECRET, env="prod"))
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://test", follow_redirects=False
+    ) as c:
+        resp = await c.get("/api/sqladmin/", headers={"X-Forwarded-Host": "quiz.example.com"})
+    await engine.dispose()
+    assert resp.headers["location"] == "https://quiz.example.com/api/sqladmin/login"

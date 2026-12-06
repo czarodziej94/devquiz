@@ -38,12 +38,17 @@ class ForwardedHostMiddleware:
     controlled, and here it can only change URLs in the caller's own response.
     """
 
-    def __init__(self, app: ASGIApp, prefix: str) -> None:
+    def __init__(self, app: ASGIApp, prefix: str, force_https: bool = False) -> None:
         self.app = app
         self.prefix = prefix
+        # Cloud Run terminates TLS before the container, so the app itself sees plain HTTP.
+        self.force_https = force_https
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] == "http" and scope["path"].startswith(self.prefix):
+            if self.force_https:
+                scope = dict(scope)
+                scope["scheme"] = "https"
             headers = scope["headers"]
             forwarded = next((v for k, v in headers if k == b"x-forwarded-host"), None)
             if forwarded is not None and _HOST_RE.match(forwarded.decode("latin-1")):
@@ -216,7 +221,7 @@ def setup_admin(app: FastAPI, engine: AsyncEngine, settings: Settings) -> Admin 
     auth = PasswordAuth(
         settings.admin_password, settings.session_secret, https_only=settings.env == "prod"
     )
-    app.add_middleware(ForwardedHostMiddleware, prefix=BASE_URL)
+    app.add_middleware(ForwardedHostMiddleware, prefix=BASE_URL, force_https=settings.env == "prod")
     admin = Admin(app, engine, authentication_backend=auth, base_url=BASE_URL, title="DevQuiz")
     for view in (QuestionAdmin, QuestionTranslationAdmin, CategoryAdmin, TrackAdmin):
         admin.add_view(view)
