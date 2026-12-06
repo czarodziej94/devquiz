@@ -150,6 +150,7 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - `display_name` jest NULL do czasu wyboru nicku przy pierwszym logowaniu (`/welcome`); nick jest unikalny bez rozróżniania wielkości liter.
 - `redirect_uri` jest budowany z `PUBLIC_BASE_URL` (API widzi wewnętrzny host). Żądania modyfikujące z sesją użytkownika muszą mieć nagłówek `Origin` równy `PUBLIC_BASE_URL`.
 - Pierwszy admin: polecenie CLI `python -m app.cli.make_admin <email>`; `ADMIN_PASSWORD` przestaje istnieć.
+- Nick: 3–20 znaków (litery, cyfry, `_`, `-`), unikalny bez rozróżniania wielkości liter (indeks na `lower(display_name)`). Lista zakazanych nicków i moderacja: otwarta decyzja.
 - Po zalogowaniu sesje anonimowe z ciasteczka `dq_anon` są przypisywane do konta (`user_id` ustawiony, `owner_token_hash` wyczyszczony).
 
 ## 10. Etapy
@@ -174,4 +175,5 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Włączenie kopii zapasowych Cloud SQL i odtwarzania do punktu w czasie (etap 6; do tego czasu baza nie ma kopii).
 - Polityka czyszczenia Artifact Registry (zastosowana: 5 najnowszych wersji, starsze niż 14 dni usuwane); sprawdzić po kilku wdrożeniach, czy nie usuwa obrazu aktualnie wdrożonej rewizji.
 - Przejście infrastruktury na Terraform (na razie zasoby założone ręcznie przez `gcloud`, opisane w `infra/README.md`).
+- Sprzątanie wygasłych wierszy `user_sessions` (na razie tylko ignorowane przy odczycie) i moderacja nicków (etap 6).
 - Pomijanie pytań w trybie nauki (zgłoszone przy testach etapu 2): czy pominięte pytanie wraca później w sesji i jak liczy się w podsumowaniu.
