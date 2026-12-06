@@ -1,0 +1,907 @@
+{
+  "track": "python-fullstack",
+  "category": "devops",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "ops-0001",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym różni się obraz Dockera (image) od kontenera?",
+      "options": [
+        "Obraz to niezmienny szablon z aplikacją i zależnościami, a kontener to jego uruchomiona instancja",
+        "Obraz to uruchomiony proces aplikacji, a kontener to plik na dysku z jej zależnościami",
+        "To dwie nazwy tego samego obiektu, używane zamiennie w dokumentacji Dockera",
+        "Kontener działa tylko w chmurze, a obraz pozwala uruchomić aplikację lokalnie na laptopie lub w maszynie wirtualnej"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Z jednego obrazu można uruchomić wiele kontenerów. Obraz składa się z warstw tylko do odczytu, a kontener dodaje cienką warstwę zapisywalną.",
+      "source_url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+    },
+    {
+      "external_id": "ops-0002",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy plik `Dockerfile`?",
+      "options": [
+        "Przechowuje dane bazy danych uruchomionej w kontenerze i ich kopie zapasowe, np. po awarii hosta",
+        "Zawiera instrukcje budowania obrazu Dockera krok po kroku (`FROM`, `COPY`, `RUN`)",
+        "Konfiguruje klaster Kubernetes, w tym liczbę replik i reguły sieciowe",
+        "Definiuje użytkowników systemu i ich uprawnienia w obrębie hosta Dockera"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Każda instrukcja (`FROM`, `COPY`, `RUN`, `CMD`) tworzy kolejny etap budowania, a wynikiem jest obraz.",
+      "source_url": "https://docs.docker.com/reference/dockerfile/"
+    },
+    {
+      "external_id": "ops-0003",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co robi polecenie `git commit`?",
+      "options": [
+        "Wysyła zmiany z lokalnego repozytorium na serwer zdalny i aktualizuje gałąź `origin`",
+        "Pobiera nowe commity z serwera zdalnego i scala je z bieżącym branchem",
+        "Zapisuje zatwierdzone (staged) zmiany jako nowy commit w lokalnym repozytorium",
+        "Usuwa historię lokalnych commitów i zostawia tylko ostatni stan plików"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Commit to migawka stanu projektu z komunikatem i autorem. Wysłanie na serwer wymaga osobnego `git push`.",
+      "source_url": "https://git-scm.com/docs/git-commit"
+    },
+    {
+      "external_id": "ops-0004",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co oznacza skrót CI w CI/CD?",
+      "options": [
+        "Container Image: obraz kontenera zbudowany przez potok i przesłany do rejestru",
+        "Cloud Infrastructure: zestaw usług chmurowych potrzebnych do uruchomienia aplikacji",
+        "Code Inspection: ręczny przegląd kodu przez zespół przed każdym wydaniem",
+        "Continuous Integration: częste scalanie zmian z automatycznym budowaniem i testami"
+      ],
+      "correct_index": 3,
+      "explanation_md": "CI uruchamia budowanie i testy przy każdej zmianie, dzięki czemu błędy integracji wychodzą szybko.",
+      "source_url": "https://martinfowler.com/articles/continuousIntegration.html"
+    },
+    {
+      "external_id": "ops-0005",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy Kubernetes?",
+      "options": [
+        "Do orkiestracji kontenerów: uruchamiania, skalowania i utrzymywania ich w klastrze",
+        "Do pisania kodu w Pythonie i automatycznego generowania obrazów Dockera z repozytorium",
+        "Do zarządzania repozytoriami Git, w tym przeglądu kodu i scalania gałęzi",
+        "Do szyfrowania dysków węzłów i zarządzania kluczami w centrum danych"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Kubernetes utrzymuje zadany stan: liczbę replik, zdrowie podów, sieć i aktualizacje. Sam nie buduje obrazów.",
+      "source_url": "https://kubernetes.io/docs/concepts/overview/"
+    },
+    {
+      "external_id": "ops-0006",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest pod w Kubernetes?",
+      "options": [
+        "Maszyną wirtualną z własnym systemem operacyjnym, na której działa aplikacja klastra w klastrze Kubernetes",
+        "Najmniejszą jednostką wdrożeniową: jedna lub kilka współdzielących sieć i zasoby kontenerów",
+        "Obrazem Dockera zapisanym w rejestrze i gotowym do pobrania przez węzeł",
+        "Pojedynczym plikiem konfiguracyjnym YAML opisującym zasoby klastra Kubernetes"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Kontenery w jednym podzie dzielą adres IP i woluminy. Zazwyczaj pod to jeden kontener aplikacji plus ewentualne kontenery pomocnicze.",
+      "source_url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+    },
+    {
+      "external_id": "ops-0007",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy Amazon S3?",
+      "options": [
+        "Do uruchamiania maszyn wirtualnych z systemem operacyjnym wybranym przez użytkownika",
+        "Do zarządzania rekordami DNS i kierowania ruchu do aplikacji w różnych regionach",
+        "Do przechowywania obiektów (plików) w skalowalnej usłudze magazynu w chmurze",
+        "Do kolejkowania wiadomości między usługami z gwarancją co najmniej jednego dostarczenia"
+      ],
+      "correct_index": 2,
+      "explanation_md": "S3 przechowuje obiekty w bucketach, adresowane kluczem. Maszyny wirtualne to EC2, kolejki to SQS.",
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+    },
+    {
+      "external_id": "ops-0008",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co robi `git clone <url>`?",
+      "options": [
+        "Usuwa zdalne repozytorium z serwera po pobraniu jego zawartości na dysk",
+        "Scala dwa branche i tworzy commit scalający w lokalnym repozytorium",
+        "Tworzy nowy branch o nazwie przekazanej jako adres, bez pobierania historii",
+        "Tworzy lokalną kopię zdalnego repozytorium wraz z całą historią"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Klon zawiera wszystkie commity i skonfigurowany zdalny `origin`, więc można od razu pracować i synchronizować zmiany.",
+      "source_url": "https://git-scm.com/docs/git-clone"
+    },
+    {
+      "external_id": "ops-0009",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co oznacza `docker run -p 8080:80 nginx`?",
+      "options": [
+        "Port 8080 hosta jest przekierowany na port 80 w kontenerze",
+        "Kontener nasłuchuje wewnątrz na porcie 8080, a na zewnątrz jest dostępny pod 80",
+        "Uruchamiane jest 8080 kontenerów, z których każdy dostaje port 80 hosta",
+        "Ruch jest ograniczony do 80 żądań na sekundę, a port 8080 jest zarezerwowany"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Format to `host:kontener`. Dzięki temu aplikacja słuchająca na porcie 80 w kontenerze jest dostępna pod `localhost:8080`.",
+      "source_url": "https://docs.docker.com/reference/cli/docker/container/run/"
+    },
+    {
+      "external_id": "ops-0010",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Po co stosuje się wolumeny (volumes) w Dockerze?",
+      "options": [
+        "Żeby przyspieszyć budowanie obrazu przez przeniesienie warstw na szybszy dysk",
+        "Żeby dane przetrwały usunięcie kontenera i mogły być współdzielone",
+        "Żeby zwiększyć moc procesora przydzieloną kontenerowi podczas obciążenia",
+        "Żeby szyfrować ruch sieciowy między kontenerami w tej samej sieci"
+      ],
+      "correct_index": 1,
+      "explanation_md": "System plików kontenera znika razem z nim. Wolumen jest zarządzany osobno i zachowuje dane, np. bazy danych.",
+      "source_url": "https://docs.docker.com/engine/storage/volumes/"
+    },
+    {
+      "external_id": "ops-0011",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy plik `.dockerignore`?",
+      "options": [
+        "Definiuje porty, które kontener udostępnia na zewnątrz, oraz zmienne środowiskowe",
+        "Zawiera hasła do rejestru obrazów używane przy publikowaniu zbudowanych obrazów",
+        "Wyklucza pliki i katalogi z kontekstu budowania, np. `.git`, `node_modules`, `.env`",
+        "Wymienia obrazy do automatycznego usunięcia z lokalnego rejestru po zakończeniu budowania"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Mniejszy kontekst przyspiesza budowanie i zmniejsza ryzyko, że do obrazu trafią sekrety lub zbędne pliki.",
+      "source_url": "https://docs.docker.com/build/concepts/context/#dockerignore-files"
+    },
+    {
+      "external_id": "ops-0012",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Czym jest `git pull`?",
+      "options": [
+        "Wysłaniem lokalnych commitów na serwer i zaktualizowaniem zdalnej gałęzi",
+        "Usunięciem lokalnych zmian i przywróceniem plików do stanu z ostatniego commita",
+        "Utworzeniem tagu na bieżącym commicie i wypchnięciem go do zdalnego repozytorium, żeby inni mogli go pobrać razem z całą historią",
+        "Pobraniem zmian ze zdalnego repozytorium i zintegrowaniem ich z bieżącym branchem (fetch i merge)"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`git fetch` tylko pobiera obiekty. `git pull` dodatkowo scala (domyślnie) zmiany z gałęzią zdalną.",
+      "source_url": "https://git-scm.com/docs/git-pull"
+    },
+    {
+      "external_id": "ops-0013",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy `git stash`?",
+      "options": [
+        "Tymczasowo odkłada zmiany z katalogu roboczego, żeby przywrócić czysty stan i później je odzyskać",
+        "Trwale usuwa zmiany z katalogu roboczego, bez możliwości ich późniejszego odzyskania, nawet jeśli wcześniej wykonano commit",
+        "Wysyła zmiany na serwer zdalny w osobnym branchu, bez tworzenia commita",
+        "Tworzy kopię zapasową całego repozytorium w katalogu `.git/backup` na dysku"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Pozwala przełączyć branch bez commitowania niedokończonej pracy. Zmiany wracają poleceniem `git stash pop`.",
+      "source_url": "https://git-scm.com/docs/git-stash"
+    },
+    {
+      "external_id": "ops-0014",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Czym różni się Continuous Delivery od Continuous Deployment?",
+      "options": [
+        "To to samo: obie nazwy opisują automatyczne wdrażanie każdej zmiany na produkcję",
+        "Delivery utrzymuje każdą zmianę gotową do wydania i wymaga ręcznej decyzji, a Deployment wdraża ją automatycznie",
+        "Deployment dotyczy tylko testów automatycznych, a Delivery wyłącznie przeglądu kodu",
+        "Delivery nie używa potoku i kopiuje pliki na serwer ręcznie, a Deployment używa potoku"
+      ],
+      "correct_index": 1,
+      "explanation_md": "W obu przypadkach potok automatycznie buduje i testuje. Różnica polega na tym, czy ostatni krok na produkcję jest ręczny, czy automatyczny.",
+      "source_url": "https://martinfowler.com/bliki/ContinuousDelivery.html"
+    },
+    {
+      "external_id": "ops-0015",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Czym jest repozytorium artefaktów, np. JFrog Artifactory?",
+      "options": [
+        "Systemem kontroli wersji kodu źródłowego, który zastępuje Git w dużych zespołach, co wymaga osobnej licencji na każdego programistę",
+        "Serwerem baz danych, który przechowuje dane aplikacji i udostępnia je potokom",
+        "Magazynem wersjonowanych wyników budowania (pakiety, obrazy, biblioteki) udostępnianym potokom i deweloperom",
+        "Narzędziem do monitorowania sieci, które zbiera metryki z wdrożonych usług"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Artifactory przechowuje i serwuje artefakty (PyPI, npm, Maven, Docker). Potok publikuje tam zbudowane paczki, a inne projekty je pobierają.",
+      "source_url": "https://jfrog.com/help/r/jfrog-artifactory-documentation"
+    },
+    {
+      "external_id": "ops-0016",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co zapewnia obiekt Deployment w Kubernetes?",
+      "options": [
+        "Przechowywanie haseł i certyfikatów w klastrze oraz ich bezpieczne wstrzykiwanie do podów",
+        "Trwały dysk dla bazy danych, który przetrwa restart poda i jego przeniesienie",
+        "Reguły zapory sieciowej ograniczające ruch między podami w tym samym namespace",
+        "Utrzymanie zadanej liczby replik podów i kontrolowane aktualizacje (rolling update) z możliwością wycofania"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Deployment opisuje oczekiwany stan, a kontroler dąży do jego osiągnięcia: odtwarza zginione pody i wymienia wersje stopniowo.",
+      "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    },
+    {
+      "external_id": "ops-0017",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy obiekt Service w Kubernetes?",
+      "options": [
+        "Do stabilnego adresu i równoważenia ruchu do zmieniającego się zestawu podów",
+        "Do budowania obrazów z kodu źródłowego i wysyłania ich do rejestru w klastrze",
+        "Do przechowywania plików aplikacji na dysku współdzielonym przez wszystkie pody",
+        "Do harmonogramowania zadań cyklicznych uruchamianych o stałych porach doby"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Pody są efemeryczne i zmieniają adresy. Service wybiera je selektorem etykiet i daje im jedną nazwę DNS i adres.",
+      "source_url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+    },
+    {
+      "external_id": "ops-0018",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Czym różni się ConfigMap od Secret w Kubernetes?",
+      "options": [
+        "ConfigMap jest szyfrowany, a Secret przechowuje dane jawnym tekstem bez ochrony, dlatego nie nadaje się do konfiguracji aplikacji",
+        "Oba dostarczają konfigurację podom, ale Secret jest przeznaczony na dane wrażliwe i ma osobną kontrolę dostępu",
+        "Secret służy wyłącznie do przechowywania obrazów kontenerów w rejestrze klastra",
+        "Nie ma żadnej różnicy, oba obiekty są szyfrowane tym samym kluczem klastra"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Rozdzielenie obiektów pozwala nadawać uprawnienia oddzielnie. Sam Secret domyślnie jest tylko zakodowany w base64, więc wymaga dodatkowych zabezpieczeń.",
+      "source_url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+    },
+    {
+      "external_id": "ops-0019",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy AWS IAM?",
+      "options": [
+        "Do przechowywania obiektów w bucketach, adresowanych kluczem i dostępnych przez HTTP",
+        "Do uruchamiania kontenerów w zarządzanym klastrze bez konieczności utrzymywania węzłów",
+        "Do zarządzania tożsamościami i uprawnieniami: użytkownikami, rolami i politykami dostępu do zasobów AWS",
+        "Do mierzenia kosztów usług i ustawiania alertów, gdy budżet zostanie przekroczony"
+      ],
+      "correct_index": 2,
+      "explanation_md": "IAM decyduje, kto (principal) może wykonać jaką akcję na jakim zasobie. Jest podstawą bezpieczeństwa konta AWS.",
+      "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+    },
+    {
+      "external_id": "ops-0020",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy `docker compose`?",
+      "options": [
+        "Do kompilowania kodu źródłowego aplikacji do pliku wykonywalnego wewnątrz kontenera",
+        "Do zarządzania klastrem produkcyjnym z automatycznym skalowaniem węzłów",
+        "Do skanowania sieci w poszukiwaniu otwartych portów w uruchomionych kontenerach",
+        "Do definiowania i uruchamiania wielu powiązanych kontenerów (np. aplikacja i baza) jednym plikiem YAML"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Plik `compose.yaml` opisuje usługi, sieci i woluminy. Jest wygodny lokalnie i w testach integracyjnych.",
+      "source_url": "https://docs.docker.com/compose/"
+    },
+    {
+      "external_id": "ops-0021",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego w Dockerfile warto kopiować `requirements.txt` i instalować zależności przed skopiowaniem reszty kodu?",
+      "options": [
+        "Warstwa z zależnościami jest wtedy cache'owana i nie buduje się od nowa przy każdej zmianie kodu",
+        "Bo `pip` działa tylko przed skopiowaniem kodu źródłowego do obrazu",
+        "Bo Docker zabrania kopiowania kodu aplikacji na początku pliku `Dockerfile`, co wynika z ograniczeń warstw w obrazie",
+        "Bo zmniejsza to rozmiar kodu, który trafia do końcowej warstwy obrazu"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Docker używa cache warstw, ale unieważnia warstwę i wszystkie kolejne, gdy zmieni się jej wejście. Rzadko zmieniane zależności powinny być więc wcześniej niż często zmieniany kod.",
+      "source_url": "https://docs.docker.com/build/cache/"
+    },
+    {
+      "external_id": "ops-0022",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służą wieloetapowe budowania (multi-stage builds)?",
+      "options": [
+        "Do uruchamiania kilku kontenerów naraz, z których każdy realizuje inny etap potoku",
+        "Do zbudowania aplikacji w obrazie z narzędziami i skopiowania do końcowego obrazu tylko wyniku, co zmniejsza jego rozmiar",
+        "Do budowania obrazów na wielu komputerach jednocześnie i łączenia ich w jeden",
+        "Do wersjonowania obrazów, aby każdy etap budowania miał własny numer wydania"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Kompilatory i narzędzia budowania zostają w etapie pośrednim. Obraz uruchomieniowy zawiera tylko to, co potrzebne w działaniu.",
+      "source_url": "https://docs.docker.com/build/building/multi-stage/"
+    },
+    {
+      "external_id": "ops-0023",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różni się `ENTRYPOINT` od `CMD` w Dockerfile?",
+      "options": [
+        "To to samo: obie instrukcje uruchamiają proces, a różnią się wyłącznie nazwą",
+        "`CMD` jest wykonywane przy budowaniu obrazu, a `ENTRYPOINT` dopiero przy starcie kontenera, co wynika z kolejności instrukcji w pliku",
+        "`ENTRYPOINT` ustala program uruchamiany zawsze, a `CMD` podaje domyślne argumenty, które łatwo nadpisać w `docker run`",
+        "`ENTRYPOINT` służy tylko do ustawiania zmiennych środowiskowych kontenera"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`CMD` jest domyślnym poleceniem nadpisywanym argumentami `docker run`. `ENTRYPOINT` wymusza program, a `CMD` może dostarczać jego domyślne parametry.",
+      "source_url": "https://docs.docker.com/reference/dockerfile/#understand-how-cmd-and-entrypoint-interact"
+    },
+    {
+      "external_id": "ops-0024",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego kontener produkcyjny nie powinien działać jako użytkownik root?",
+      "options": [
+        "Root nie ma dostępu do sieci, więc aplikacja nie mogłaby łączyć się z innymi usługami",
+        "Obraz byłby większy, ponieważ uprawnienia roota wymagają dodatkowych bibliotek systemowych",
+        "Root nie może uruchamiać Pythona, bo interpreter odmawia startu z takim identyfikatorem",
+        "Włamanie do aplikacji da napastnikowi szerokie uprawnienia i ułatwi ucieczkę z kontenera; stosuje się `USER`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Zasada najmniejszych uprawnień ogranicza skutki podatności. W Dockerfile tworzy się użytkownika bez uprawnień i przełącza się na niego przez `USER`.",
+      "source_url": "https://docs.docker.com/build/building/best-practices/#user"
+    },
+    {
+      "external_id": "ops-0025",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego używanie tagu `latest` w produkcyjnych wdrożeniach jest ryzykowne?",
+      "options": [
+        "Tag jest ruchomy: ten sam wpis może wskazywać różne obrazy w czasie, więc wdrożenia nie są powtarzalne",
+        "Tag `latest` nie istnieje w Dockerze i każde wdrożenie z nim kończy się błędem",
+        "Obrazy z tagiem `latest` są zawsze starsze od obrazów z numerem wersji",
+        "Kubernetes nie potrafi pobrać obrazu z tagiem `latest` bez dodatkowej konfiguracji, co wymaga ręcznego pobierania obrazu"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Powtarzalność wymaga niezmiennego identyfikatora. Tag z numerem wersji lub digest SHA-256 gwarantuje ten sam obraz przy każdym wdrożeniu.",
+      "source_url": "https://docs.docker.com/build/building/best-practices/#pin-base-image-versions"
+    },
+    {
+      "external_id": "ops-0026",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różni się `git merge` od `git rebase` przy integracji branchy?",
+      "options": [
+        "`rebase` usuwa commity z historii, a `merge` przechowuje je w osobnym pliku",
+        "`merge` zachowuje historię i tworzy commit scalający, a `rebase` odtwarza commity na nowej bazie i zmienia ich hashe",
+        "`merge` zmienia hashe istniejących commitów, a `rebase` pozostawia je bez zmian",
+        "Nie ma różnic: oba polecenia dają identyczną historię i ten sam graf commitów"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Rebase przepisuje historię, więc nie stosuje się go na branchach, które inni już pobrali. Merge jest bezpieczniejszy dla współdzielonych gałęzi.",
+      "source_url": "https://git-scm.com/docs/git-rebase"
+    },
+    {
+      "external_id": "ops-0027",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Wykonujesz `git reset --soft HEAD~1` po ostatnim commicie ze zmianą w pliku `f`. Co pokaże `git status --short`?",
+      "options": [
+        "Pusty wynik: zmiana została usunięta",
+        "`?? f`",
+        "`M  f`: zmiana jest cofnięta z commita, ale pozostaje w indeksie (staged)",
+        "` M f`: zmiana jest w katalogu roboczym, ale nie w indeksie"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`--soft` przesuwa tylko wskaźnik brancha. `--mixed` (domyślny) dodatkowo czyści indeks i daje ` M f`, a `--hard` odrzuca także zmiany w plikach.",
+      "source_url": "https://git-scm.com/docs/git-reset"
+    },
+    {
+      "external_id": "ops-0028",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Kiedy bezpieczniej użyć `git revert` niż `git reset` na branchu współdzielonym z zespołem?",
+      "options": [
+        "Gdy chcesz usunąć commit z historii bez śladu, żeby nikt nie zobaczył błędu",
+        "Gdy w repozytorium nie ma jeszcze żadnych commitów, a trzeba utworzyć pierwszy",
+        "Nigdy, bo `revert` psuje repozytorium i powoduje utratę wszystkich późniejszych commitów, przez co historia projektu staje się nieczytelna",
+        "Gdy commit jest już wypchnięty: `revert` dodaje nowy commit cofający zmiany, bez przepisywania historii"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`reset` przesuwa branch wstecz i wymaga wymuszonego pushu. Inni zostaliby z rozbieżną historią. `revert` zachowuje historię i jest bezpieczny dla współpracy.",
+      "source_url": "https://git-scm.com/docs/git-revert"
+    },
+    {
+      "external_id": "ops-0029",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Po omyłkowym `git reset --hard HEAD~1` straciłeś ostatni commit. Jak go najczęściej odzyskać?",
+      "options": [
+        "Odszukać go w `git reflog` i przywrócić, np. `git reset --hard <hash>`",
+        "Nie da się go odzyskać, bo `--hard` trwale usuwa commit z bazy obiektów",
+        "Użyć `git stash pop`, który przywraca ostatnio zapisane commity z historii",
+        "Pobrać repozytorium od nowa, ponieważ reflog nie przechowuje żadnych informacji"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Reflog zapisuje lokalnie, gdzie wskazywały HEAD i branche. Commit nadal istnieje w bazie obiektów, dopóki nie zostanie usunięty przez garbage collection.",
+      "source_url": "https://git-scm.com/docs/git-reflog"
+    },
+    {
+      "external_id": "ops-0030",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różnią się sondy (probes) `liveness` i `readiness` w Kubernetes?",
+      "options": [
+        "To dwie nazwy tej samej kontroli zdrowia, uruchamianej przez kubelet co kilka sekund, więc w praktyce wystarczy skonfigurować jedną z nich",
+        "Liveness decyduje o restarcie utkniętego kontenera, a readiness o tym, czy pod ma dostawać ruch z Service",
+        "Readiness restartuje pod, a liveness usuwa go z Service, aż problem zniknie",
+        "Dotyczą wyłącznie baz danych uruchomionych w klastrze jako StatefulSet"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Aplikacja może żyć, ale nie być gotowa (np. rozgrzewa cache). Readiness usuwa ją z równoważenia ruchu bez restartu.",
+      "source_url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+    },
+    {
+      "external_id": "ops-0031",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różnią się `requests` od `limits` zasobów kontenera w Kubernetes?",
+      "options": [
+        "`requests` to maksimum zasobów, a `limits` to minimum gwarantowane przez scheduler",
+        "Oba służą wyłącznie do liczenia kosztów i nie wpływają na zachowanie poda",
+        "`requests` to gwarantowana ilość używana przy planowaniu poda, a `limits` to górna granica, której kontener nie przekroczy",
+        "`limits` dotyczy tylko pamięci dyskowej, a `requests` wyłącznie czasu procesora"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Scheduler dobiera węzeł na podstawie requests. Przekroczenie limitu pamięci kończy się zabiciem kontenera (OOMKilled), a przekroczenie limitu CPU jego ograniczeniem.",
+      "source_url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+    },
+    {
+      "external_id": "ops-0032",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy Horizontal Pod Autoscaler (HPA)?",
+      "options": [
+        "Do zwiększania pamięci pojedynczego poda w locie, bez jego restartu i przeplanowania",
+        "Do tworzenia kopii zapasowych wolumenów podów według harmonogramu",
+        "Do aktualizacji obrazów kontenerów po wydaniu nowej wersji w rejestrze",
+        "Do automatycznej zmiany liczby replik podów na podstawie metryk, np. użycia CPU"
+      ],
+      "correct_index": 3,
+      "explanation_md": "HPA skaluje poziomo (liczbę podów), a nie pionowo (zasoby poda). Wymaga ustawionych `requests`, bo użycie liczone jest względem nich.",
+      "source_url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+    },
+    {
+      "external_id": "ops-0033",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Jaka jest dobra praktyka dla ról IAM używanych przez aplikację w AWS?",
+      "options": [
+        "Zasada najmniejszych uprawnień: rola dostaje tylko akcje i zasoby, których aplikacja potrzebuje",
+        "Nadać pełne uprawnienia `*:*`, żeby aplikacja nie zatrzymywała się na brakach dostępu, co jest najprostsze w praktyce",
+        "Współdzielić jedno konto root między zespołami, aby uprościć zarządzanie dostępem",
+        "Zapisać klucze dostępu w repozytorium, żeby każdy deweloper mógł uruchamiać aplikację"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Ograniczenie uprawnień zmniejsza skutki wycieku lub błędu. Aplikacje korzystają z ról z krótkotrwałymi poświadczeniami, a nie z długoterminowych kluczy.",
+      "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    },
+    {
+      "external_id": "ops-0034",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Jak bezpiecznie udostępnić użytkownikowi pojedynczy plik z prywatnego bucketa S3 na ograniczony czas?",
+      "options": [
+        "Ustawić cały bucket jako publiczny i podać użytkownikowi adres do pobrania pliku",
+        "Wygenerować presigned URL z czasem ważności, bez publicznego dostępu do bucketa",
+        "Wysłać użytkownikowi klucze dostępu do konta AWS i poprosić o pobranie pliku",
+        "Zapisać plik w repozytorium Git i udostępnić link do commita w tym repozytorium"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Presigned URL jest podpisany uprawnieniami wystawcy i wygasa po zadanym czasie. Bucket pozostaje prywatny.",
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+    },
+    {
+      "external_id": "ops-0035",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Jak potok CI/CD powinien przekazywać hasła i klucze API do kroków budowania?",
+      "options": [
+        "W pliku `.env` zapisanym w repozytorium, żeby każdy krok potoku miał do niego dostęp",
+        "W komentarzach w pliku `Dockerfile`, skąd budowanie odczyta je podczas kompilacji",
+        "Jako zaszyfrowane sekrety (zmienne maskowane) z magazynu potoku lub menedżera sekretów, nie z repozytorium",
+        "W nazwie brancha, którą potok przekazuje kolejnym krokom jako zmienną środowiskową"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Sekrety w repozytorium są trwałe w historii i widoczne dla każdego z dostępem. Potoki udostępniają je kodowi tylko w czasie wykonania i maskują w logach.",
+      "source_url": ""
+    },
+    {
+      "external_id": "ops-0036",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym w Artifactory jest repozytorium wirtualne (virtual repository)?",
+      "options": [
+        "Kopią zapasową bazy danych Artifactory przechowywaną poza serwerem produkcyjnym, co zwiększa bezpieczeństwo danych",
+        "Repozytorium działającym tylko w pamięci, bez zapisu pakietów na dysk serwera",
+        "Serwerem DNS, który tłumaczy nazwy pakietów na adresy sieciowe w organizacji",
+        "Jednym adresem agregującym wiele repozytoriów (lokalnych i zdalnych), więc klient ma jedno źródło pakietów"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Wirtualne repozytorium ukrywa strukturę: może łączyć własne paczki z cache'em publicznego PyPI. Kolejność rozstrzygania ma znaczenie dla bezpieczeństwa.",
+      "source_url": "https://jfrog.com/help/r/jfrog-artifactory-documentation/virtual-repositories"
+    },
+    {
+      "external_id": "ops-0037",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co określają `maxSurge` i `maxUnavailable` w strategii RollingUpdate Deploymentu?",
+      "options": [
+        "Ile podów ponad zadaną liczbę można utworzyć na czas aktualizacji oraz ilu może być niedostępnych jednocześnie",
+        "Maksymalny rozmiar obrazu kontenera oraz limit pamięci przydzielonej podom w klastrze",
+        "Liczbę węzłów, które można dodać do klastra, oraz liczbę, którą można wyłączyć naraz",
+        "Czas życia kontenera oraz maksymalny czas oczekiwania na zakończenie żądania"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Parametry sterują tempem wymiany wersji i dostępnością w trakcie. Np. `maxUnavailable: 0` wymaga najpierw uruchomienia nowych podów.",
+      "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment"
+    },
+    {
+      "external_id": "ops-0038",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Pod ma status `CrashLoopBackOff`. Co to oznacza?",
+      "options": [
+        "Pod czeka na przydział węzła, bo scheduler nie znalazł miejsca z wolnymi zasobami, i ponawia próbę co kilka minut",
+        "Kontener wielokrotnie kończy się błędem i jest restartowany, a opóźnienie między próbami rośnie",
+        "Obraz kontenera jest pobierany z rejestru i jeszcze nie rozpoczął działania",
+        "Pod został pomyślnie zakończony i Kubernetes nie będzie go ponownie uruchamiał"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Diagnozę zaczyna się od `kubectl logs --previous` i `kubectl describe pod`, które pokazują przyczynę zakończenia (błąd aplikacji, brak konfiguracji, OOMKilled).",
+      "source_url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+    },
+    {
+      "external_id": "ops-0039",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Wdrożenie nowej wersji zakończyło się problemem. Jak szybko wrócić do poprzedniej wersji Deploymentu?",
+      "options": [
+        "`kubectl delete namespace` i zacząć od nowa",
+        "Zrestartować każdy węzeł ręcznie",
+        "`kubectl rollout undo deployment/<nazwa>`",
+        "Usunąć klaster"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Deployment przechowuje historię rewizji (ReplicaSets). `rollout undo` przywraca poprzednią, a `rollout history` pokazuje dostępne.",
+      "source_url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/"
+    },
+    {
+      "external_id": "ops-0040",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Dlaczego w Dockerfile zaleca się formę exec `CMD [\"python\", \"app.py\"]` zamiast `CMD python app.py`?",
+      "options": [
+        "Forma exec kompiluje się szybciej, bo Docker nie musi uruchamiać powłoki w kontenerze",
+        "Forma shell nie działa w Pythonie, bo interpreter wymaga bezpośredniego wywołania",
+        "Nie ma żadnej różnicy: obie formy uruchamiają proces w ten sam sposób i z tym samym PID",
+        "W formie exec proces aplikacji ma PID 1 i bezpośrednio dostaje sygnały (np. SIGTERM), więc może łagodnie się zamknąć"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Orkiestrator zatrzymuje kontener sygnałem SIGTERM. Jeśli proces pośredni nie przekaże go aplikacji, zostanie ona zabita dopiero po upływie okresu oczekiwania.",
+      "source_url": "https://docs.docker.com/reference/dockerfile/#shell-and-exec-form"
+    },
+    {
+      "external_id": "ops-0041",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Do czego służy `git bisect`?",
+      "options": [
+        "Do znajdowania metodą połowienia commita, który wprowadził błąd, przez oznaczanie commitów jako dobre lub złe",
+        "Do scalania dwóch branchy przez połowienie różnic między nimi i wybór części wspólnej",
+        "Do kompresji repozytorium przez usuwanie co drugiego commita z historii dla oszczędności, co pozwala zmniejszyć rozmiar katalogu `.git`",
+        "Do usuwania plików z całej historii przez połowienie listy commitów i ich przepisanie"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Przy N commitach znalezienie winowajcy zajmuje około log2(N) kroków. Można to zautomatyzować skryptem testowym przez `git bisect run`.",
+      "source_url": "https://git-scm.com/docs/git-bisect"
+    },
+    {
+      "external_id": "ops-0042",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Do czego służy `git cherry-pick <hash>`?",
+      "options": [
+        "Do usunięcia wskazanego commita z historii bieżącego brancha wraz z jego zmianami",
+        "Do zastosowania zmian z wybranego commita na bieżącym branchu jako nowego commita",
+        "Do scalenia całego brancha z bieżącym i zachowania wszystkich jego commitów",
+        "Do wysłania jednego pliku na serwer zdalny bez tworzenia nowego commita"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Przydatne np. do przeniesienia poprawki błędu na gałąź wydania. Powstaje nowy commit o innym hashu.",
+      "source_url": "https://git-scm.com/docs/git-cherry-pick"
+    },
+    {
+      "external_id": "ops-0043",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Dlaczego po przepisaniu historii lokalnego brancha (rebase) lepiej użyć `git push --force-with-lease` niż `--force`?",
+      "options": [
+        "Jest szybszy, bo pomija sprawdzanie zmian po stronie serwera zdalnego repozytorium",
+        "Nie wymaga uprawnień zapisu do gałęzi, więc można go użyć na chronionych branchach",
+        "Odmówi nadpisania, jeśli zdalny branch zawiera commity, których nie widziałeś, co chroni cudzą pracę",
+        "Zachowuje stare hashe commitów, dzięki czemu historia pozostaje identyczna po rebase"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`--force` bezwarunkowo nadpisuje zdalną gałąź. `--force-with-lease` sprawdza, czy zdalny stan jest taki, jakiego się spodziewasz.",
+      "source_url": "https://git-scm.com/docs/git-push#Documentation/git-push.txt---force-with-leaseltrefnamegt"
+    },
+    {
+      "external_id": "ops-0044",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Czym różni się wdrożenie blue/green od canary?",
+      "options": [
+        "To dwie nazwy tego samego wdrożenia, w którym ruch jest przełączany po godzinach pracy",
+        "Canary wymaga dwóch oddzielnych baz danych, a blue/green działa na jednej współdzielonej, co pozwala porównać wersje na prawdziwych danych",
+        "Blue/green dotyczy tylko aplikacji frontendowych, a canary wyłącznie usług z bazami",
+        "Blue/green przełącza cały ruch między dwoma środowiskami naraz, a canary kieruje na nową wersję stopniowo mały odsetek"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Blue/green daje szybki rollback przełączeniem z powrotem. Canary ogranicza skutki błędu do części użytkowników i pozwala obserwować metryki przed pełnym wdrożeniem.",
+      "source_url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+    },
+    {
+      "external_id": "ops-0045",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co oznacza „drift” w Infrastructure as Code (np. Terraform)?",
+      "options": [
+        "Rzeczywisty stan infrastruktury różni się od stanu opisanego w kodzie, np. po ręcznych zmianach w konsoli",
+        "Pipeline wykonuje się zbyt wolno z powodu nadmiaru zasobów zdefiniowanych w kodzie",
+        "Zmiana nazwy repozytorium z kodem infrastruktury powoduje utratę jego historii",
+        "Błąd w kodzie aplikacji wdrożonej na infrastrukturze zarządzanej przez narzędzie"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Drift wykrywa się porównaniem stanu z kodem (`terraform plan`). Zapobiegają mu: zmiany tylko przez kod, ograniczone uprawnienia w konsoli i regularne planowanie.",
+      "source_url": "https://developer.hashicorp.com/terraform/tutorials/state/resource-drift"
+    },
+    {
+      "external_id": "ops-0046",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak skutecznie cache'ować zależności w potoku CI?",
+      "options": [
+        "Stały klucz „cache” używany bez końca, niezależnie od zmian w zależnościach projektu, co zawsze przyspiesza kolejne uruchomienia potoku",
+        "Kluczem cache jest hash pliku blokującego wersje (np. `poetry.lock`), więc cache odświeża się przy zmianie zależności",
+        "Brak cache, bo przyspieszanie potoku prowadzi do ukrywania błędów w zależnościach",
+        "Kopiowanie wszystkich zależności do repozytorium i wersjonowanie ich razem z kodem"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Klucz oparty na hashu lockfile gwarantuje trafienie, gdy zależności się nie zmieniły, i unieważnienie, gdy się zmieniły.",
+      "source_url": ""
+    },
+    {
+      "external_id": "ops-0047",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak aplikacja w EKS powinna uzyskać dostęp do S3 bez przechowywania kluczy AWS w podzie?",
+      "options": [
+        "Przez zapisanie kluczy dostępu w obrazie kontenera i ich rotację przy każdym wdrożeniu",
+        "Przez publiczny bucket, który nie wymaga uwierzytelniania żadnego klienta",
+        "Przez rolę IAM powiązaną z kontem serwisowym Kubernetes (IRSA lub Pod Identity), dającą podowi tymczasowe poświadczenia",
+        "Przez współdzielenie konta root między wszystkimi podami działającymi w klastrze"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Pod dostaje krótkotrwałe poświadczenia dla roli o wąskich uprawnieniach. Eliminuje to długoterminowe klucze i ułatwia ich rotację.",
+      "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"
+    },
+    {
+      "external_id": "ops-0048",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Do czego służy visibility timeout w Amazon SQS?",
+      "options": [
+        "Limit rozmiaru pojedynczego komunikatu przyjmowanego przez kolejkę od producenta",
+        "Czas życia całej kolejki, po którym platforma usuwa ją razem z komunikatami",
+        "Szyfrowanie komunikatów kluczem, który wygasa po upływie zadanego czasu",
+        "Czas, w którym pobrany komunikat jest niewidoczny dla innych konsumentów; bez usunięcia wraca po jego upływie do kolejki"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Daje konsumentowi czas na przetworzenie. Zbyt krótki powoduje duplikaty, bo komunikat wraca przed zakończeniem pracy.",
+      "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+    },
+    {
+      "external_id": "ops-0049",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co może spowodować „cold start” w AWS Lambda?",
+      "options": [
+        "Pierwsze wywołanie po bezczynności wymaga utworzenia środowiska i inicjalizacji kodu, co wydłuża czas odpowiedzi",
+        "Przegrzanie serwera, który obsługuje funkcję, i konieczność ochłodzenia go przed obsługą, co zdarza się w każdym centrum danych",
+        "Brak połączenia z internetem w środowisku funkcji, przez co wywołanie jest wstrzymane",
+        "Za mało miejsca w bucketcie, w którym przechowywany jest pakiet funkcji"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Gdy nie ma gotowej instancji funkcji, platforma przygotowuje nową. Opóźnienie zależy od środowiska, rozmiaru pakietu i inicjalizacji kodu.",
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+    },
+    {
+      "external_id": "ops-0050",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Instancja w prywatnej podsieci VPC ma pobierać aktualizacje z internetu, ale nie być dostępna z zewnątrz. Co to umożliwia?",
+      "options": [
+        "Przypisanie instancji publicznego adresu IP i otwarcie wszystkich portów w grupie bezpieczeństwa",
+        "NAT Gateway w publicznej podsieci, przez który ruch wychodzący jest kierowany do internetu",
+        "Usunięcie tablicy tras, żeby instancja korzystała z domyślnej trasy dostawcy",
+        "Wyłączenie grup bezpieczeństwa, dzięki czemu ruch wychodzący nie jest filtrowany"
+      ],
+      "correct_index": 1,
+      "explanation_md": "NAT Gateway pozwala na połączenia wychodzące z prywatnej podsieci, a blokuje połączenia przychodzące inicjowane z internetu.",
+      "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+    },
+    {
+      "external_id": "ops-0051",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Podczas rolling update część użytkowników dostaje błędy połączenia, mimo że nowe pody są zdrowe. Jaka konfiguracja najczęściej pomaga uniknąć utraty żądań przy wyłączaniu starych podów?",
+      "options": [
+        "Usunięcie probe readiness, aby pody otrzymywały ruch od razu po utworzeniu kontenera",
+        "Zwiększenie `limits` CPU, żeby stare pody szybciej kończyły obsługę trwających żądań",
+        "Obsługa SIGTERM z dokończeniem żądań, `preStop` z krótkim opóźnieniem i dobrany `terminationGracePeriodSeconds`",
+        "Wyłączenie obiektu Service na czas aktualizacji, aby ruch nie trafiał do podów"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Usunięcie poda z endpointów Service i wysłanie SIGTERM dzieje się równolegle, więc pod może jeszcze dostawać ruch. Opóźnienie i łagodne zamykanie zapobiegają przerwanym żądaniom.",
+      "source_url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination"
+    },
+    {
+      "external_id": "ops-0052",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Aplikacja startuje 90 sekund, a liveness probe z `initialDelaySeconds: 10` restartuje kontener w pętli. Co jest najlepszym rozwiązaniem?",
+      "options": [
+        "Wyłączyć wszystkie sondy zdrowia, żeby kontener nie był restartowany w czasie startu, co przyspiesza start aplikacji w klastrze",
+        "Zmniejszyć `requests` do zera, żeby scheduler uruchamiał pody bez czekania na zasoby",
+        "Zwiększyć liczbę replik do stu, aby choć część podów zdążyła wystartować",
+        "Dodać startup probe, która wstrzymuje liveness do zakończenia startu, zamiast zawyżać opóźnienie liveness"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Startup probe osobno obsługuje wolny start. Po jej sukcesie przejmują liveness i readiness z krótkimi, czułymi progami.",
+      "source_url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-startup-probes"
+    },
+    {
+      "external_id": "ops-0053",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "W Dockerfile jest `COPY .env .`, a później `RUN rm .env`. Dlaczego sekret nadal może wyciec?",
+      "options": [
+        "Plik zostaje w warstwie po `COPY` i da się go odczytać z historii obrazu; sekrety przekazuje się przez BuildKit secrets",
+        "Polecenie `rm` nie działa w Dockerze, więc plik zawsze pozostaje w kontenerze",
+        "Sekret trafia do rejestru tylko przy tagu `latest`, więc inne tagi są bezpieczne",
+        "Nie wycieknie, bo kolejne warstwy nadpisują poprzednie i usuwają ich zawartość"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Warstwy są niezmienne i addytywne. Usunięcie pliku w kolejnej warstwie tylko go ukrywa. Do sekretów budowania służy `RUN --mount=type=secret`.",
+      "source_url": "https://docs.docker.com/build/building/secrets/"
+    },
+    {
+      "external_id": "ops-0054",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Zespół używa wirtualnego repozytorium z publicznym PyPI i prywatnym. Atakujący publikuje w publicznym PyPI pakiet o nazwie wewnętrznej biblioteki z wyższą wersją. Jak nazywa się ten atak i jak mu zapobiec?",
+      "options": [
+        "Man-in-the-middle: włączyć TLS na połączeniu z rejestrem pakietów",
+        "Dependency confusion: wyłączyć pobieranie nazw wewnętrznych z publicznego źródła i zarezerwować te nazwy",
+        "SQL injection: używać zapytań parametryzowanych w kodzie narzędzia budującego, co skutecznie blokuje podmianę pakietu",
+        "Cross-site scripting: sanityzować dane wejściowe w interfejsie repozytorium"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Menedżer pakietów może wybrać wyższą wersję z publicznego źródła zamiast wewnętrznej. Zapobiega temu jawne mapowanie przestrzeni nazw na repozytorium prywatne.",
+      "source_url": "https://jfrog.com/blog/xray-and-dependency-confusion/"
+    },
+    {
+      "external_id": "ops-0055",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Kontener ma `limits.memory: 512Mi`, a aplikacja przekracza ten rozmiar. Co robi środowisko?",
+      "options": [
+        "Kontener dostaje automatycznie więcej pamięci, aż do limitu całego węzła klastra, bez restartu kontenera",
+        "Kubernetes wyświetla ostrzeżenie w logach, ale proces działa dalej bez zmian",
+        "Jądro zabija proces (OOMKilled), a kubelet restartuje kontener według polityki restartu",
+        "Pod jest usuwany z klastra na stałe, a Deployment nie tworzy zastępczego"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Pamięci nie da się „dławić” jak CPU. Po przekroczeniu limitu proces jest zabijany. Pomaga profilowanie, zwiększenie limitu lub naprawa wycieku.",
+      "source_url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/#exceed-a-containers-memory-limit"
+    },
+    {
+      "external_id": "ops-0056",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Polityka IAM zawiera zarówno `Allow` na `s3:*`, jak i jawny `Deny` na `s3:DeleteObject`. Czy użytkownik może usuwać obiekty?",
+      "options": [
+        "Tak, bo `Allow` na `s3:*` jest szerszy",
+        "Tak, gdy polityka jest nowsza",
+        "Zależy od kolejności zapisów w pliku",
+        "Nie, bo jawny `Deny` zawsze przeważa nad `Allow`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Logika oceny IAM: domyślnie odmowa, jawny `Allow` pozwala, ale jawny `Deny` unieważnia każde zezwolenie.",
+      "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    },
+    {
+      "external_id": "ops-0057",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Domyślnie w klastrze Kubernetes pody mogą komunikować się ze wszystkimi innymi podami. Jak ograniczyć ruch między nimi?",
+      "options": [
+        "NetworkPolicy (przy wtyczce sieciowej, która je egzekwuje), definiujące dozwolony ruch przychodzący i wychodzący",
+        "Zmianą nazwy namespace, która automatycznie odcina ruch z innych przestrzeni nazw",
+        "Wyłączeniem obiektu Service, bo wtedy pody nie mogą się ze sobą komunikować",
+        "Zwiększeniem liczby replik, ponieważ więcej podów oznacza mniej ruchu na każdy z nich"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Bez NetworkPolicy ruch jest otwarty. Polityki działają tylko wtedy, gdy wtyczka CNI je obsługuje.",
+      "source_url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+    },
+    {
+      "external_id": "ops-0058",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Potok buduje obraz osobno dla środowisk staging i produkcja. Dlaczego to ryzykowne i co jest lepsze?",
+      "options": [
+        "Wolniej działa tylko staging, bo ma mniej zasobów obliczeniowych niż produkcja",
+        "Obraz produkcyjny nie jest tym przetestowanym; lepiej zbudować raz, otagować niezmiennie i promować ten sam artefakt",
+        "Rejestr obrazów nie przechowuje jednocześnie dwóch wersji tej samej aplikacji",
+        "Produkcja musi używać starszych narzędzi budowania niż staging ze względów zgodności, dlatego build dla produkcji powinien być osobny"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Ponowne budowanie może dać inny wynik (zależności, czas, narzędzia). „Build once, deploy many” gwarantuje, że wdrażasz dokładnie to, co przeszło testy.",
+      "source_url": "https://martinfowler.com/bliki/DeploymentPipeline.html"
+    },
+    {
+      "external_id": "ops-0059",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co jest prawdą o obiektach Secret w Kubernetes domyślnie?",
+      "options": [
+        "Są szyfrowane silnym algorytmem bez żadnej dodatkowej konfiguracji klastra",
+        "Nie można ich odczytać nikomu, nawet administratorowi z pełnym dostępem",
+        "Są w etcd tylko zakodowane base64, więc trzeba włączyć szyfrowanie w spoczynku i ograniczyć RBAC lub użyć menedżera sekretów",
+        "Są automatycznie rotowane co godzinę przez kontroler zarządzający certyfikatami"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Base64 to kodowanie, nie szyfrowanie. Bezpieczeństwo zależy od RBAC, szyfrowania etcd i ewentualnej integracji z Vault lub AWS Secrets Manager.",
+      "source_url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+    },
+    {
+      "external_id": "ops-0060",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Zespół przepisał historię współdzielonego brancha `main` przez rebase i wymusił push. Co to oznacza dla pozostałych programistów?",
+      "options": [
+        "Nic się nie dzieje, bo Git automatycznie synchronizuje lokalne kopie z nową historią, a konflikty rozwiązują się same",
+        "Ich lokalne repozytoria zostają usunięte, a praca musi zostać pobrana od nowa",
+        "Hashe commitów pozostają takie same, więc nikt nie musi niczego poprawiać lokalnie",
+        "Ich lokalne kopie mają rozbieżną historię, więc grożą duplikaty commitów lub konflikty przy `pull`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Rebase tworzy nowe commity o nowych hashach. Kto zbudował pracę na starych, musi ją ręcznie przenieść. Dlatego historię publikowaną zmienia się tylko w uzgodnionych wyjątkach.",
+      "source_url": "https://git-scm.com/docs/git-rebase#_recovering_from_upstream_rebase"
+    }
+  ]
+}

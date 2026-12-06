@@ -1,0 +1,907 @@
+{
+  "track": "python-fullstack",
+  "category": "backend-api",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "api-0001",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co oznacza skrót REST w nazwie REST API?",
+      "options": [
+        "Representational State Transfer: styl architektury oparty na zasobach i standardowych metodach HTTP",
+        "Remote Execution Service Tool: protokół do zdalnego uruchamiania poleceń na serwerze aplikacji przez SSH",
+        "Reliable Encrypted Socket Transport: szyfrowany protokół transportowy zastępujący TCP w API",
+        "Resource Entity Schema Table: format opisu tabel bazy danych udostępnianych przez API"
+      ],
+      "correct_index": 0,
+      "explanation_md": "REST opiera się na zasobach identyfikowanych adresami URL oraz na standardowych metodach HTTP (`GET`, `POST`, `PUT`, `DELETE`) i bezstanowości.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+    },
+    {
+      "external_id": "api-0002",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest Flask?",
+      "options": [
+        "Bazą danych dokumentowych z wbudowanym serwerem HTTP, używaną do przechowywania sesji",
+        "Lekkim frameworkiem webowym dla Pythona (WSGI): daje rdzeń, a resztę dobiera się rozszerzeniami",
+        "Narzędziem do konteneryzacji aplikacji, które buduje obrazy na podstawie pliku konfiguracyjnego",
+        "Biblioteką do uczenia maszynowego, która udostępnia modele przez interfejs REST"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Flask to mikroframework: routing, obsługa żądań i szablony w rdzeniu, a ORM, formularze czy uwierzytelnianie dodaje się osobnymi pakietami.",
+      "source_url": "https://flask.palletsprojects.com/en/stable/"
+    },
+    {
+      "external_id": "api-0003",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co robi dekorator `@app.route(\"/health\")` we Flasku?",
+      "options": [
+        "Uruchamia serwer na porcie 80",
+        "Ogranicza liczbę żądań do `/health`",
+        "Przypisuje funkcję widoku do adresu `/health`",
+        "Tworzy tabelę `health` w bazie"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Dekorator rejestruje funkcję w tablicy routingu. Żądanie pasujące do ścieżki wywołuje ją, a zwrócona wartość staje się odpowiedzią.",
+      "source_url": "https://flask.palletsprojects.com/en/stable/quickstart/#routing"
+    },
+    {
+      "external_id": "api-0004",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Jaki kod statusu HTTP jest właściwy po poprawnym utworzeniu zasobu przez `POST`?",
+      "options": [
+        "200 OK dla każdego przypadku",
+        "204 No Content",
+        "301 Moved Permanently",
+        "201 Created"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`201 Created` informuje, że zasób powstał, i zwykle towarzyszy mu nagłówek `Location` z jego adresem.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201"
+    },
+    {
+      "external_id": "api-0005",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest ORM, np. SQLAlchemy ORM?",
+      "options": [
+        "Warstwą mapującą klasy i obiekty Pythona na tabele i wiersze bazy relacyjnej",
+        "Językiem zapytań działającym wyłącznie na bazach NoSQL i zastępującym SQL w aplikacjach webowych",
+        "Serwerem aplikacji uruchamiającym kod Pythona obok bazy danych",
+        "Narzędziem do testów jednostkowych, które podmienia połączenia z bazą"
+      ],
+      "correct_index": 0,
+      "explanation_md": "ORM pozwala pracować z danymi jako z obiektami, a SQL generuje za programistę. Nie zwalnia to z rozumienia, jakie zapytania powstają.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/"
+    },
+    {
+      "external_id": "api-0006",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Jak pytest rozpoznaje funkcje, które ma uruchomić jako testy?",
+      "options": [
+        "Uruchamia wszystkie funkcje w projekcie, niezależnie od ich nazwy i miejsca w katalogach",
+        "Domyślnie szuka plików `test_*.py` lub `*_test.py` i funkcji zaczynających się od `test`",
+        "Tylko funkcje oznaczone dekoratorem `@test`, a resztę plików pomija przy zbieraniu",
+        "Wyłącznie funkcje wskazane w pliku konfiguracyjnym XML przekazanym w wierszu poleceń"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Konwencja nazewnictwa pozwala pytestowi automatycznie znajdować testy. Asercje to zwykłe instrukcje `assert`.",
+      "source_url": "https://docs.pytest.org/en/stable/explanation/goodpractices.html"
+    },
+    {
+      "external_id": "api-0007",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest mikroserwis?",
+      "options": [
+        "Funkcją wewnątrz monolitu, którą wywołuje się bezpośrednio, bez żadnej komunikacji sieciowej",
+        "Bazą danych z jednym wierszem, w której zapisuje się konfigurację całej aplikacji",
+        "Małą, niezależnie wdrażaną usługą odpowiedzialną za wąski fragment domeny, komunikującą się przez API lub komunikaty",
+        "Skryptem uruchamianym ręcznie przez administratora w ustalonych porach doby"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Mikroserwisy dzielą system na usługi, które można rozwijać i skalować osobno. Koszt to złożoność komunikacji, wdrożeń i spójności danych.",
+      "source_url": "https://martinfowler.com/articles/microservices.html"
+    },
+    {
+      "external_id": "api-0008",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Jak nazywa się format, w którym REST API najczęściej wymienia dane?",
+      "options": [
+        "BMP",
+        "WAV",
+        "ELF",
+        "JSON"
+      ],
+      "correct_index": 3,
+      "explanation_md": "JSON jest lekki, czytelny i natywnie obsługiwany w JavaScripcie oraz w bibliotekach większości języków, więc jest domyślnym formatem REST API.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+    },
+    {
+      "external_id": "api-0009",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Czym różni się `PUT` od `PATCH` w REST API?",
+      "options": [
+        "`PUT` zastępuje cały zasób przekazaną reprezentacją, a `PATCH` zmienia tylko wskazane pola",
+        "`PUT` tylko odczytuje zasób, a `PATCH` usuwa go z serwera po zatwierdzeniu żądania",
+        "Nie ma żadnej różnicy: obie metody zastępują cały zasób i są wymienne w każdym API",
+        "`PATCH` jest zawsze idempotentny, a `PUT` nigdy, bo zmienia wszystkie pola jednocześnie po stronie serwera"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`PUT` jest idempotentnym zastąpieniem zasobu. `PATCH` opisuje częściową zmianę i nie musi być idempotentny, zależy od formatu łatki.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/PATCH"
+    },
+    {
+      "external_id": "api-0010",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jak we Flasku odczytać wartość `page` z adresu `/items?page=2`?",
+      "options": [
+        "`app.page`",
+        "`request.args.get(\"page\")`",
+        "`request.json[\"page\"]`",
+        "`request.form.page`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Parametry zapytania (query string) są w `request.args`. Wartość to napis, więc często konwertuje się ją: `request.args.get(\"page\", 1, type=int)`.",
+      "source_url": "https://flask.palletsprojects.com/en/stable/quickstart/#the-request-object"
+    },
+    {
+      "external_id": "api-0011",
+      "difficulty": 2,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfrom flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\n\n@app.post(\"/items\")\ndef create():\n    data = request.get_json()\n    return jsonify(name=data[\"name\"]), 201\n\n\nr = app.test_client().post(\"/items\", json={\"name\": \"x\"})\nprint(r.status_code, r.get_json())\n```",
+      "options": [
+        "`201 None`",
+        "`400 {'name': 'x'}`",
+        "`201 {'name': 'x'}`",
+        "`200 {'name': 'x'}`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Widok zwraca krotkę `(odpowiedź, status)`, więc status to 201, a `get_json()` odczytuje JSON z odpowiedzi. `test_client()` pozwala testować widoki bez uruchamiania serwera.",
+      "source_url": "https://flask.palletsprojects.com/en/stable/testing/"
+    },
+    {
+      "external_id": "api-0012",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służą blueprinty (`Blueprint`) we Flasku?",
+      "options": [
+        "Do generowania schematu bazy danych na podstawie klas modeli, w tym kluczy obcych i indeksów w pamięci",
+        "Do szyfrowania ciasteczek sesji kluczem aplikacji i podpisywania ich przed wysłaniem",
+        "Do uruchamiania zadań w tle w osobnych procesach z własną kolejką komunikatów",
+        "Do podziału aplikacji na moduły z własnymi trasami i obsługą błędów, rejestrowane w aplikacji"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Blueprint grupuje powiązane trasy i można go zarejestrować z prefiksem URL. Dzięki temu duża aplikacja nie mieści się w jednym pliku.",
+      "source_url": "https://flask.palletsprojects.com/en/stable/blueprints/"
+    },
+    {
+      "external_id": "api-0013",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co robi `session.commit()` w SQLAlchemy ORM?",
+      "options": [
+        "Wysyła oczekujące zmiany do bazy i zatwierdza transakcję",
+        "Tylko zapisuje obiekty w pamięci procesu, bez wysyłania ich do bazy",
+        "Zamyka połączenie z bazą na zawsze i usuwa sesję z puli połączeń",
+        "Odtwarza schemat tabel na podstawie zdefiniowanych klas modeli"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Sesja realizuje wzorzec unit of work: zbiera zmiany, a `commit()` zapisuje je i kończy transakcję. Dopiero wtedy są trwałe i widoczne dla innych.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/session_basics.html"
+    },
+    {
+      "external_id": "api-0014",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy `@pytest.mark.parametrize`?",
+      "options": [
+        "Do pomijania wybranych testów, gdy spełniony jest określony warunek środowiskowy, np. system operacyjny",
+        "Do uruchomienia tej samej funkcji testowej wielokrotnie z różnymi zestawami argumentów",
+        "Do mierzenia pokrycia kodu testami i generowania raportu w formacie HTML",
+        "Do uruchamiania testów w osobnych wątkach, żeby skrócić czas całego przebiegu"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Każdy zestaw danych staje się osobnym przypadkiem testowym z własnym wynikiem, co ogranicza powielanie kodu.",
+      "source_url": "https://docs.pytest.org/en/stable/how-to/parametrize.html"
+    },
+    {
+      "external_id": "api-0015",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy fixture `monkeypatch` w pytest?",
+      "options": [
+        "Do szybkiego generowania losowych danych testowych na podstawie schematu modelu",
+        "Do uruchamiania testów równolegle na kilku procesach i łączenia ich wyników",
+        "Do tymczasowej zmiany atrybutów, zmiennych środowiskowych lub słowników na czas testu, z automatycznym cofnięciem",
+        "Do instalowania pakietów potrzebnych w teście i usuwania ich po jego zakończeniu"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`monkeypatch.setattr`, `setenv` czy `setitem` zmieniają stan tylko na czas testu. Po jego zakończeniu pytest przywraca poprzednie wartości.",
+      "source_url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html"
+    },
+    {
+      "external_id": "api-0016",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Dlaczego REST API zwracające listy powinno stosować paginację?",
+      "options": [
+        "Żeby ukryć niepotrzebne dane przed klientem i zmniejszyć ryzyko ich wycieku",
+        "Żeby zmienić kolejność rekordów na taką, która jest najwygodniejsza dla klienta",
+        "Bo wymaga tego protokół HTTP, który zabrania odpowiedzi dłuższych niż kilka kilobajtów",
+        "Żeby ograniczyć rozmiar odpowiedzi, czas i obciążenie serwera przy dużych zbiorach"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Zwracanie całej tabeli nie skaluje się. Paginacja (limit i offset albo kursor) daje przewidywalny rozmiar odpowiedzi.",
+      "source_url": ""
+    },
+    {
+      "external_id": "api-0017",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Po co wersjonuje się REST API, np. prefiksem `/v1/`?",
+      "options": [
+        "Żeby wprowadzać zmiany niekompatybilne wstecz bez psucia istniejących klientów",
+        "Żeby przyspieszyć działanie serwera dzięki mniejszej liczbie tras w routerze HTTP",
+        "Żeby szyfrować ruch między klientem a serwerem na poziomie adresu URL",
+        "Żeby uniknąć stosowania metod HTTP i zastąpić je parametrami w ścieżce"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Klienci zewnętrzni nie aktualizują się razem z serwerem. Nowa wersja pozwala zmieniać kontrakt, a stara działa do końca okresu wygaszania.",
+      "source_url": ""
+    },
+    {
+      "external_id": "api-0018",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jak klient przesyła token dostępu w uwierzytelnianiu typu bearer?",
+      "options": [
+        "W nagłówku `Content-Type`",
+        "W nagłówku `Authorization: Bearer <token>`",
+        "W adresie URL jako parametr `?token=`",
+        "W treści każdego żądania `GET`"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Nagłówek `Authorization` jest standardowym miejscem na dane uwierzytelniające. Token w URL trafia do logów i historii przeglądarki.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication"
+    },
+    {
+      "external_id": "api-0019",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co zakłada zasada „config w środowisku” (twelve-factor app)?",
+      "options": [
+        "Cała konfiguracja jest zapisana w kodzie, a środowiska różnią się tylko gałęzią repozytorium, co ułatwia wdrożenia",
+        "Konfiguracja jest taka sama w każdym środowisku, więc nie trzeba jej zmieniać przy wdrożeniu",
+        "Konfiguracja zależna od środowiska (hasła, adresy) trafia do zmiennych środowiskowych, a nie do kodu",
+        "Hasła przechowuje się w repozytorium, w pliku szyfrowanym kluczem zespołu"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Ten sam artefakt może działać w testach i produkcji, bo różni się tylko środowiskiem. Sekrety nie trafiają do repozytorium.",
+      "source_url": "https://12factor.net/config"
+    },
+    {
+      "external_id": "api-0020",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Wywołujesz dwa razy `DELETE /orders/7`. Które zachowanie jest zgodne z idempotentnością?",
+      "options": [
+        "Drugie wywołanie usuwa kolejny zasób z listy, więc stan serwera jest inny po dwóch wywołaniach, dlatego operacja nie jest idempotentna",
+        "Drugie wywołanie musi zwrócić 201, bo serwer ponownie tworzy zasób o tym samym adresie",
+        "`DELETE` nie jest idempotentny, bo za każdym razem zmienia stan serwera",
+        "Stan serwera jest taki sam po jednym i po dwóch wywołaniach (zasób usunięty), choć drugie może zwrócić 404"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Idempotentność dotyczy skutku na serwerze, nie identycznej odpowiedzi. Po usunięciu zasobu kolejne `DELETE` niczego już nie zmienia.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+    },
+    {
+      "external_id": "api-0021",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różni się `request` od `g` we Flasku?",
+      "options": [
+        "`request` opisuje bieżące żądanie HTTP, a `g` to miejsce na dane współdzielone w jednym kontekście (zwykle żądania)",
+        "`g` jest globalny dla całego procesu i wszystkich użytkowników, a `request` tylko dla jednego w danym momencie, niezależnie od kontekstu aplikacji",
+        "`request` przechowuje połączenie z bazą danych, a `g` ciasteczka wysłane przez przeglądarkę",
+        "To dwie nazwy tego samego obiektu, dostępne w różnych wersjach Flaska"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Obiekt `g` żyje w kontekście aplikacji i jest czyszczony po żądaniu. Służy do trzymania np. połączenia z bazą lub zalogowanego użytkownika na czas jednego żądania.",
+      "source_url": "https://flask.palletsprojects.com/en/stable/appcontext/"
+    },
+    {
+      "external_id": "api-0022",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego serwer deweloperski Flaska (`flask run`) nie powinien obsługiwać ruchu produkcyjnego?",
+      "options": [
+        "Nie obsługuje protokołu HTTP, a jedynie wewnętrzny protokół komunikacji między procesami, więc nadaje się tylko do testów",
+        "Nie jest przeznaczony do obciążenia i bezpieczeństwa, więc używa się serwera WSGI, np. gunicorn lub uWSGI",
+        "Działa tylko z Pythonem 2, więc w nowszych wersjach nie da się go uruchomić",
+        "Nie potrafi zwracać odpowiedzi w formacie JSON, a tylko szablony HTML"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Serwer wbudowany jest wygodny w pracy lokalnej. W produkcji uruchamia się aplikację WSGI w dedykowanym serwerze (zwykle za reverse proxy).",
+      "source_url": "https://flask.palletsprojects.com/en/stable/deploying/"
+    },
+    {
+      "external_id": "api-0023",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfrom sqlalchemy import String, create_engine\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(primary_key=True)\n    name: Mapped[str] = mapped_column(String(50))\n\n\nengine = create_engine(\"sqlite://\")\nBase.metadata.create_all(engine)\nwith Session(engine) as s:\n    s.add(User(id=1, name=\"ann\"))\n    s.commit()\n    print(s.get(User, 1) is s.get(User, 1))\n```",
+      "options": [
+        "`None`",
+        "Błąd `InvalidRequestError`",
+        "`True`",
+        "`False`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Sesja ma identity map: dla jednego klucza głównego trzyma jeden obiekt. Dwa wywołania `get` zwracają więc ten sam egzemplarz, a nie dwie kopie.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/session_state_management.html"
+    },
+    {
+      "external_id": "api-0024",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfrom sqlalchemy import String, create_engine\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(primary_key=True)\n    name: Mapped[str] = mapped_column(String(50))\n\n\nengine = create_engine(\"sqlite://\")\nBase.metadata.create_all(engine)\nwith Session(engine) as s:\n    s.add(User(id=1, name=\"ann\"))\n    s.flush()\n    s.rollback()\n    print(s.get(User, 1))\n```",
+      "options": [
+        "`<User id=1>` z nazwą `ann`",
+        "Błąd, bo `flush` zatwierdził transakcję",
+        "`True`",
+        "`None`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`flush()` wysyła SQL do bazy, ale nie kończy transakcji. Późniejszy `rollback()` cofa wstawiony wiersz, więc `get` zwraca `None`.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/session_basics.html#flushing"
+    },
+    {
+      "external_id": "api-0025",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym jest problem N+1 w ORM i jak go zwykle usunąć w SQLAlchemy?",
+      "options": [
+        "Jedno zapytanie po listę i po jednym na każdy element relacji; rozwiązanie to eager loading, np. `selectinload`",
+        "Błąd składni przy `JOIN`, który usuwa się, dodając do zapytania klauzulę `DISTINCT`",
+        "Nadmiar indeksów na tabeli, który usuwa się przez usunięcie części z nich",
+        "Konflikt dwóch transakcji o ten sam wiersz, który rozwiązuje się blokadą `FOR UPDATE`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Domyślne ładowanie leniwe (lazy) pobiera relację przy pierwszym dostępie. W pętli po wielu obiektach daje to wiele zapytań. Eager loading ładuje relacje hurtowo.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html"
+    },
+    {
+      "external_id": "api-0026",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różni się `Session.flush()` od `Session.commit()`?",
+      "options": [
+        "To to samo: obie metody wysyłają zmiany i zatwierdzają transakcję, różnią się tylko nazwą",
+        "`flush()` wysyła zmiany do bazy w ramach bieżącej transakcji, a `commit()` dodatkowo ją zatwierdza",
+        "`flush()` zatwierdza transakcję, a `commit()` tylko wysyła zmiany do bazy bez zatwierdzania i usuwa obiekty z pamięci",
+        "`flush()` zamyka sesję i zwalnia połączenie, a `commit()` pozostawia ją otwartą"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Po `flush` dane są widoczne w ramach tej transakcji (np. wygenerowane `id`), ale mogą jeszcze zostać cofnięte. Dopiero `commit` je utrwala.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/session_basics.html#flushing"
+    },
+    {
+      "external_id": "api-0027",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co robi domyślnie `expire_on_commit=True` w sesji SQLAlchemy?",
+      "options": [
+        "Usuwa obiekty z bazy danych po zatwierdzeniu transakcji, jeśli nie były zmieniane",
+        "Kończy sesję po pierwszym `commit()`, więc kolejne operacje wymagają nowej sesji",
+        "Po `commit()` oznacza załadowane atrybuty jako nieaktualne, więc następny dostęp pobiera dane z bazy ponownie",
+        "Wyłącza identity map, przez co każdy dostęp do obiektu tworzy nową kopię"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Po zatwierdzeniu stan w bazie mógł się zmienić, więc atrybuty są odświeżane. W aplikacjach asynchronicznych często wyłącza się to ustawienie, bo leniwe odświeżanie wymagałoby `await`.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/session_api.html"
+    },
+    {
+      "external_id": "api-0028",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co jest prawdą o `alembic revision --autogenerate`?",
+      "options": [
+        "Zawsze generuje poprawną migrację, więc przegląd i testy na kopii bazy są zbędne",
+        "Zmienia dane w bazie, aby dopasować je do modeli, bez tworzenia pliku migracji",
+        "Zastępuje testy migracji, bo wykrywa wszystkie różnice w ograniczeniach i typach",
+        "Proponuje migrację na podstawie różnic modeli i schematu, ale trzeba ją przejrzeć, bo rename wygląda jak drop i add"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Autogenerate wykrywa wiele różnic, ale nie wszystkie (zmiany nazw, niektóre ograniczenia, typy). Wygenerowany plik należy przeczytać i przetestować.",
+      "source_url": "https://alembic.sqlalchemy.org/en/latest/autogenerate.html"
+    },
+    {
+      "external_id": "api-0029",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Przy testowaniu funkcji z modułu `svc`, która wywołuje `from json import dumps`, gdzie należy podmienić `dumps` mockiem?",
+      "options": [
+        "W miejscu użycia, czyli `svc.dumps`, bo funkcja szuka nazwy w przestrzeni nazw własnego modułu",
+        "Zawsze w `json.dumps`, bo każda funkcja szuka nazwy w module, w którym ją zdefiniowano",
+        "W module `unittest`, który przechowuje listę wszystkich podmienionych funkcji w procesie w czasie działania",
+        "Nie da się tego podmienić, bo funkcje importowane przez `from` są niezmienne"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Reguła „patch where it is used”: `from json import dumps` tworzy w `svc` osobną nazwę. Podmiana `json.dumps` nie zmieni już wiązania w `svc`.",
+      "source_url": "https://docs.python.org/3/library/unittest.mock.html#where-to-patch"
+    },
+    {
+      "external_id": "api-0030",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Jaki jest domyślny zasięg (scope) fixture w pytest i co to oznacza?",
+      "options": [
+        "`session`: fixture jest tworzony raz na cały przebieg testów i współdzielony",
+        "`function`: fixture jest tworzony od nowa dla każdego testu",
+        "`module`: fixture jest tworzony raz dla każdego pliku z testami",
+        "`class`: fixture jest tworzony tylko dla testów zapisanych jako metody klas"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Domyślny zasięg to `function`, więc testy są od siebie izolowane. Szerszy zasięg (`module`, `session`) oszczędza czas, ale wymaga uważania na współdzielony stan.",
+      "source_url": "https://docs.pytest.org/en/stable/how-to/fixtures.html"
+    },
+    {
+      "external_id": "api-0031",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy plik `conftest.py` w pytest?",
+      "options": [
+        "Do konfiguracji połączenia z produkcyjną bazą danych używaną podczas testów",
+        "Do uruchamiania aplikacji w trybie deweloperskim z automatycznym przeładowaniem",
+        "Do współdzielenia fixture'ów i hooków między testami bez ich importowania",
+        "Do definiowania zależności pakietu i jego wersji dla narzędzi instalacyjnych"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Fixture'y z `conftest.py` są dostępne dla testów w tym katalogu i podkatalogach. Pytest wykrywa plik automatycznie.",
+      "source_url": "https://docs.pytest.org/en/stable/reference/fixtures.html#conftest-py"
+    },
+    {
+      "external_id": "api-0032",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Które kody HTTP są właściwe dla próby utworzenia zasobu, który już istnieje, oraz dla niepoprawnych danych wejściowych?",
+      "options": [
+        "404 dla duplikatu i 200 dla niepoprawnych danych, bo serwer nie wykrył błędu",
+        "500 dla obu przypadków, ponieważ błąd dotyczy logiki aplikacji, a nie klienta",
+        "301 dla duplikatu i 302 dla niepoprawnych danych, z przekierowaniem do formularza",
+        "409 Conflict dla duplikatu i 400 lub 422 dla niepoprawnych danych"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Błędy klienta mają kody 4xx: `409` oznacza konflikt ze stanem zasobu, a `400` lub `422` błędne dane. `500` dotyczy błędów serwera.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+    },
+    {
+      "external_id": "api-0033",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Jak działa kontrola współbieżności z `ETag` i nagłówkiem `If-Match` przy `PUT`?",
+      "options": [
+        "Serwer porównuje wersję zasobu z `ETag` i odrzuca zapis (412), gdy zasób zmienił się od odczytu klienta",
+        "Nagłówek tylko przyspiesza odpowiedź, bo serwer pomija odczyt zasobu z bazy",
+        "Serwer zawsze nadpisuje dane i zwraca 200, niezależnie od wersji zasobu",
+        "Klient blokuje zasób w bazie na czas edycji, a inni dostają kod 423"
+      ],
+      "correct_index": 0,
+      "explanation_md": "To optymistyczne blokowanie przez HTTP: klient wysyła wersję, na której oparł zmianę. Jeśli się nie zgadza, zapis kończy się `412 Precondition Failed`, a nie cichym nadpisaniem.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match"
+    },
+    {
+      "external_id": "api-0034",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co jest prawdą o tokenie JWT (JSON Web Token) podpisanym algorytmem HS256?",
+      "options": [
+        "Jest zaszyfrowany, więc nikt poza serwerem nie odczyta jego zawartości bez klucza, co chroni dane w payloadzie przed odczytem",
+        "Jest podpisany, więc nie da się go niezauważenie zmienić, ale payload jest tylko zakodowany i każdy może go odczytać",
+        "Nie wymaga klucza, bo podpis jest obliczany z samej treści tokenu bez sekretu",
+        "Wygasa po jednym użyciu, więc serwer musi wydawać nowy token przy każdym żądaniu"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Podpis chroni integralność, nie poufność. W payloadzie nie umieszcza się więc danych wrażliwych, a czas ważności ustawia przez `exp`.",
+      "source_url": "https://jwt.io/introduction"
+    },
+    {
+      "external_id": "api-0035",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Kiedy komunikacja asynchroniczna przez kolejkę jest lepsza niż synchroniczne wywołanie REST między mikroserwisami?",
+      "options": [
+        "Gdy odpowiedź jest potrzebna natychmiast, bo kolejny krok logiki zależy od jej treści, a opóźnienie komunikacji jest niedopuszczalne",
+        "Gdy w systemie jest tylko jeden użytkownik i obciążenie jest bardzo małe",
+        "Gdy operacja może poczekać, a usługi mają działać niezależnie i wytrzymać chwilową niedostępność partnera",
+        "Nigdy, bo kolejka dodaje opóźnienia i zawsze pogarsza niezawodność usług"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Kolejka rozprzęga usługi w czasie i buforuje obciążenie. Synchroniczne REST lepiej pasuje, gdy wynik jest potrzebny od razu.",
+      "source_url": "https://microservices.io/patterns/communication-style/messaging.html"
+    },
+    {
+      "external_id": "api-0036",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego `create_engine` w SQLAlchemy wywołuje się raz na proces, a nie na każde żądanie?",
+      "options": [
+        "Engine można utworzyć tylko raz w całym systemie, a kolejne wywołanie zgłasza wyjątek, a próba utworzenia drugiego kończy się błędem aplikacji",
+        "Każde żądanie musi używać innej bazy, więc engine powinien być tworzony od nowa",
+        "`create_engine` od razu otwiera połączenie z internetem i je utrzymuje",
+        "Engine zarządza pulą połączeń i ich ponownym użyciem, więc nowy engine w każdym żądaniu marnuje połączenia i czas"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Engine to fabryka połączeń z pulą (`pool_size`, `max_overflow`). Sesje są tworzone na żądanie i korzystają z puli.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/core/pooling.html"
+    },
+    {
+      "external_id": "api-0037",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n\n@app.errorhandler(404)\ndef not_found(e):\n    return {\"error\": \"nope\"}, 404\n\n\nprint(app.test_client().get(\"/zzz\").get_json())\n```",
+      "options": [
+        "`{'error': 'nope'}`",
+        "`None`",
+        "`{'error': 'Not Found'}`",
+        "Błąd `NotFound` kończy program"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Handler zarejestrowany przez `@app.errorhandler(404)` zastępuje domyślną stronę HTML. Zwracany słownik Flask zamienia na JSON, więc `get_json()` go odczyta.",
+      "source_url": "https://flask.palletsprojects.com/en/stable/errorhandling/"
+    },
+    {
+      "external_id": "api-0038",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Dlaczego obiekt `Session` SQLAlchemy nie powinien być współdzielony między wątkami aplikacji Flask?",
+      "options": [
+        "Wątki nie mogą korzystać z baz danych, więc sesję zawsze tworzy się w głównym wątku procesu",
+        "Sesja nie jest bezpieczna wątkowo, więc każde żądanie powinno mieć własną, np. przez `scoped_session` lub sesję na żądanie",
+        "Sesja działa tylko w trybie `async`, a w wątkach wymagana jest osobna biblioteka",
+        "Flask zabrania importu klasy `Session` w kodzie obsługującym żądania HTTP"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Sesja trzyma stan transakcji i identity map. Współdzielenie jej między wątkami prowadzi do wyścigów. Flask-SQLAlchemy zarządza sesją na zasięg kontekstu aplikacji.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/session_basics.html#is-the-session-thread-safe-is-asyncsession-safe-to-share-in-concurrent-tasks"
+    },
+    {
+      "external_id": "api-0039",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Kiedy dla relacji „jeden do wielu” lepszy bywa `selectinload` niż `joinedload`?",
+      "options": [
+        "Gdy w tabelach nie ma kluczy obcych, więc `joinedload` nie ma po czym łączyć wierszy",
+        "Gdy relacja jest typu „jeden do jednego” i bardzo mała, bo wtedy JOIN jest zbędny",
+        "Gdy kolekcje są duże: `joinedload` powiela wiersze rodzica w JOIN, a `selectinload` robi osobne zapytanie `IN (...)`",
+        "Nigdy, bo `selectinload` jest zawsze wolniejszy od `joinedload` przy każdym rozmiarze danych, niezależnie od liczby powiązanych wierszy w tabelach"
+      ],
+      "correct_index": 2,
+      "explanation_md": "JOIN z kolekcją zwraca iloczyn kartezjański wierszy rodzica i dzieci. `selectinload` ładuje kolekcje osobnym zapytaniem, zwykle efektywniejszym dla dużych kolekcji.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html#selectin-eager-loading"
+    },
+    {
+      "external_id": "api-0040",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Który styl zapytań jest zalecany w SQLAlchemy 2.0?",
+      "options": [
+        "`session.query(User).filter_by(id=1)`, bo interfejs `Query` jest jedynym wspieranym w wersji 2.0",
+        "Surowy SQL w napisach, bo wersja 2.0 usunęła obsługę obiektów `select`",
+        "`User.objects.get(id=1)`, czyli składnia menedżera obiektów zapożyczona z Django",
+        "`session.execute(select(User).where(User.id == 1)).scalars()` lub `session.scalars(select(...))`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "W 2.0 centralne jest `select()` oraz `Session.execute()`/`scalars()`. Interfejs `Query` jest uznawany za dziedzictwo, a `objects` to Django.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/changelog/whatsnew_20.html"
+    },
+    {
+      "external_id": "api-0041",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfrom sqlalchemy import String, create_engine\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column\nfrom sqlalchemy.orm.exc import StaleDataError\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\nclass Doc(Base):\n    __tablename__ = \"docs\"\n    id: Mapped[int] = mapped_column(primary_key=True)\n    title: Mapped[str] = mapped_column(String(50))\n    version: Mapped[int] = mapped_column()\n    __mapper_args__ = {\"version_id_col\": version}\n\n\nengine = create_engine(\"sqlite://\")\nBase.metadata.create_all(engine)\nwith Session(engine) as s:\n    s.add(Doc(id=1, title=\"a\"))\n    s.commit()\ns1, s2 = Session(engine), Session(engine)\nd1, d2 = s1.get(Doc, 1), s2.get(Doc, 1)\nd1.title = \"from s1\"\ns1.commit()\nd2.title = \"from s2\"\ntry:\n    s2.commit()\nexcept StaleDataError:\n    print(\"StaleDataError\")\n```",
+      "options": [
+        "Zapis z drugiej sesji kończy się `StaleDataError`, bo wersja wiersza się zmieniła",
+        "Obie zmiany zostają zapisane, a ostatnia nadpisuje wartość pola bez zgłaszania błędów",
+        "Druga sesja po cichu nadpisuje pierwszą, bo wersja jest tylko informacją pomocniczą",
+        "Baza blokuje wiersz na czas odczytu i druga sesja czeka do zakończenia pierwszej"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Kolumna wersji (`version_id_col`) realizuje optymistyczne blokowanie: `UPDATE ... WHERE version = ?` nie zmienia żadnego wiersza, więc SQLAlchemy zgłasza `StaleDataError`.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/versioning.html"
+    },
+    {
+      "external_id": "api-0042",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak najlepiej izolować testy jednostkowe z bazą PostgreSQL?",
+      "options": [
+        "Wszystkie testy współdzielą jedną bazę i nie czyszczą danych, żeby działały szybciej",
+        "Każdy test działa w transakcji, którą po teście cofa się (rollback), albo na świeżo zainicjalizowanym schemacie",
+        "Testuje się wyłącznie na bazie produkcyjnej, bo tylko ona ma realistyczne dane",
+        "Dane testowe wstawia się ręcznie przed każdym uruchomieniem i usuwa po jego zakończeniu"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Rollback po teście jest szybki i pozostawia czystą bazę. Pozwala używać prawdziwego Postgresa zamiast mocków, które nie wykryją błędów SQL.",
+      "source_url": "https://docs.pytest.org/en/stable/how-to/fixtures.html"
+    },
+    {
+      "external_id": "api-0043",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfrom unittest import mock\nfrom json import dumps\n\n\ndef f():\n    return dumps({})\n\n\nwith mock.patch(\"json.dumps\", return_value=\"MOCK\"):\n    print(f())\n```",
+      "options": [
+        "`None`",
+        "`TypeError`",
+        "`{}`",
+        "`MOCK`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`from json import dumps` utworzyło w module nazwę `dumps` wskazującą na oryginalną funkcję. Podmiana `json.dumps` nie zmienia tego wiązania. Trzeba było podmienić nazwę tam, gdzie jest używana.",
+      "source_url": "https://docs.python.org/3/library/unittest.mock.html#where-to-patch"
+    },
+    {
+      "external_id": "api-0044",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Dlaczego paginacja kursorowa (keyset) jest stabilniejsza od `OFFSET` przy listach, do których ciągle dodawane są rekordy?",
+      "options": [
+        "Kursor jest szybszy tylko dla małych tabel, a przy dużych zbiorach `OFFSET` działa lepiej",
+        "`OFFSET` nie działa w SQL, więc paginację zawsze trzeba robić po stronie aplikacji",
+        "Kursor wymaga braku indeksów na kolumnie sortowania, żeby baza mogła zapamiętać pozycję",
+        "Kursor wskazuje konkretny rekord (np. `id` lub czas), więc nowe wpisy nie przesuwają stron ani nie powodują duplikatów"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Przy `OFFSET` wstawienie rekordu przesuwa zawartość stron. Keyset pagination (`WHERE id < :last ORDER BY id DESC LIMIT n`) korzysta też z indeksu, więc nie spowalnia przy głębokich stronach.",
+      "source_url": "https://use-the-index-luke.com/no-offset"
+    },
+    {
+      "external_id": "api-0045",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Na czym polega wzorzec transactional outbox?",
+      "options": [
+        "Zdarzenie trafia do tabeli w tej samej transakcji co zmiana danych, a osobny proces wysyła je do brokera",
+        "Wiadomość wysyła się do brokera przed zapisem do bazy, żeby konsumenci zdążyli ją odebrać",
+        "Wiadomość usuwa się z kolejki w chwili odczytu, a ewentualne błędy obsługuje producent",
+        "Wiadomość zapisuje się tylko w pamięci procesu i odtwarza po jego restarcie"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Zapis do bazy i publikacja do kolejki to dwa systemy bez wspólnej transakcji. Outbox zapewnia, że zdarzenie powstaje atomowo ze zmianą i jest dostarczane co najmniej raz.",
+      "source_url": "https://microservices.io/patterns/data/transactional-outbox.html"
+    },
+    {
+      "external_id": "api-0046",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak powinna wyglądać polityka ponawiania wywołań do niestabilnej usługi zewnętrznej?",
+      "options": [
+        "Nieskończone ponawianie bez przerwy, aż usługa zewnętrzna wreszcie odpowie poprawnie, a po stronie klienta nic nie trzeba zmieniać",
+        "Ograniczona liczba prób z rosnącym opóźnieniem i jitterem oraz ponawianie tylko operacji idempotentnych",
+        "Natychmiastowe ponawianie w pętli, żeby jak najszybciej uzyskać poprawną odpowiedź",
+        "Brak ponowień, nawet przy błędach przejściowych, bo każdy błąd jest błędem klienta"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Natychmiastowe lawinowe retry pogarsza awarię. Backoff z jitterem rozprasza obciążenie, a limit prób i circuit breaker chronią zależność.",
+      "source_url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+    },
+    {
+      "external_id": "api-0047",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Na czym polega wzorzec circuit breaker przy wywołaniach do innej usługi?",
+      "options": [
+        "Szyfruje każde wywołanie osobnym kluczem, żeby nie dało się go odczytać w sieci",
+        "Powtarza wywołanie w nieskończoność, aż usługa zwróci poprawną odpowiedź na żądanie",
+        "Po serii błędów „otwiera obwód” i odrzuca wywołania, a potem ostrożnie sprawdza, czy usługa wróciła (half-open)",
+        "Przełącza usługę na inną bazę danych, gdy poprzednia zwraca zbyt wiele błędów"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Gdy zależność nie działa, kolejne wywołania tylko zużywają wątki i czas. Circuit breaker szybko zwraca błąd, chroni obie strony i daje usłudze czas na odzyskanie.",
+      "source_url": "https://martinfowler.com/bliki/CircuitBreaker.html"
+    },
+    {
+      "external_id": "api-0048",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Czym jest wzorzec saga w mikroserwisach?",
+      "options": [
+        "Jedną globalną transakcją ACID obejmującą wszystkie bazy danych w mikroserwisach, co zapewnia pełną atomowość w całym systemie",
+        "Techniką szyfrowania komunikatów między usługami za pomocą wspólnego klucza",
+        "Sposobem tworzenia indeksów rozproszonych na wielu węzłach klastra bazodanowego",
+        "Sekwencją lokalnych transakcji w różnych usługach z krokami kompensującymi, gdy któryś krok zawiedzie"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Bez wspólnej transakcji spójność osiąga się kompensacjami (np. anulowanie rezerwacji). Dwufazowy commit (2PC) jest alternatywą, ale rzadko stosowaną ze względu na blokady i dostępność.",
+      "source_url": "https://microservices.io/patterns/data/saga.html"
+    },
+    {
+      "external_id": "api-0049",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak aplikacja serwerowa uzyskuje dostęp do SharePoint Online przez Microsoft Graph bez udziału użytkownika (np. usługa integracyjna)?",
+      "options": [
+        "Przez rejestrację aplikacji w Microsoft Entra ID i przepływ OAuth 2.0 client credentials z uprawnieniami aplikacji",
+        "Przez zapisanie hasła użytkownika w kodzie usługi i logowanie się nim przy każdym wywołaniu",
+        "Przez anonimowe żądania HTTP do publicznego adresu witryny, bez żadnego tokenu",
+        "Przez klucz API wygenerowany osobno dla każdego pliku w witrynie SharePoint"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Usługa używa tożsamości aplikacji (uprawnienia typu Application, np. `Sites.Selected`) i tokenu z client credentials. Zasada najmniejszych uprawnień ogranicza dostęp do wskazanych witryn.",
+      "source_url": "https://learn.microsoft.com/en-us/graph/auth-v2-service"
+    },
+    {
+      "external_id": "api-0050",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak odbiorca webhooka powinien zweryfikować, że żądanie pochodzi z zaufanego źródła?",
+      "options": [
+        "Sprawdzić tylko adres IP nadawcy odczytany z nagłówka `X-Forwarded-For`, bez podpisu, bo adres IP jednoznacznie identyfikuje nadawcę",
+        "Obliczyć HMAC z surowej treści wspólnym sekretem i porównać z podpisem z nagłówka (w stałym czasie)",
+        "Zaufać każdemu żądaniu POST wysłanemu na adres webhooka, bo adres jest tajny",
+        "Sprawdzić, czy treść żądania jest poprawnym JSON-em zgodnym ze schematem"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Podpis HMAC dowodzi znajomości sekretu i integralności treści. Porównanie w stałym czasie (`hmac.compare_digest`) zapobiega atakom czasowym.",
+      "source_url": "https://docs.python.org/3/library/hmac.html"
+    },
+    {
+      "external_id": "api-0051",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Aplikacja Flask pod gunicornem z 4 workerami trzyma licznik w globalnej zmiennej Pythona. Co się stanie z jego wartością?",
+      "options": [
+        "Wszystkie workery widzą tę samą wartość, bo gunicorn synchronizuje zmienne globalne",
+        "Licznik zostaje zerowany po każdym żądaniu, bo Flask odtwarza moduł przy każdym wywołaniu, co zapewnia spójność między procesami",
+        "Każdy worker (proces) ma własną kopię, więc licznik nie jest współdzielony i wartości się rozjeżdżają",
+        "Python automatycznie umieszcza zmienne globalne w pamięci współdzielonej między procesami"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Workery gunicorna to osobne procesy z osobną pamięcią. Stan współdzielony (liczniki, cache, sesje) trzeba trzymać w bazie, Redisie lub innym wspólnym magazynie.",
+      "source_url": "https://docs.gunicorn.org/en/stable/design.html"
+    },
+    {
+      "external_id": "api-0052",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Wątek w tle uruchomiony z widoku Flask próbuje użyć `current_app` lub `g`. Co się stanie?",
+      "options": [
+        "Wątek automatycznie dostaje kontekst żądania i może swobodnie używać `request` i `g`, więc w wątku nie trzeba niczego konfigurować",
+        "`current_app` zwróci `None` bez błędu, a kod będzie działał z domyślną konfiguracją",
+        "Flask zatrzyma główny wątek aplikacji do momentu zakończenia wątku w tle",
+        "Błąd „Working outside of application context”: wątek nie dziedziczy kontekstu, trzeba użyć `app.app_context()`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Konteksty są związane z wątkiem (lub zadaniem) wykonującym żądanie. Kod w innym wątku musi jawnie otworzyć kontekst aplikacji.",
+      "source_url": "https://flask.palletsprojects.com/en/stable/appcontext/"
+    },
+    {
+      "external_id": "api-0053",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Wywołujesz `asyncio.gather(f(session), g(session))` na jednym `AsyncSession` SQLAlchemy, gdzie obie korutyny wykonują zapytania. Co jest ryzykiem?",
+      "options": [
+        "`AsyncSession` nie jest przeznaczona do użycia współbieżnego w wielu zadaniach i może zgłosić błąd lub zepsuć transakcję",
+        "Nic, bo `AsyncSession` jest zaprojektowana do równoległego użycia w wielu zadaniach naraz",
+        "Zapytania zostaną automatycznie zbatchowane i wykonane jednym round-tripem do bazy",
+        "Sesja zamknie się po pierwszym zapytaniu i drugie zadanie dostanie wyjątek"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Jedna sesja to jedna transakcja i jedno połączenie. Do współbieżności potrzeba osobnej sesji na zadanie.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/session_basics.html#is-the-session-thread-safe-is-asyncsession-safe-to-share-in-concurrent-tasks"
+    },
+    {
+      "external_id": "api-0054",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Endpoint listy zamówień zwraca 50 obiektów, a w serializacji dla każdego odczytywany jest `order.customer.name`. Profiler pokazuje 51 zapytań. Co jest przyczyną i najlepszą poprawką?",
+      "options": [
+        "Zbyt mały `pool_size`; trzeba go zwiększyć do 51, żeby obsłużyć wszystkie zapytania",
+        "Leniwe ładowanie relacji w pętli (N+1); dodać `selectinload` lub `joinedload` dla `customer` w zapytaniu",
+        "Brak indeksu na kolumnie `order.id`; po jego dodaniu liczba zapytań spadnie do jednego, czyli problem leży w konfiguracji bazy danych",
+        "Zła wersja Pythona, która generuje dodatkowe zapytania przy serializacji obiektów"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Problem ujawnia się w warstwie serializacji, a nie zapytania. Poprawka to jawne ładowanie potrzebnych relacji w zapytaniu i test pilnujący liczby zapytań.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html"
+    },
+    {
+      "external_id": "api-0055",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Integracja przepisuje dane z systemu A do B. Jak wykazać, że dane zostały przeniesione kompletnie i poprawnie (data reconciliation)?",
+      "options": [
+        "Sprawdzić, że skrypt zakończył się kodem 0 i nie zgłosił żadnych ostrzeżeń w logach",
+        "Wczytać pięć losowych rekordów z docelowego systemu i ocenić je na oko",
+        "Porównać liczności, sumy kontrolne i zestawy kluczy po obu stronach i wygenerować raport rozbieżności",
+        "Porównać rozmiary wyeksportowanych plików CSV z rozmiarem tabeli w systemie docelowym, co wystarcza jako dowód"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Zakończenie bez błędu nie dowodzi kompletności. Uzgodnienie na kluczach i sumach kontrolnych wskazuje konkretne różnice i jest powtarzalne.",
+      "source_url": ""
+    },
+    {
+      "external_id": "api-0056",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Dwie transakcje równolegle czytają saldo 100, każda odejmuje 30 i zapisuje 70. Jak w SQLAlchemy zapobiec utracie jednej aktualizacji (lost update)?",
+      "options": [
+        "Wywołać `session.flush()` przed odczytem salda, żeby baza zatwierdziła poprzednie zmiany",
+        "Zwiększyć `pool_size`, żeby każda transakcja miała własne połączenie i nie blokowała innych",
+        "Użyć `expire_on_commit=False`, dzięki czemu obie transakcje widzą to samo saldo",
+        "Odczytać wiersz z blokadą `with_for_update()` (`SELECT ... FOR UPDATE`) albo użyć kolumny wersji (blokowanie optymistyczne)"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Bez blokady obie transakcje czytają to samo saldo. `FOR UPDATE` serializuje dostęp do wiersza, a wersja wykrywa konflikt przy zapisie i pozwala powtórzyć operację.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/query.html#sqlalchemy.orm.Query.with_for_update"
+    },
+    {
+      "external_id": "api-0057",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Konsument kolejki co jakiś czas dostaje ten sam komunikat dwa razy. Jak powinien być zaprojektowany?",
+      "options": [
+        "Jako idempotentny: ponowne przetworzenie komunikatu (np. po jego kluczu) nie zmienia wyniku, bo dostarczanie jest „co najmniej raz”",
+        "Zakładać dokładnie jedno dostarczenie i nie sprawdzać duplikatów, bo broker je wyklucza",
+        "Wyłączyć potwierdzenia, żeby broker nie wysyłał komunikatu ponownie po błędzie",
+        "Przetwarzać komunikaty szybciej, tak aby duplikaty nie zdążyły się pojawić"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Brokery zapewniają dostarczanie co najmniej raz, a „dokładnie raz” osiąga się na poziomie aplikacji przez idempotentne operacje i deduplikację po kluczu.",
+      "source_url": "https://aws.amazon.com/sqs/features/"
+    },
+    {
+      "external_id": "api-0058",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Komunikaty, których nie da się przetworzyć mimo ponowień, blokują kolejkę. Jaki mechanizm temu zapobiega?",
+      "options": [
+        "Zwiększenie limitu prób do nieskończoności, żeby komunikat w końcu został przetworzony, co gwarantuje, że żaden komunikat nie zostanie utracony",
+        "Dead-letter queue: po limicie prób komunikat trafia do osobnej kolejki do analizy, a główny strumień działa dalej",
+        "Usuwanie wszystkich błędnych komunikatów bez śladu, żeby kolejka pozostała pusta",
+        "Wyłączenie konsumenta do czasu ręcznej naprawy komunikatu przez zespół wsparcia"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Komunikat „trujący” (poison message) nie może wstrzymywać reszty. DLQ zachowuje go do diagnozy, a alerty na jej rozmiar pokazują problem.",
+      "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+    },
+    {
+      "external_id": "api-0059",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Jak wdrożyć zmianę schematu bazy (zmiana nazwy kolumny) bez przestoju, gdy działa kilka instancji aplikacji?",
+      "options": [
+        "Zmienić nazwę kolumny jedną migracją i od razu wdrożyć nową wersję kodu na wszystkie instancje",
+        "Zatrzymać wszystkie instancje na czas migracji i uruchomić je po zakończeniu zmian",
+        "Expand/contract: dodać nową kolumnę, wdrożyć kod piszący do obu, przenieść dane, przełączyć odczyty i usunąć starą później",
+        "Zmienić kod aplikacji bez migracji, a schemat dopasować automatycznie przy pierwszym zapytaniu"
+      ],
+      "correct_index": 2,
+      "explanation_md": "W czasie wdrożenia stara i nowa wersja kodu działają jednocześnie, więc schemat musi być zgodny z obiema. Rozdzielenie na etapy zapewnia kompatybilność wstecz i możliwość wycofania.",
+      "source_url": "https://martinfowler.com/bliki/ParallelChange.html"
+    },
+    {
+      "external_id": "api-0060",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Warstwa serwisowa wywołuje `session.commit()` w środku, a router dodatkowo obsługuje własną transakcję. Jaki problem najczęściej powstaje?",
+      "options": [
+        "Przyspieszenie każdego żądania, bo kolejne commit-y skracają czas blokad w bazie",
+        "Automatyczne scalenie wszystkich commit-ów w jedną transakcję przez SQLAlchemy",
+        "Brak jakichkolwiek skutków, bo `commit()` w warstwie serwisowej jest ignorowany",
+        "Częściowe zatwierdzenie: późniejszy błąd nie cofnie wcześniejszych zmian, bo transakcję zatwierdzano na kilku poziomach"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Granice transakcji powinny być jedną, jasno wskazaną decyzją (np. na poziomie przypadku użycia). Rozproszone commit-y uniemożliwiają atomowość całej operacji.",
+      "source_url": "https://docs.sqlalchemy.org/en/20/orm/session_transaction.html"
+    }
+  ]
+}

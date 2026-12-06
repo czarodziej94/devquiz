@@ -1,0 +1,907 @@
+{
+  "track": "python-fullstack",
+  "category": "frontend",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "fe-0001",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest komponent funkcyjny w React?",
+      "options": [
+        "Funkcją, która przyjmuje props i zwraca JSX opisujący fragment interfejsu",
+        "Plikiem CSS z klasami, który React podłącza do elementów po nazwie komponentu",
+        "Bazą danych działającą w przeglądarce i przechowującą stan całej aplikacji",
+        "Skryptem wykonywanym na serwerze przy każdym żądaniu o stronę HTML"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Komponent to funkcja o nazwie zaczynającej się wielką literą. Zwraca opis interfejsu, a React decyduje, kiedy go wywołać ponownie.",
+      "source_url": "https://react.dev/learn/your-first-component"
+    },
+    {
+      "external_id": "fe-0002",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest JSX?",
+      "options": [
+        "Nowym formatem bazy danych, w którym zapisuje się dokumenty z hierarchią komponentów, który działa tylko w przeglądarce Chrome",
+        "Składnią łączącą znaczniki podobne do HTML z JavaScriptem, kompilowaną do wywołań funkcji",
+        "Językiem stylów, który opisuje wygląd komponentów i kompiluje się do CSS",
+        "Protokołem komunikacji z serwerem, którym React wysyła zmiany interfejsu"
+      ],
+      "correct_index": 1,
+      "explanation_md": "JSX nie jest HTML-em: atrybuty mają nazwy z JavaScriptu (`className`), a wyrażenia wstawia się w nawiasach klamrowych. Kompilator zamienia go na zwykły kod JS.",
+      "source_url": "https://react.dev/learn/writing-markup-with-jsx"
+    },
+    {
+      "external_id": "fe-0003",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym są props w komponencie React?",
+      "options": [
+        "Lokalnym stanem komponentu, który zmienia się po kliknięciu i wywołuje render",
+        "Stylami CSS przekazywanymi do komponentu w postaci obiektu o nazwach klas",
+        "Danymi przekazywanymi z komponentu nadrzędnego do podrzędnego, jak argumenty funkcji",
+        "Zdarzeniami przeglądarki, które komponent nadrzędny przechwytuje przed dzieckiem, zanim dziecko zdąży je obsłużyć"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Props są tylko do odczytu. Komponent nie powinien ich modyfikować, a zmiany wymagają nowych wartości od rodzica.",
+      "source_url": "https://react.dev/learn/passing-props-to-a-component"
+    },
+    {
+      "external_id": "fe-0004",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy hook `useState`?",
+      "options": [
+        "Do wysyłania żądań HTTP do serwera przy pierwszym renderze komponentu",
+        "Do definiowania stylów komponentu w czasie renderowania, bez plików CSS",
+        "Do routingu między stronami bez przeładowania całej aplikacji w przeglądarce, dzięki czemu strona nie miga",
+        "Do przechowywania w komponencie wartości, której zmiana powoduje ponowne wyrenderowanie"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`const [count, setCount] = useState(0)` zwraca bieżącą wartość i funkcję jej zmiany. Wywołanie settera planuje nowy render.",
+      "source_url": "https://react.dev/reference/react/useState"
+    },
+    {
+      "external_id": "fe-0005",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Jak w CSS wybrać wszystkie elementy z klasą `card`?",
+      "options": [
+        "Selektorem `.card`",
+        "Selektorem `#card`",
+        "Selektorem `card`",
+        "Selektorem `*card`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Kropka oznacza klasę, a `#` identyfikator. Sam `card` wybrałby elementy `<card>`.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors"
+    },
+    {
+      "external_id": "fe-0006",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym jest SCSS?",
+      "options": [
+        "Nowym językiem programowania, który zastępuje JavaScript w przeglądarkach i działa tylko w projektach z Node",
+        "Rozszerzeniem CSS (Sass) ze zmiennymi, zagnieżdżaniem i mixinami, kompilowanym do zwykłego CSS",
+        "Biblioteką komponentów React z gotowymi przyciskami i formularzami",
+        "Formatem obrazów wektorowych używanym do ikon w interfejsach"
+      ],
+      "correct_index": 1,
+      "explanation_md": "SCSS to składnia Sass zgodna z CSS (każdy poprawny CSS jest poprawnym SCSS). Przeglądarka dostaje wynik kompilacji.",
+      "source_url": "https://sass-lang.com/documentation/syntax/"
+    },
+    {
+      "external_id": "fe-0007",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Do czego służą biblioteki Redux i Zustand?",
+      "options": [
+        "Do stylowania komponentów i zarządzania motywami kolorystycznymi w aplikacji",
+        "Do testowania wydajności bazy danych podczas obciążenia aplikacji",
+        "Do zarządzania stanem aplikacji współdzielonym między wieloma komponentami",
+        "Do budowania obrazów Dockera i wysyłania ich do rejestru kontenerów"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Gdy stan musi być dostępny w odległych częściach drzewa, trzymanie go w jednym magazynie (store) bywa prostsze niż przekazywanie propsów.",
+      "source_url": "https://redux.js.org/"
+    },
+    {
+      "external_id": "fe-0008",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Czym są Web Components?",
+      "options": [
+        "Gotowym frameworkiem Google do budowy aplikacji jednostronicowych z routingiem",
+        "Biblioteką dostępną tylko dla Reacta, która pozwala dzielić interfejs na części, dlatego nie można jej użyć poza tym frameworkiem",
+        "Narzędziem do budowania obrazów kontenerów z komponentami frontendu",
+        "Zestawem standardów przeglądarki (Custom Elements, Shadow DOM, szablony) do tworzenia własnych elementów HTML"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Działają natywnie w przeglądarce, bez frameworka, i można ich używać także w aplikacjach React, Vue czy Angular.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components"
+    },
+    {
+      "external_id": "fe-0009",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jaka jest reguła użycia hooków w React (Rules of Hooks)?",
+      "options": [
+        "Wywołuj je tylko na najwyższym poziomie komponentu lub własnego hooka, nie w pętlach ani warunkach",
+        "Wywołuj je w dowolnym miejscu komponentu, także w pętlach i zagnieżdżonych funkcjach, bo kolejność wywołań nie ma znaczenia",
+        "Wywołuj je wyłącznie w klasach komponentów, a w funkcjach używaj zwykłych zmiennych",
+        "Wywołuj je wyłącznie wewnątrz `useEffect`, bo tylko tam React je rozpoznaje"
+      ],
+      "correct_index": 0,
+      "explanation_md": "React rozpoznaje hooki po kolejności wywołań w każdym renderze. Warunkowe wywołanie zmieniłoby tę kolejność i zepsuło przypisanie stanu.",
+      "source_url": "https://react.dev/reference/rules/rules-of-hooks"
+    },
+    {
+      "external_id": "fe-0010",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy `useRef`?",
+      "options": [
+        "Do definiowania stanu, którego zmiana wywołuje ponowny render komponentu",
+        "Do przechowywania wartości, która przetrwa renderowania, a jej zmiana nie wywołuje renderu, oraz do uchwytów DOM",
+        "Do wysyłania danych do serwera przy zmianie wartości w formularzu",
+        "Do nasłuchiwania zmian adresu URL i synchronizacji ich ze stanem aplikacji, bez ponownego renderowania komponentu"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Zapis do `ref.current` nie planuje renderu. Ref jest więc dobry na uchwyt do DOM, identyfikator timera czy poprzednią wartość.",
+      "source_url": "https://react.dev/reference/react/useRef"
+    },
+    {
+      "external_id": "fe-0011",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Czym jest kontrolowane pole formularza (controlled input) w React?",
+      "options": [
+        "Polem bez żadnego stanu, którego wartość odczytuje się bezpośrednio z DOM strony i przeglądarki",
+        "Polem tylko do odczytu, którego wartość ustawia komponent nadrzędny",
+        "Polem, którego wartość pochodzi ze stanu (`value`), a zmiany obsługuje `onChange`",
+        "Polem, którego wartość ustawia przeglądarka i które React tylko obserwuje"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Stan Reacta jest jedynym źródłem prawdy o wartości pola, więc łatwo go walidować i synchronizować z innymi danymi.",
+      "source_url": "https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable"
+    },
+    {
+      "external_id": "fe-0012",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jaki problem rozwiązuje React Context?",
+      "options": [
+        "Szybsze renderowanie długich list przez wirtualizację elementów poza ekranem, co zmniejsza zużycie pamięci przeglądarki",
+        "Komunikację z bazą danych bez użycia serwera pośredniczącego w aplikacji",
+        "Kompilację TypeScript do JavaScriptu bez osobnego kroku budowania",
+        "Przekazywanie danych przez wiele poziomów drzewa bez ręcznego przekazywania propsów na każdym poziomie (prop drilling)"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Provider udostępnia wartość całemu poddrzewu, a komponent odczytuje ją przez `useContext`.",
+      "source_url": "https://react.dev/learn/passing-data-deeply-with-context"
+    },
+    {
+      "external_id": "fe-0013",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "W kontenerze `display: flex` (domyślnie wiersz) która właściwość wyrównuje elementy wzdłuż osi głównej?",
+      "options": [
+        "`justify-content`",
+        "`align-items`",
+        "`align-content`",
+        "`flex-wrap`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Oś główna to kierunek `flex-direction`. `justify-content` działa wzdłuż niej, a `align-items` wzdłuż osi poprzecznej.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content"
+    },
+    {
+      "external_id": "fe-0014",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Czym CSS Grid różni się od Flexboxa?",
+      "options": [
+        "Grid działa tylko dla tekstu, a Flexbox służy do układania obrazów i ikon, co wynika z różnic w specyfikacji obu technologii",
+        "Grid układa elementy w dwóch wymiarach (wiersze i kolumny), a Flexbox w jednym kierunku naraz",
+        "Flexbox pozwala umieścić tylko jeden element w kontenerze, a Grid wiele",
+        "To dwie nazwy tej samej funkcji, używane w różnych przeglądarkach"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Flexbox sprawdza się w układach jednowymiarowych (pasek, rząd przycisków), a Grid w układach całych stron i siatek.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods"
+    },
+    {
+      "external_id": "fe-0015",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jak zdefiniować i użyć zmiennej w SCSS?",
+      "options": [
+        "`var primary = #0a84ff;` oraz `color: primary;`",
+        "`@primary: #0a84ff;` oraz `color: @primary;`",
+        "`$primary: #0a84ff;` oraz `color: $primary;`",
+        "`let primary: #0a84ff;` oraz `color: primary;`"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Zmienne Sass zaczynają się od `$` i są podstawiane podczas kompilacji. Zmienne CSS (`--primary`) działają natomiast w przeglądarce.",
+      "source_url": "https://sass-lang.com/documentation/variables/"
+    },
+    {
+      "external_id": "fe-0016",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jaką zasadę musi spełniać reducer w Redux?",
+      "options": [
+        "Może wykonywać żądania HTTP i zapisywać wyniki bezpośrednio w stanie sklepu",
+        "Musi mutować przekazany stan w miejscu, bo zwracanie nowego obiektu jest zabronione, co jest wymogiem biblioteki",
+        "Musi zwracać losową wartość, aby DevTools mogły odróżnić kolejne akcje",
+        "Jest czystą funkcją: dla tego samego stanu i akcji zwraca ten sam nowy stan, bez mutowania i efektów ubocznych"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Czystość umożliwia przewidywalność, śledzenie zmian i narzędzia deweloperskie. Efekty uboczne trafiają do middleware lub thunków.",
+      "source_url": "https://redux.js.org/understanding/thinking-in-redux/three-principles#changes-are-made-with-pure-functions"
+    },
+    {
+      "external_id": "fe-0017",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jak w Zustand utworzyć magazyn i użyć go w komponencie?",
+      "options": [
+        "`const useStore = create((set) => ({...}))`, a w komponencie `useStore((s) => s.count)`",
+        "`const useStore = new Store()`, a w komponencie `useStore.get('count')`",
+        "`const useStore = createContext()` oraz obowiązkowy `<Provider>` wokół aplikacji, jak w wersji korzystającej z kontekstu Reacta",
+        "`const useStore = combineReducers({...})`, a w komponencie `useSelector(...)`"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`create` zwraca hook. Selektor wybiera fragment stanu, więc komponent renderuje się ponownie tylko wtedy, gdy ten fragment się zmieni. Nie wymaga Providera.",
+      "source_url": "https://zustand.docs.pmnd.rs/getting-started/introduction"
+    },
+    {
+      "external_id": "fe-0018",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jakiej cechy wymaga nazwa własnego elementu (custom element) w HTML?",
+      "options": [
+        "Musi zaczynać się od wielkiej litery, np. `MyButton`, jak komponent React",
+        "Musi zawierać myślnik, np. `my-button`, żeby uniknąć kolizji z HTML",
+        "Musi zawierać cyfrę, np. `button1`, aby odróżnić go od elementów HTML",
+        "Musi kończyć się sufiksem `-element`, np. `button-element`, jak w specyfikacji"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Wymóg myślnika zapobiega kolizjom z istniejącymi i przyszłymi elementami HTML.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+    },
+    {
+      "external_id": "fe-0019",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Który element HTML jest właściwy dla akcji klikanej przez użytkownika (np. „Zapisz”)?",
+      "options": [
+        "`<div onclick=...>` z własną obsługą kliknięcia w JavaScripcie, co jest równie dostępne dla czytników ekranu",
+        "`<span>` ostylowany tak, aby wyglądał jak przycisk",
+        "`<button>`, bo ma wbudowaną obsługę klawiatury i semantykę dla czytników ekranu",
+        "`<p>` z dołączonym zdarzeniem kliknięcia"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Natywny `<button>` jest fokusowalny, aktywuje się Enterem i spacją i ma właściwą rolę. `<div>` wymagałby ręcznego odtworzenia tego wszystkiego.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role"
+    },
+    {
+      "external_id": "fe-0020",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co robi `Partial<T>` w TypeScript?",
+      "options": [
+        "Usuwa z `T` wszystkie pola, które nie są wymagane w danym kontekście",
+        "Czyni wszystkie pola `T` tylko do odczytu, bez możliwości późniejszej zmiany",
+        "Tworzy typ unii pól `T` z `null`, dopuszczając brak każdej właściwości",
+        "Tworzy typ, w którym wszystkie pola `T` stają się opcjonalne"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Przydatne np. w funkcjach aktualizujących tylko część pól obiektu. Odpowiednikiem dla niezmienności jest `Readonly<T>`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype"
+    },
+    {
+      "external_id": "fe-0021",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Kiedy wykonuje się funkcja sprzątająca zwrócona z `useEffect`?",
+      "options": [
+        "Przed ponownym uruchomieniem efektu (gdy zmienią się zależności) oraz przy odmontowaniu komponentu",
+        "Tylko przy pierwszym renderze komponentu, zaraz po jego zamontowaniu w DOM, i nigdy później, nawet po zmianie zależności",
+        "Nigdy automatycznie, bo cleanup trzeba wywołać ręcznie w ciele komponentu",
+        "Przed każdym wywołaniem `setState`, żeby usunąć poprzednie wartości stanu"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Cleanup służy do wycofania efektu: usunięcia nasłuchiwaczy, timerów i subskrypcji. Bez niego powstają wycieki i zdublowane obsługi.",
+      "source_url": "https://react.dev/reference/react/useEffect#parameters"
+    },
+    {
+      "external_id": "fe-0022",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Efekt `useEffect(() => { const id = setInterval(() => setN(n + 1), 1000); return () => clearInterval(id); }, [])` licznik zwiększa tylko raz (do 1). Dlaczego?",
+      "options": [
+        "`setInterval` wywołuje funkcję tylko raz, a dalsze wywołania wymagają ponownego montowania, więc kolejne zmiany stanu nie są widoczne",
+        "Domknięcie widzi `n` z pierwszego renderu (zależności są puste); trzeba użyć aktualizacji funkcyjnej `setN(n => n + 1)`",
+        "`clearInterval` jest wywoływany co sekundę, więc timer zatrzymuje się po pierwszym ticku",
+        "`useEffect` nie obsługuje timerów, więc `setInterval` trzeba uruchamiać poza komponentem"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Pusta tablica zależności oznacza, że efekt (i jego domknięcie) powstaje raz z `n === 0`. Funkcyjna aktualizacja nie zależy od zapamiętanej wartości.",
+      "source_url": "https://react.dev/learn/removing-effect-dependencies"
+    },
+    {
+      "external_id": "fe-0023",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy `useMemo` i `useCallback`?",
+      "options": [
+        "Do trwałego zapisu danych w bazie lub localStorage między sesjami użytkownika",
+        "Do wymuszania renderu komponentu, gdy dane w propsach nie zmieniły referencji",
+        "Do zapamiętania wartości lub funkcji między renderami, by zachować tożsamość referencji lub uniknąć kosztownych obliczeń",
+        "Do obsługi formularzy i walidacji pól bez użycia stanu w komponencie"
+      ],
+      "correct_index": 2,
+      "explanation_md": "To optymalizacje, nie wymóg poprawności. Stosuje się je, gdy referencja trafia do `React.memo` lub tablicy zależności albo obliczenie jest kosztowne.",
+      "source_url": "https://react.dev/reference/react/useMemo"
+    },
+    {
+      "external_id": "fe-0024",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego `React.memo` nie pomaga, gdy rodzic przy każdym renderze przekazuje dziecku nowy obiekt lub funkcję jako prop?",
+      "options": [
+        "`memo` działa tylko na napisach, więc propsy innych typów zawsze wymuszają render",
+        "`memo` wyłącza hooki w komponencie dziecka, przez co nie reaguje na zmianę propsów, dlatego warto go unikać w aplikacjach produkcyjnych",
+        "Funkcje i obiekty nie mogą być przekazywane jako propsy do komponentów w `memo`",
+        "`memo` porównuje propsy płytko, a nowa referencja jest różna od poprzedniej, więc dziecko i tak się renderuje"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Płytkie porównanie sprawdza `Object.is` dla każdego propa. Stabilne referencje zapewnia `useMemo`/`useCallback` albo przeniesienie definicji poza komponent.",
+      "source_url": "https://react.dev/reference/react/memo"
+    },
+    {
+      "external_id": "fe-0025",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co się dzieje z komponentami odczytującymi kontekst, gdy zmieni się wartość przekazana do Providera?",
+      "options": [
+        "Wszystkie komponenty używające `useContext` tego kontekstu renderują się ponownie",
+        "Renderuje się tylko Provider, a konsumenci odczytają nową wartość przy następnej interakcji",
+        "Nic się nie zmienia, bo kontekst jest statyczny po pierwszym renderze aplikacji",
+        "Renderują się tylko komponenty będące bezpośrednimi dziećmi Providera w drzewie"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Konsumenci kontekstu subskrybują jego wartość całościowo. Dlatego duże, często zmieniane obiekty w jednym kontekście bywają kosztowne i dzieli się je na mniejsze konteksty.",
+      "source_url": "https://react.dev/reference/react/useContext"
+    },
+    {
+      "external_id": "fe-0026",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Kiedy `useReducer` bywa lepszy niż `useState`?",
+      "options": [
+        "Gdy stan to pojedyncza liczba, bo reducer zawsze renderuje szybciej niż `useState`",
+        "Gdy stan jest złożony lub kolejny stan zależy od poprzedniego i wielu akcji, bo logikę przejść zbiera się w jednym miejscu",
+        "Gdy w komponencie nie ma stanu, a trzeba tylko wywołać efekt po zamontowaniu",
+        "Zawsze, ponieważ `useReducer` jest szybszy od `useState` w każdej sytuacji"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Reducer zbiera zmiany w jednej funkcji, co ułatwia testowanie i zrozumienie. Dla prostych wartości `useState` jest czytelniejszy.",
+      "source_url": "https://react.dev/reference/react/useReducer"
+    },
+    {
+      "external_id": "fe-0027",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "W Redux Toolkit w funkcji reducera w `createSlice` zapis `state.count += 1` jest dozwolony. Dlaczego nie łamie niezmienności?",
+      "options": [
+        "Redux Toolkit pozwala mutować stan globalnie, więc nie wymaga żadnej kopii danych, co jest zalecane w dokumentacji Reduxa",
+        "Operator `+=` tworzy kopię obiektu, więc oryginalny stan pozostaje nietknięty",
+        "Toolkit używa Immer: operujesz na szkicu (draft), a biblioteka tworzy z niego nowy niezmienny stan",
+        "Stan w reducerze jest tylko do odczytu, a próba zmiany jest po cichu ignorowana"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Immer śledzi modyfikacje szkicu i generuje nowy obiekt ze zmienionymi fragmentami, więc kod jest zwięzły, a stan niemutowalny.",
+      "source_url": "https://redux-toolkit.js.org/usage/immer-reducers"
+    },
+    {
+      "external_id": "fe-0028",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Kiedy komponent korzystający z `useSelector` w Redux zostanie ponownie wyrenderowany?",
+      "options": [
+        "Przy każdej akcji w całym sklepie, niezależnie od tego, co zwraca selektor",
+        "Tylko przy pierwszym renderze, bo `useSelector` nie subskrybuje zmian sklepu, co zmniejsza zużycie pamięci aplikacji",
+        "Gdy zmieni się nazwa akcji, która została ostatnio wysłana do reducera",
+        "Gdy wartość zwrócona przez selektor zmieni się (domyślnie porównanie referencji `===`)"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Selektor zwracający za każdym razem nowy obiekt lub tablicę wymusza render po każdej akcji. Rozwiązaniem jest memoizacja (`createSelector`) lub zwracanie prostych wartości.",
+      "source_url": "https://react-redux.js.org/api/hooks#useselector"
+    },
+    {
+      "external_id": "fe-0029",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co w porównaniu z Redux wyróżnia Zustand?",
+      "options": [
+        "Mniej boilerplate'u: stan i akcje w jednym miejscu, bez Providera i bez osobnych akcji oraz reducerów",
+        "Wymusza architekturę Flux z dispatchem i osobnymi akcjami oraz reducerami",
+        "Działa wyłącznie z komponentami klasowymi, bo hooki nie obsługują subskrypcji",
+        "Wymaga serwera pośredniczącego, który synchronizuje stan między kartami przeglądarki"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Zustand to minimalny magazyn oparty na hookach. Redux daje więcej konwencji i narzędzi (DevTools, middleware), co bywa korzystne w dużych zespołach.",
+      "source_url": "https://zustand.docs.pmnd.rs/"
+    },
+    {
+      "external_id": "fe-0030",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Czym różnią się zmienne CSS (`--color`, `var(--color)`) od zmiennych SCSS (`$color`)?",
+      "options": [
+        "Zmienne SCSS działają w czasie działania aplikacji, a zmienne CSS tylko podczas kompilacji, co zapewnia kompatybilność ze starszymi przeglądarkami",
+        "Zmienne CSS działają w przeglądarce i można je zmieniać w locie, a zmienne SCSS są podstawiane podczas kompilacji",
+        "To to samo: obie wersje są podstawiane przez kompilator i nie istnieją w przeglądarce",
+        "Zmienne CSS działają tylko w JavaScripcie, a SCSS udostępnia je wszystkim stylom"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Dzięki temu motywy (np. tryb ciemny) przełącza się przez zmianę zmiennych CSS bez ponownej kompilacji.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties"
+    },
+    {
+      "external_id": "fe-0031",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego w nowych projektach Sass zaleca się `@use` zamiast `@import`?",
+      "options": [
+        "`@use` jest wolniejszy od `@import`, ale pozwala importować również pliki JavaScript, co ogranicza jego zastosowanie do małych projektów",
+        "`@import` jest nowszą składnią, a `@use` zostanie usunięty w następnej wersji Sass",
+        "`@use` ładuje moduł raz, nadaje mu przestrzeń nazw i nie zanieczyszcza globalnego zakresu; `@import` jest wycofywany",
+        "`@use` działa tylko dla czcionek i plików graficznych dołączanych do arkusza"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Przestrzenie nazw (`colors.$primary`) zapobiegają kolizjom i czynią zależności jawnymi. `@import` jest oznaczony jako przestarzały.",
+      "source_url": "https://sass-lang.com/documentation/at-rules/use/"
+    },
+    {
+      "external_id": "fe-0032",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy mixin w SCSS?",
+      "options": [
+        "Do importu czcionek i plików graficznych z zewnętrznych serwerów do arkusza",
+        "Do łączenia plików JavaScript w jeden pakiet przed wysłaniem do przeglądarki",
+        "Do usuwania nieużywanych klas CSS z końcowego pliku po kompilacji",
+        "Do zdefiniowania wielokrotnego bloku deklaracji, opcjonalnie z parametrami, wstawianego przez `@include`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Mixin kopiuje swoje deklaracje w miejsce użycia, np. `@include breakpoint(md) { ... }`. Dla wspólnych reguł bez parametrów używa się też selektorów zastępczych.",
+      "source_url": "https://sass-lang.com/documentation/at-rules/mixin/"
+    },
+    {
+      "external_id": "fe-0033",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co robi Shadow DOM dla stylów komponentu?",
+      "options": [
+        "Izoluje je: style z zewnątrz nie przenikają do wnętrza, a style wnętrza nie wyciekają na zewnątrz",
+        "Pozwala stylom globalnym nadpisać wszystkie style wewnątrz komponentu bez wyjątków, co chroni je przed wszystkimi atakami",
+        "Wyłącza CSS dla komponentu, więc style trzeba zapisywać w atrybutach HTML",
+        "Przenosi wszystkie style do JavaScriptu i usuwa je z arkuszy stylów strony"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Enkapsulacja pozwala budować komponenty niezależne od stylów strony. Dziedziczone są tylko niektóre właściwości (np. `color`, `font`) oraz zmienne CSS.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"
+    },
+    {
+      "external_id": "fe-0034",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Do czego służy element `<slot>` w komponencie z Shadow DOM?",
+      "options": [
+        "Definiuje animację, która jest odtwarzana przy dodaniu komponentu do drzewa DOM, co poprawia płynność interfejsu",
+        "Wskazuje miejsce, w które zostanie wstawiona zawartość przekazana przez użytkownika komponentu (light DOM)",
+        "Zapisuje dane komponentu w localStorage, żeby przetrwały odświeżenie strony",
+        "Tworzy połączenie sieciowe, przez które komponent pobiera zasoby z serwera"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Sloty pozwalają kompozycję: `<my-card><h2 slot=\"title\">...</h2></my-card>` wstawia nagłówek w zadeklarowane miejsce.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots"
+    },
+    {
+      "external_id": "fe-0035",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Co oznacza zapis `function id<T>(x: T): T` w TypeScript?",
+      "options": [
+        "Funkcję przyjmującą wyłącznie typ `T`, a inne argumenty są odrzucane przez kompilator",
+        "Funkcję bez typów, w której kompilator pomija sprawdzanie argumentów i wyniku",
+        "Funkcję generyczną: typ wyniku jest taki sam jak typ argumentu, określany przy wywołaniu",
+        "Klasę o nazwie `id`, która ma jedną właściwość typu `T` i zwraca ją z metody"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Parametr typu `T` pozwala zachować informację o typie: `id(5)` zwraca `number`, a `id(\"a\")` zwraca `string`, bez użycia `any`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+    },
+    {
+      "external_id": "fe-0036",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Jak zachowa się ten kod TypeScript?\n\n```ts\ntype User = { id: number; name: string; email: string };\ntype Public = Omit<User, \"email\">;\nconst p: Public = { id: 1, name: \"a\", email: \"x\" };\n```",
+      "options": [
+        "Kompiluje się bez błędu, bo `Omit` tylko ukrywa pole w podpowiedziach edytora",
+        "Błąd tylko w czasie działania, ponieważ typy są usuwane przy kompilacji do JavaScriptu",
+        "Typ `Public` ma pole `email` opcjonalne, więc obiekt jest poprawny",
+        "Błąd kompilacji: obiekt zawiera pole `email`, którego typ `Public` nie dopuszcza"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`Omit<T, K>` usuwa klucze z typu. Literał obiektu z nadmiarowym polem jest odrzucany przez kontrolę nadmiarowych właściwości (excess property check).",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys"
+    },
+    {
+      "external_id": "fe-0037",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Dlaczego w trybie deweloperskim z `<StrictMode>` efekty `useEffect` uruchamiają się dwukrotnie przy montowaniu?",
+      "options": [
+        "React celowo montuje, odmontowuje i montuje komponent ponownie, by wykryć efekty bez poprawnego sprzątania",
+        "To błąd Reacta, który występuje, gdy komponent renderuje się zbyt często w jednym cyklu",
+        "Przeglądarka dwukrotnie wczytuje stronę, więc efekty muszą uruchomić się dwa razy",
+        "Komponent jest w stanie błędu i React próbuje go odtworzyć, uruchamiając efekt ponownie"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Dzieje się tak tylko w dewelopmencie. Poprawny efekt ma bezpieczny cleanup, więc podwójne uruchomienie niczego nie psuje.",
+      "source_url": "https://react.dev/reference/react/StrictMode#fixing-bugs-found-by-double-rendering-in-development"
+    },
+    {
+      "external_id": "fe-0038",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak wymusić zresetowanie stanu komponentu (np. formularza) po zmianie wybranego użytkownika?",
+      "options": [
+        "Wywołać `window.location.reload()`, żeby przeglądarka wyczyściła stan całej aplikacji",
+        "Nadać komponentowi `key` zależny od identyfikatora użytkownika: zmiana klucza odmontuje go i zamontuje od nowa",
+        "Zmienić nazwę komponentu w kodzie, bo React identyfikuje komponenty po nazwie",
+        "Użyć `useRef` zamiast `useState`, bo ref zawsze resetuje się przy zmianie propsów"
+      ],
+      "correct_index": 1,
+      "explanation_md": "React utożsamia komponenty po pozycji i kluczu. Nowy klucz oznacza nowy egzemplarz z czystym stanem.",
+      "source_url": "https://react.dev/learn/preserving-and-resetting-state#resetting-state-with-a-key"
+    },
+    {
+      "external_id": "fe-0039",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Kiedy użyć `useLayoutEffect` zamiast `useEffect`?",
+      "options": [
+        "Zawsze, bo `useLayoutEffect` jest szybszy i nie blokuje renderowania strony",
+        "Do pobierania danych z API, żeby wynik był gotowy przed pierwszym renderem",
+        "Gdy efekt musi zmierzyć lub zmienić układ DOM synchronicznie przed pierwszym narysowaniem, żeby uniknąć migotania",
+        "Do rejestrowania logów, gdy aplikacja ma zapisać zdarzenie zanim wyświetli ekran"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`useLayoutEffect` wykonuje się po zmianach DOM, ale przed malowaniem ekranu. Blokuje malowanie, więc używa się go oszczędnie.",
+      "source_url": "https://react.dev/reference/react/useLayoutEffect"
+    },
+    {
+      "external_id": "fe-0040",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Do czego służy `useDeferredValue` lub `useTransition` w React 18+?",
+      "options": [
+        "Do opóźniania żądań HTTP o zadany czas, żeby ograniczyć liczbę wywołań do API",
+        "Do zatrzymywania renderowania komponentu na zawsze, dopóki dane nie zostaną załadowane, do czasu ręcznego odświeżenia strony",
+        "Do kompresji stanu aplikacji, aby zajmował mniej pamięci w przeglądarce",
+        "Do oznaczenia aktualizacji jako mniej pilnych, żeby interfejs (np. pole wpisywania) pozostał responsywny"
+      ],
+      "correct_index": 3,
+      "explanation_md": "React może przerwać mniej pilny render, gdy pojawia się pilniejsza aktualizacja, np. kolejny znak w polu.",
+      "source_url": "https://react.dev/reference/react/useTransition"
+    },
+    {
+      "external_id": "fe-0041",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Dane pobierane z API (lista zamówień z cache, odświeżaniem, stanami ładowania) lepiej zarządzać biblioteką typu TanStack Query niż trzymać w Redux. Dlaczego?",
+      "options": [
+        "To stan serwerowy z problemami cache, unieważniania i ponowień, które ta biblioteka rozwiązuje, a Redux to stan kliencki",
+        "Redux nie potrafi przechowywać tablic, więc listy zamówień nie da się w nim zapisać",
+        "TanStack Query jest wymaganiem Reacta i bez niego żądania HTTP nie działają",
+        "Redux nie działa z danymi w formacie JSON, więc wymaga osobnego parsera odpowiedzi"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Rozdzielenie stanu serwerowego i klienckiego ogranicza kod synchronizacji. Redux Toolkit ma też RTK Query o podobnym przeznaczeniu.",
+      "source_url": "https://tanstack.com/query/latest/docs/framework/react/overview"
+    },
+    {
+      "external_id": "fe-0042",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Do czego służą thunk-i i middleware w Redux?",
+      "options": [
+        "Do zastąpienia reducerów, które nie nadają się do obsługi złożonych aktualizacji",
+        "Do obsługi efektów ubocznych i logiki asynchronicznej (np. żądań HTTP) poza czystymi reducerami",
+        "Do szybszego renderowania komponentów przez pominięcie porównania stanu z poprzednim, co zmniejsza liczbę zapisów do sklepu",
+        "Do stylowania komponentów i zarządzania motywami zapisanymi w sklepie"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Reducery muszą być czyste, więc asynchroniczne operacje wykonuje się w middleware (np. thunk, listener), a do reducera trafiają wyniki jako akcje.",
+      "source_url": "https://redux.js.org/tutorials/essentials/part-5-async-logic"
+    },
+    {
+      "external_id": "fe-0043",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak działa `@layer` w CSS (cascade layers)?",
+      "options": [
+        "Tworzy warstwy graficzne z przezroczystością i porządkuje je według głębokości",
+        "Zmienia kolejność wartości `z-index` w drzewie elementów na stronie",
+        "Jawnie ustala kolejność warstw kaskady, więc późniejsza warstwa wygrywa niezależnie od specyficzności selektorów",
+        "Importuje czcionki i pliki stylów z zewnętrznych serwerów w ustalonej kolejności, co przyspiesza ich ładowanie w przeglądarce"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Warstwy porządkują style z bibliotek, resetów i kodu aplikacji. Przy zwykłych (nie `!important`) deklaracjach kolejność warstw przeważa nad specyficznością.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer"
+    },
+    {
+      "external_id": "fe-0044",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Czym różni się specyficzność `:is()` od `:where()`?",
+      "options": [
+        "Oba mają specyficzność zero, więc różnią się tylko nazwą i zasięgiem przeglądarek",
+        "`:is()` ma zawsze specyficzność zero, a `:where()` największą z argumentów",
+        "Oba przyjmują sumę specyficzności wszystkich swoich argumentów, jak selektory złożone",
+        "`:where()` ma zawsze specyficzność zero, a `:is()` przyjmuje specyficzność najbardziej specyficznego argumentu"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`:where()` pozwala pisać łatwe do nadpisania style bazowe, bo nie podnosi specyficzności.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:where"
+    },
+    {
+      "external_id": "fe-0045",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Element z `position: sticky` lub `z-index` nie wychodzi nad inny, mimo dużej wartości `z-index`. Jaka jest częsta przyczyna?",
+      "options": [
+        "Element leży w innym kontekście stackowania, więc jego `z-index` jest porównywany tylko wewnątrz tego kontekstu",
+        "Przeglądarka ignoruje wartości `z-index` powyżej 10 dla elementów z pozycją sticky",
+        "Elementy `sticky` nie mają osi Z, więc `z-index` nie ma na nie żadnego wpływu",
+        "Brakuje deklaracji `!important`, bez której `z-index` nie przesłania innych elementów, co jest wymogiem specyfikacji CSS"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Kontekst stackowania tworzą m.in. `position` z `z-index`, `transform`, `opacity < 1`. Porównuje się wtedy rodziców, a nie elementy z różnych kontekstów.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index/Stacking_context"
+    },
+    {
+      "external_id": "fe-0046",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Dlaczego w Dart Sass zapis `10px / 2` w SCSS jest wycofywany i zaleca się `math.div(10px, 2)`?",
+      "options": [
+        "Dzielenie jest niedozwolone w SCSS, więc obliczenia trzeba wykonywać w JavaScripcie",
+        "Ukośnik ma w CSS inne znaczenie (separator), więc dzielenie jednoznacznie zapisuje się funkcją z modułu `sass:math`",
+        "Funkcja `math.div` jest wolniejsza, ale daje dokładniejszy wynik niż operator ukośnika",
+        "Ukośnik oznacza w SCSS komentarz, więc reszta linii jest pomijana przez kompilator"
+      ],
+      "correct_index": 1,
+      "explanation_md": "W CSS `/` rozdziela wartości (np. `font: 12px/1.5`). Sass rozróżnia je od dzielenia, więc zaleca jawną funkcję.",
+      "source_url": "https://sass-lang.com/documentation/breaking-changes/slash-div/"
+    },
+    {
+      "external_id": "fe-0047",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Które callbacki cyklu życia i atrybuty obserwuje własny element (custom element)?",
+      "options": [
+        "`componentDidMount` i `render`, takie same jak w komponentach klasowych Reacta",
+        "`useEffect` i `useState`, bo każdy element niestandardowy działa jako komponent funkcyjny, bo wszystkie komponenty muszą mieć ten sam cykl życia",
+        "`connectedCallback`, `disconnectedCallback` i `attributeChangedCallback` dla atrybutów z `observedAttributes`",
+        "`ngOnInit` i `ngOnDestroy`, czyli hooki cyklu życia znane z Angulara"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Custom element to klasa dziedzicząca po `HTMLElement`. Wywołania cyklu życia są częścią standardu, bez frameworka.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements#custom_element_lifecycle_callbacks"
+    },
+    {
+      "external_id": "fe-0048",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Zdarzenie własne (`CustomEvent`) wysłane z wnętrza Shadow DOM nie dociera do nasłuchiwacza poza komponentem. Jaki parametr jest zwykle potrzebny?",
+      "options": [
+        "`async: true`, żeby zdarzenie było dostarczane asynchronicznie po opuszczeniu komponentu",
+        "`global: true`, które rejestruje zdarzenie na obiekcie `window` zamiast na elemencie",
+        "`shadow: false`, które wyłącza enkapsulację dla tego jednego zdarzenia",
+        "`composed: true` (i `bubbles: true`), żeby zdarzenie przekroczyło granicę Shadow DOM i propagowało się w górę"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Domyślnie własne zdarzenia nie przekraczają granicy shadow root. `composed` zezwala na przejście, a `bubbles` na bąbelkowanie.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Event/composed"
+    },
+    {
+      "external_id": "fe-0049",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Jak zachowa się wywołanie tej funkcji generycznej w TypeScript?\n\n```ts\nfunction getId<T extends { id: string }>(x: T) { return x.id; }\ngetId({ id: \"a\" });\ngetId({ n: 1 });\n```",
+      "options": [
+        "Pierwsze wywołanie jest poprawne, a drugie zgłasza błąd, bo argument nie spełnia ograniczenia `{ id: string }`",
+        "Oba wywołania są poprawne, bo `x` w obu przypadkach jest obiektem",
+        "Oba zgłaszają błąd, ponieważ funkcja nie zwraca żadnego typu zadeklarowanego jawnie, niezależnie od ograniczenia generycznego",
+        "Pierwsze zgłasza błąd, a drugie jest poprawne, bo ma pole `n` typu liczbowego"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Ograniczenie `extends` wymaga, by typ argumentu zawierał pole `id: string`. Dzięki temu w funkcji można bezpiecznie używać `x.id`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-constraints"
+    },
+    {
+      "external_id": "fe-0050",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co daje parametr typu `K extends keyof T` w sygnaturze `function pick<T, K extends keyof T>(o: T, k: K): T[K]`?",
+      "options": [
+        "Funkcja przyjmuje dowolny napis jako klucz, a wynik jest zawsze typu `any`",
+        "Klucz jest ograniczony do istniejących kluczy obiektu, a typ wyniku to dokładny typ wskazanej właściwości",
+        "Wynik jest zawsze typu `any`, więc kompilator nie sprawdza użycia zwróconej wartości",
+        "Funkcja zwraca wszystkie klucze obiektu jako tablicę napisów, a nie wartość"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`pick({ a: 1, b: \"x\" }, \"b\")` ma typ `string`, a `pick({ a: 1 }, \"z\")` kończy się błędem kompilacji. To bezpieczny dostęp do właściwości.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html"
+    },
+    {
+      "external_id": "fe-0051",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "W efekcie pobierającym dane po zmianie `id` użytkownika odpowiedź na wcześniejsze żądanie może przyjść po późniejszej i nadpisać nowszy stan. Jak to naprawić?",
+      "options": [
+        "Zwiększyć timeout żądań, żeby starsze odpowiedzi zawsze przychodziły przed nowszymi, co zapewnia właściwą kolejność odpowiedzi w każdej sytuacji",
+        "Usunąć tablicę zależności, żeby efekt uruchamiał się raz przy zamontowaniu",
+        "Anulować poprzednie żądanie w cleanupie (AbortController) lub zignorować jego wynik flagą ustawianą w cleanupie",
+        "Opakować każde żądanie w `setTimeout`, aby odpowiedzi były przetwarzane po kolei"
+      ],
+      "correct_index": 2,
+      "explanation_md": "To wyścig (race condition): żądania kończą się w dowolnej kolejności. Cleanup efektu odwołuje lub unieważnia nieaktualne żądanie.",
+      "source_url": "https://react.dev/reference/react/useEffect#fetching-data-with-effects"
+    },
+    {
+      "external_id": "fe-0052",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "W Zustand v5 selektor `useStore((s) => ({ a: s.a, b: s.b }))` powoduje ponowne renderowanie po każdej zmianie stanu (lub nawet pętlę). Dlaczego i co zrobić?",
+      "options": [
+        "Zustand nie obsługuje obiektów w selektorach i wymaga zwracania pojedynczych wartości",
+        "Trzeba dodać Providera wokół aplikacji, bo selektor działa wyłącznie w kontekście",
+        "Trzeba wyłączyć StrictMode, który powoduje podwójne wywołanie selektora w komponentach",
+        "Selektor zwraca nowy obiekt przy każdym wywołaniu, więc porównanie referencji wykrywa zmianę; trzeba `useShallow`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Magazyn porównuje wynik selektora referencyjnie. Zwracanie świeżego obiektu to nowa referencja za każdym razem. `useShallow` porównuje zawartość płytko.",
+      "source_url": "https://zustand.docs.pmnd.rs/guides/prevent-rerenders-with-use-shallow"
+    },
+    {
+      "external_id": "fe-0053",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Redux Toolkit zgłasza ostrzeżenie o niezserializowalnej wartości w stanie lub akcji (np. funkcja, `Date`, `Promise`). Dlaczego warto je traktować poważnie?",
+      "options": [
+        "Stan powinien być serializowalny, by działały DevTools, persystencja i porównania; do stanu wkłada się wartości proste",
+        "To ostrzeżenie stylistyczne bez skutków, więc można je wyłączyć w konfiguracji sklepu, co dotyczy wyłącznie trybu produkcyjnego",
+        "Redux nie obsługuje JavaScriptu spoza przeglądarek, więc funkcje i daty są odrzucane",
+        "Funkcje w stanie są zawsze niebezpieczne i prowadzą do wycieku danych użytkownika"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Niezserializowalne dane utrudniają śledzenie zmian, zapisywanie i hydratację stanu. Middleware w trybie deweloperskim wykrywa je domyślnie.",
+      "source_url": "https://redux-toolkit.js.org/api/serializabilityMiddleware"
+    },
+    {
+      "external_id": "fe-0054",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Komponent `Child` zdefiniowano wewnątrz funkcji `Parent`. Po każdym renderze `Parent` dziecko traci stan (np. fokus w polu). Dlaczego?",
+      "options": [
+        "React nie obsługuje funkcji zagnieżdżonych w komponentach i odrzuca je przy renderowaniu",
+        "Przy każdym renderze `Parent` powstaje nowa funkcja komponentu, więc React uznaje ją za inny typ i montuje na nowo",
+        "Komponent `Child` ma zbyt wiele propsów, przez co React tworzy jego nową instancję",
+        "Brakuje `useRef`, który pozwala zapamiętać stan między kolejnymi renderami rodzica"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Tożsamość komponentu to jego referencja funkcji. Definiuj komponenty na poziomie modułu i przekazuj dane propsami.",
+      "source_url": "https://react.dev/learn/your-first-component#nesting-and-organizing-components"
+    },
+    {
+      "external_id": "fe-0055",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Aplikacja renderowana na serwerze (SSR) zgłasza błąd niezgodności hydratacji (hydration mismatch). Która sytuacja jest typową przyczyną?",
+      "options": [
+        "Użycie `useState` w komponencie, który jest renderowany także po stronie serwera",
+        "Użycie zewnętrznego arkusza CSS, który jest ładowany z opóźnieniem po stronie klienta",
+        "Komponent renderuje inną treść na serwerze i w przeglądarce, np. przez `Date.now()`, `Math.random()` lub dostęp do `window`",
+        "Użycie TypeScript zamiast JavaScript, przez co typy zmieniają wynik renderowania"
+      ],
+      "correct_index": 2,
+      "explanation_md": "React oczekuje, że pierwszy render w przeglądarce da ten sam HTML co serwer. Wartości zależne od środowiska ustawia się w efekcie po zamontowaniu.",
+      "source_url": "https://react.dev/reference/react-dom/client/hydrateRoot#handling-different-client-and-server-content"
+    },
+    {
+      "external_id": "fe-0056",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Jaki typ ma `B` w tym kodzie TypeScript?\n\n```ts\ntype Elem<T> = T extends (infer U)[] ? U : never;\ntype A = Elem<string[]>;\ntype B = Elem<number>;\n```",
+      "options": [
+        "`number`, bo typ warunkowy zwraca argument bez zmian, a `A` to `string`",
+        "`unknown`, bo `number` nie pasuje do wzorca, a `A` to `string`",
+        "`string`, bo `infer U` zawsze zwraca typ pierwszego elementu, a `A` to `number`",
+        "`never`, bo `number` nie jest tablicą, a `A` to `string`"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`infer U` wyciąga typ elementu tablicy. Dla typu niebędącego tablicą gałąź fałszywa daje `never`. Wartości `1` nie można więc przypisać do `B`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html#inferring-within-conditional-types"
+    },
+    {
+      "external_id": "fe-0057",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Czym różni się adnotacja typu `const p: Record<string, string | number[]> = {...}` od operatora `satisfies` w `const p = {...} satisfies Record<string, string | number[]>`?",
+      "options": [
+        "`satisfies` sprawdza zgodność, ale zachowuje dokładne typy (np. `p.red` to `number[]`), a adnotacja poszerza typ",
+        "Nie ma żadnej różnicy: oba zapisy dają ten sam typ zmiennej `p` i te same podpowiedzi, co upraszcza utrzymanie kodu w większych projektach",
+        "`satisfies` wyłącza sprawdzanie typów, a adnotacja pilnuje zgodności wartości",
+        "Adnotacja zachowuje dokładne typy wartości, a `satisfies` je poszerza do typu unii"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Po adnotacji `p.red.map(...)` zgłasza błąd, bo wartość może być napisem. Po `satisfies` kompilator zna dokładny typ i pozwala wywołać `map`.",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator"
+    },
+    {
+      "external_id": "fe-0058",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Jakie wymagania musi spełniać dostępny modal (okno dialogowe)?",
+      "options": [
+        "Wystarczy przyciemnić tło za oknem, bo użytkownik i tak rozpozna, że okno jest aktywne",
+        "Przenosi fokus do okna, zatrzymuje go w nim (focus trap), zamyka się klawiszem Escape i oddaje fokus otwierającemu",
+        "Wystarczy ustawić `display: block`, a przeglądarka sama obsłuży fokus i czytniki ekranu",
+        "Fokus pozostaje na stronie pod spodem, żeby użytkownik mógł dalej korzystać z formularza, a czytniki ekranu i tak odczytają jego zawartość"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Użytkownicy klawiatury i czytników ekranu muszą móc korzystać z okna bez „gubienia się” w treści pod spodem. Natywny `<dialog>` z `showModal()` zapewnia większość tych zachowań.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog"
+    },
+    {
+      "external_id": "fe-0059",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Kiedy zapytania kontenerowe (`@container`) są lepsze niż media queries (`@media`)?",
+      "options": [
+        "Gdy chcemy zmieniać styl zależnie od szerokości całego ekranu urządzenia użytkownika",
+        "Gdy używamy tylko jednego układu strony, bo wtedy nie potrzeba żadnych zapytań",
+        "Gdy komponent ma reagować na rozmiar własnego kontenera, a nie okna, więc działa poprawnie w różnych miejscach układu",
+        "Gdy chcemy całkowicie wyłączyć responsywność i wyświetlać stałą szerokość strony"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Ten sam komponent bywa w wąskiej kolumnie i na szerokiej stronie. Zapytanie kontenerowe pozwala mu dostosować się do dostępnego miejsca.",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries"
+    },
+    {
+      "external_id": "fe-0060",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Jak React 19 różni się od wcześniejszych wersji w obsłudze elementów niestandardowych (custom elements)?",
+      "options": [
+        "Nie obsługuje ich wcale, więc trzeba używać wyłącznie komponentów funkcyjnych",
+        "Zamienia je automatycznie na komponenty funkcyjne, a Shadow DOM jest wyłączany, co wymaga osobnego pakietu do obsługi zdarzeń",
+        "Wymaga Shadow DOM w każdym z nich i odrzuca elementy bez własnego shadow root",
+        "Pełniej je wspiera: ustawia właściwości (properties) elementu, nie tylko atrybuty, i obsługuje własne zdarzenia"
+      ],
+      "correct_index": 3,
+      "explanation_md": "We wcześniejszych wersjach przekazywanie obiektów i obsługa zdarzeń własnych wymagały obejść (ref i `addEventListener`). React 19 ujednolicił to z natywnym zachowaniem.",
+      "source_url": "https://react.dev/blog/2024/12/05/react-19#support-for-custom-elements"
+    }
+  ]
+}
