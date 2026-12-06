@@ -44,7 +44,19 @@ async def test_question_response_reveals_nothing_about_the_correct_option(
     resp = await api.get(f"/api/games/{game['id']}/question")
 
     body = resp.json()
-    assert set(body) == {"position", "total_questions", "body_md", "options"}
+    assert set(body) == {
+        "position",
+        "total_questions",
+        "difficulty",
+        "body_md",
+        "options",
+        "time_limit_s",
+        "seconds_left",
+        "hidden_options",
+    }
+    # Learning has no clock and no lifelines, only the difficulty badge is new.
+    assert body["time_limit_s"] is None and body["seconds_left"] is None
+    assert body["hidden_options"] == [] and 1 <= body["difficulty"] <= 5
     options, _correct, explanation = seeded.by_body[body["body_md"]]
     assert sorted(body["options"]) == sorted(options)  # same options, only shuffled
     raw = resp.text.lower()

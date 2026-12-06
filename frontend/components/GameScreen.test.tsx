@@ -27,8 +27,10 @@ const fail = (status: number, detail: string) => ({
 const question = (position: number): Question => ({
   position,
   total_questions: 10,
+  difficulty: 2,
   body_md: `Treść pytania ${position}`,
   options: ["Opcja A", "Opcja B", "Opcja C", "Opcja D"],
+  hidden_options: [],
 });
 
 const state = (answered: number, status: GameState["status"]): GameState => ({
@@ -39,6 +41,7 @@ const state = (answered: number, status: GameState["status"]): GameState => ({
   answered_count: answered,
   correct_count: answered,
   score: null,
+  lifelines_available: [],
 });
 
 const answer = (position: number, isCorrect: boolean, status: GameState["status"]): AnswerResult => ({

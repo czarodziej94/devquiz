@@ -5,13 +5,14 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from app.models.enums import GameMode, SessionStatus
+from app.models.enums import GameMode, Lifeline, SessionStatus
 
 
 class GameCreate(BaseModel):
     mode: GameMode
     track_slug: str
-    category_slug: str
+    # Omitted (null) means mixed categories; only the ladder allows it.
+    category_slug: str | None = None
 
 
 class GameStateOut(BaseModel):
@@ -23,13 +24,29 @@ class GameStateOut(BaseModel):
     correct_count: int
     # Only the ladder mode awards points; null in learning mode.
     score: int | None = None
+    # Ladder only: lifelines still unused in an active game.
+    lifelines_available: list[Lifeline] = []
 
 
 class QuestionOut(BaseModel):
     position: int
     total_questions: int
+    # 1 (basic) to 5 (expert). Not a hint about the answer, only about how hard the question is.
+    difficulty: int
     body_md: str
     options: list[str]
+    # Ladder only. ``seconds_left`` is measured by the server at response time; the client counts
+    # down from it and never reports a time back.
+    time_limit_s: int | None = None
+    seconds_left: float | None = None
+    # Displayed indices removed by a 50/50 used on this question.
+    hidden_options: list[int] = []
+
+
+class LifelineIn(BaseModel):
+    type: Lifeline
+    # The pending question's position, so a stale or retried request cannot hit another question.
+    position: int = Field(ge=1)
 
 
 class AnswerIn(BaseModel):

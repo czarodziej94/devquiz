@@ -277,6 +277,103 @@
         }
       }
     },
+    "/api/games/{game_id}/lifeline": {
+      "post": {
+        "tags": [
+          "games"
+        ],
+        "summary": "Post Lifeline",
+        "description": "Use 50/50 or swap. Returns the pending question as it looks after the lifeline.",
+        "operationId": "post_lifeline_api_games__game_id__lifeline_post",
+        "parameters": [
+          {
+            "name": "game_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Game Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LifelineIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuestionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/games/{game_id}/resign": {
+      "post": {
+        "tags": [
+          "games"
+        ],
+        "summary": "Post Resign",
+        "operationId": "post_resign_api_games__game_id__resign_post",
+        "parameters": [
+          {
+            "name": "game_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Game Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameStateOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/{provider}/login": {
       "get": {
         "tags": [
@@ -487,7 +584,14 @@
             "title": "Is Correct"
           },
           "chosen_index": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Chosen Index"
           },
           "correct_index": {
@@ -584,15 +688,21 @@
             "title": "Track Slug"
           },
           "category_slug": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Category Slug"
           }
         },
         "type": "object",
         "required": [
           "mode",
-          "track_slug",
-          "category_slug"
+          "track_slug"
         ],
         "title": "GameCreate"
       },
@@ -714,6 +824,14 @@
               }
             ],
             "title": "Score"
+          },
+          "lifelines_available": {
+            "items": {
+              "$ref": "#/components/schemas/Lifeline"
+            },
+            "type": "array",
+            "title": "Lifelines Available",
+            "default": []
           }
         },
         "type": "object",
@@ -762,6 +880,32 @@
           "db"
         ],
         "title": "HealthResponse"
+      },
+      "Lifeline": {
+        "type": "string",
+        "enum": [
+          "fifty_fifty",
+          "swap"
+        ],
+        "title": "Lifeline"
+      },
+      "LifelineIn": {
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/Lifeline"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Position"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "position"
+        ],
+        "title": "LifelineIn"
       },
       "MeOut": {
         "properties": {
@@ -849,6 +993,10 @@
             "type": "integer",
             "title": "Total Questions"
           },
+          "difficulty": {
+            "type": "integer",
+            "title": "Difficulty"
+          },
           "body_md": {
             "type": "string",
             "title": "Body Md"
@@ -859,12 +1007,43 @@
             },
             "type": "array",
             "title": "Options"
+          },
+          "time_limit_s": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Limit S"
+          },
+          "seconds_left": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds Left"
+          },
+          "hidden_options": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Hidden Options",
+            "default": []
           }
         },
         "type": "object",
         "required": [
           "position",
           "total_questions",
+          "difficulty",
           "body_md",
           "options"
         ],

@@ -7,9 +7,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import get_session
 from app.deps import OptionalUser
 from app.models.enums import GameMode
-from app.schemas.game import AnswerIn, AnswerOut, GameCreate, GameStateOut, QuestionOut
+from app.schemas.game import (
+    AnswerIn,
+    AnswerOut,
+    GameCreate,
+    GameStateOut,
+    LifelineIn,
+    QuestionOut,
+)
 from app.services import anon_session
-from app.services.game.engine import GameEngine, GameState, Owner
+from app.services.game.engine import GameEngine, GameState, Owner, ServedQuestion
 from app.services.game.errors import GameNotFound
 
 router = APIRouter(prefix="/api/games", tags=["games"])
@@ -44,6 +51,20 @@ def state_out(state: GameState) -> GameStateOut:
         answered_count=state.answered_count,
         correct_count=state.correct_count,
         score=state.score if state.mode == GameMode.LADDER else None,
+        lifelines_available=list(state.lifelines_available),
+    )
+
+
+def question_out(q: ServedQuestion) -> QuestionOut:
+    return QuestionOut(
+        position=q.position,
+        total_questions=q.total_questions,
+        difficulty=q.difficulty,
+        body_md=q.body_md,
+        options=q.options,
+        time_limit_s=q.time_limit_s,
+        seconds_left=q.seconds_left,
+        hidden_options=list(q.hidden_options),
     )
 
 
@@ -68,13 +89,7 @@ async def get_game(game_id: UUID, owner: OwnerDep, engine: Engine) -> GameStateO
 
 @router.get("/{game_id}/question")
 async def get_question(game_id: UUID, owner: OwnerDep, engine: Engine) -> QuestionOut:
-    q = await engine.current_question(game_id, owner)
-    return QuestionOut(
-        position=q.position,
-        total_questions=q.total_questions,
-        body_md=q.body_md,
-        options=q.options,
-    )
+    return question_out(await engine.current_question(game_id, owner))
 
 
 @router.post("/{game_id}/answer")
@@ -88,3 +103,16 @@ async def post_answer(game_id: UUID, body: AnswerIn, owner: OwnerDep, engine: En
         explanation_md=r.explanation_md,
         state=state_out(r.state),
     )
+
+
+@router.post("/{game_id}/lifeline")
+async def post_lifeline(
+    game_id: UUID, body: LifelineIn, owner: OwnerDep, engine: Engine
+) -> QuestionOut:
+    """Use 50/50 or swap. Returns the pending question as it looks after the lifeline."""
+    return question_out(await engine.use_lifeline(game_id, owner, body.type, body.position))
+
+
+@router.post("/{game_id}/resign")
+async def post_resign(game_id: UUID, owner: OwnerDep, engine: Engine) -> GameStateOut:
+    return state_out(await engine.resign(game_id, owner))

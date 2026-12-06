@@ -123,6 +123,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/games/{game_id}/lifeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Lifeline
+         * @description Use 50/50 or swap. Returns the pending question as it looks after the lifeline.
+         */
+        post: operations["post_lifeline_api_games__game_id__lifeline_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/games/{game_id}/resign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Resign */
+        post: operations["post_resign_api_games__game_id__resign_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/{provider}/login": {
         parameters: {
             query?: never;
@@ -227,7 +264,7 @@ export interface components {
             /** Is Correct */
             is_correct: boolean;
             /** Chosen Index */
-            chosen_index: number;
+            chosen_index: number | null;
             /** Correct Index */
             correct_index: number;
             /** Explanation Md */
@@ -264,7 +301,7 @@ export interface components {
             /** Track Slug */
             track_slug: string;
             /** Category Slug */
-            category_slug: string;
+            category_slug?: string | null;
         };
         /** GameHistoryItemOut */
         GameHistoryItemOut: {
@@ -313,6 +350,11 @@ export interface components {
             correct_count: number;
             /** Score */
             score?: number | null;
+            /**
+             * Lifelines Available
+             * @default []
+             */
+            lifelines_available: components["schemas"]["Lifeline"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -332,6 +374,17 @@ export interface components {
              * @enum {string}
              */
             db: "ok" | "error";
+        };
+        /**
+         * Lifeline
+         * @enum {string}
+         */
+        Lifeline: "fifty_fifty" | "swap";
+        /** LifelineIn */
+        LifelineIn: {
+            type: components["schemas"]["Lifeline"];
+            /** Position */
+            position: number;
         };
         /**
          * MeOut
@@ -368,10 +421,21 @@ export interface components {
             position: number;
             /** Total Questions */
             total_questions: number;
+            /** Difficulty */
+            difficulty: number;
             /** Body Md */
             body_md: string;
             /** Options */
             options: string[];
+            /** Time Limit S */
+            time_limit_s?: number | null;
+            /** Seconds Left */
+            seconds_left?: number | null;
+            /**
+             * Hidden Options
+             * @default []
+             */
+            hidden_options: number[];
         };
         /**
          * SessionStatus
@@ -595,6 +659,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnswerOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_lifeline_api_games__game_id__lifeline_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                game_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LifelineIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_resign_api_games__game_id__resign_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                game_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GameStateOut"];
                 };
             };
             /** @description Validation Error */

@@ -108,7 +108,8 @@ async def test_mixed_ladder_draws_from_all_categories(db_session: AsyncSession) 
     engine = make_engine(db_session)
     game_id = await start_ladder(engine, seeded, owner, mixed=True)
     q = await engine.current_question(game_id, owner)
-    assert q.total_questions == 12 and q.time_limit_s == 30
+    # The pool is every approved question in the database, so only the shape is stable.
+    assert q.total_questions == 12 and q.time_limit_s is not None
 
 
 # --- scoring and permanent points -------------------------------------------------------------
