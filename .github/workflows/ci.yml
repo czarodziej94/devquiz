@@ -79,6 +79,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build api image
-        run: docker build -t devquiz-api:ci backend
+        run: docker build -t devquiz-api:ci -f backend/Dockerfile .
       - name: Build web image
         run: docker build -t devquiz-web:ci --build-arg API_URL=http://localhost:8000 frontend

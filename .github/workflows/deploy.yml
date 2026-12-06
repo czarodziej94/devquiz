@@ -40,7 +40,7 @@ jobs:
 
       - name: Build and push api image
         run: |
-          docker build -t "$REGISTRY/api:${{ github.sha }}" backend
+          docker build -t "$REGISTRY/api:${{ github.sha }}" -f backend/Dockerfile .
           docker push "$REGISTRY/api:${{ github.sha }}"
 
       - name: Deploy migration job
@@ -60,6 +60,23 @@ jobs:
       - name: Run migrations
         run: gcloud run jobs execute devquiz-migrate --region "$REGION" --wait
 
+      - name: Deploy import job
+        run: |
+          gcloud run jobs deploy devquiz-import \
+            --region "$REGION" \
+            --image "$REGISTRY/api:${{ github.sha }}" \
+            --service-account "$API_SA" \
+            --set-cloudsql-instances "$SQL_INSTANCE" \
+            --set-secrets DATABASE_URL=database-url:latest \
+            --set-env-vars ENV=prod \
+            --command python \
+            --args=-m,app.cli.import_questions,content \
+            --max-retries 0 \
+            --task-timeout 300s
+
+      - name: Import questions (new ones arrive as drafts)
+        run: gcloud run jobs execute devquiz-import --region "$REGION" --wait
+
       - name: Deploy api
         run: |
           gcloud run deploy devquiz-api \
@@ -67,7 +84,7 @@ jobs:
             --image "$REGISTRY/api:${{ github.sha }}" \
             --service-account "$API_SA" \
             --set-cloudsql-instances "$SQL_INSTANCE" \
-            --set-secrets DATABASE_URL=database-url:latest \
+            --set-secrets DATABASE_URL=database-url:latest,ADMIN_PASSWORD=admin-password:latest,SESSION_SECRET=session-secret:latest \
             --set-env-vars ENV=prod \
             --allow-unauthenticated \
             --min-instances 0 \

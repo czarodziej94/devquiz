@@ -21,7 +21,9 @@ services:
       retries: 10
 
   api:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
       DATABASE_URL: postgresql+asyncpg://devquiz:devquiz@postgres:5432/devquiz
       ENV: local
