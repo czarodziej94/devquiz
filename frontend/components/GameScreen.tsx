@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { browserApi } from "@/lib/api/browser";
 import { errorCode } from "@/lib/api/errors";
 import type { AnswerResult, GameState, Question } from "@/lib/api/types";
+import { Difficulty } from "./Difficulty";
 import { Markdown } from "./Markdown";
 import styles from "./GameScreen.module.css";
 
@@ -107,6 +108,7 @@ export function GameScreen({ gameId }: { gameId: string }) {
       <p className={styles.progress}>
         Pytanie {question.position} z {question.total_questions}
       </p>
+      <Difficulty level={question.difficulty} />
       <fieldset className={styles.fieldset} disabled={answered !== null || phase.kind === "question" && phase.submitting}>
         <legend className={styles.body}>
           <Markdown>{question.body_md}</Markdown>

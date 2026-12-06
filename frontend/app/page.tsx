@@ -24,6 +24,9 @@ export default function Home() {
       <p>
         <Link href="/learn">Zacznij tryb nauki</Link>
       </p>
+      <p>
+        <Link href="/ladder">Zagraj o punkty (tryb rankingowy)</Link> · <Link href="/ranking">Ranking</Link>
+      </p>
       <Suspense fallback={<p>Sprawdzanie API…</p>}>
         <HealthStatus />
       </Suspense>

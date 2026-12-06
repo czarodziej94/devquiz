@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { serverApi } from "@/lib/api/server";
+import { fetchCatalog } from "@/lib/catalog";
 import { StartGameButton } from "./StartGameButton";
 import styles from "./learn.module.css";
 
@@ -26,25 +26,15 @@ export default function LearnPage() {
 async function Catalog() {
   // Always fresh: a question approved in the admin panel must show up immediately.
   await connection();
-  const api = serverApi();
-  const tracks = await api.GET("/api/tracks").catch(() => null);
-  if (!tracks?.data) return <p>Nie udało się pobrać kategorii.</p>;
-
-  const sections = await Promise.all(
-    tracks.data.map(async (track) => ({
-      track,
-      categories: (
-        await api.GET("/api/tracks/{slug}/categories", { params: { path: { slug: track.slug } } })
-      ).data,
-    })),
-  );
+  const sections = await fetchCatalog();
+  if (!sections) return <p>Nie udało się pobrać kategorii.</p>;
 
   return (
     <>
       {sections.map(({ track, categories }) => (
         <section key={track.slug}>
           <h2>{track.name}</h2>
-          {!categories || categories.length === 0 ? (
+          {categories.length === 0 ? (
             <p>Brak kategorii.</p>
           ) : (
             <ul className={styles.list}>

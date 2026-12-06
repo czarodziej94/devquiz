@@ -8,3 +8,6 @@ export type Question = components["schemas"]["QuestionOut"];
 export type AnswerResult = components["schemas"]["AnswerOut"];
 export type Me = components["schemas"]["MeOut"];
 export type MeStats = components["schemas"]["MeStatsOut"];
+export type Lifeline = components["schemas"]["Lifeline"];
+export type LeaderboardPage = components["schemas"]["LeaderboardOut"];
+export type LeaderboardEntry = components["schemas"]["LeaderboardEntryOut"];

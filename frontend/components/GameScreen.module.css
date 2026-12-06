@@ -15,3 +15,15 @@
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
 .score { font-size: 1.3rem; font-weight: 700; margin: 0.75rem 0; }
 .fieldset { border: 0; min-width: 0; }
+
+/* Ladder */
+.status { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.1rem; }
+.timerBar { height: 0.4rem; border-radius: 3px; background: #8883; overflow: hidden; }
+.timerFill { height: 100%; background: #2563eb; transition: width 0.25s linear; }
+.timerLow .timerFill { background: #cf222e; }
+.lifelines { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.secondary { padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid #8886; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+.hidden { opacity: 0.35; border-style: dashed; cursor: not-allowed; }
+.confirm { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }

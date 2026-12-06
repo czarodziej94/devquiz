@@ -1,0 +1,8 @@
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; list-style: none; }
+.tab { padding: 0.3rem 0.8rem; border: 1px solid #8886; border-radius: 999px; text-decoration: none; }
+.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+.table { border-collapse: collapse; width: 100%; max-width: 40rem; margin: 1rem 0; }
+.table th, .table td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #8884; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.me { background: #2563eb22; font-weight: 700; }
+.paging { display: flex; gap: 1rem; }
