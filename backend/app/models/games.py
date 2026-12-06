@@ -25,6 +25,14 @@ class GameSession(IdMixin, Base):
         CheckConstraint("mode IN ('learning', 'ladder')", name="mode_valid"),
         CheckConstraint("status IN ('active', 'finished', 'abandoned')", name="status_valid"),
         Index("ix_game_sessions_ranking", "mode", "finished_at", "score"),
+        # At most one active ladder per user, enforced by the database: two parallel
+        # "start ladder" requests cannot both succeed (a row lock cannot help, no row exists yet).
+        Index(
+            "uq_game_sessions_one_active_ladder",
+            "user_id",
+            unique=True,
+            postgresql_where=text("mode = 'ladder' AND status = 'active'"),
+        ),
     )
 
     user_id: Mapped[uuid.UUID | None] = mapped_column(
