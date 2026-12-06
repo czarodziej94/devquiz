@@ -64,7 +64,7 @@ Wszystkie tabele mają `id` (UUID) i `created_at`.
 | `users` | `email`, `display_name` (unikalny, publiczny), `plan` (`free`), `is_admin`, `permanent_points`, `deleted_at` | `display_name` wybiera użytkownik, nie bierzemy imienia z OAuth |
 | `oauth_accounts` | `user_id`, `provider`, `provider_user_id` | unikalne (`provider`, `provider_user_id`) |
 | `tracks` | `slug`, `name` | np. `python-fullstack` |
-| `categories` | `track_id`, `slug`, `name`, `is_locked_by_default` | bazy danych, devops, frontend, AI, web development |
+| `categories` | `track_id`, `slug`, `name`, `is_locked_by_default` | python, bazy danych, devops, frontend, AI, web development |
 | `questions` | `category_id`, `external_id` (unikalny), `difficulty` (1–5), `correct_index` (0–3), `time_limit_s`, `status` (`draft`/`approved`/`retired`), `source` (`ai`/`manual`), `source_url` | `correct_index` odnosi się do kanonicznej kolejności opcji |
 | `question_translations` | `question_id`, `locale`, `body_md`, `options` (JSONB, 4 teksty markdown), `explanation_md` | unikalne (`question_id`, `locale`) |
 | `game_sessions` | `user_id` (null dla anonimów), `owner_token_hash` (SHA-256 tokenu z ciasteczka; dla anonimów), `mode`, `category_id` (null = mieszane), `status` (`active`/`finished`/`abandoned`), `score`, `lifelines_used` (JSONB), `finished_at` | indeks (`mode`, `finished_at`, `score`) pod ranking |
@@ -139,6 +139,7 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - `POST /answer` przyjmuje `position`; odpowiedź na pozycję inną niż bieżąca jest odrzucana, a na już odpowiedzianą zwraca pierwszy wynik.
 - Silnik gry ma I/O i transakcję (blokada wiersza sesji), reguły (`GameRules`) są czyste i dostają pytania przez `QuestionPool`. `LadderRules` ma wejść bez zmian w silniku; największe ryzyko to zapis stanu kół (plan: `lifelines_used` JSONB po `position`).
 - Import z `content/` tworzy pytania jako `draft`, aktualizuje po `external_id` tylko pytania `draft`; pytań `approved` nie nadpisuje (ręczne poprawki w adminie mają pierwszeństwo), tylko raportuje różnice.
+- Pierwsze kategorie: `databases` (PostgreSQL/SQL) i `python` (język, asyncio, FastAPI, pytest). Pytania o wynik kodu są weryfikowane wykonaniem kodu na Pythonie 3.12 przy generowaniu, a pozostałe drugim, ślepym przebiegiem; zatwierdza człowiek.
 - SQLAdmin (pod `/api/sqladmin`, bo Next.js przekazuje do API tylko `/api/*`) pozwala tworzyć i edytować pytania z tłumaczeniami oraz zmieniać status. Sekrety: `ADMIN_PASSWORD`, `SESSION_SECRET`.
 
 ## 10. Etapy

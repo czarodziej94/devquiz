@@ -1,0 +1,727 @@
+{
+  "track": "python-fullstack",
+  "category": "python",
+  "locale": "pl",
+  "questions": [
+    {
+      "external_id": "py-0001",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ndef add(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\n\nadd(1)\nprint(add(2))\n```",
+      "options": [
+        "[2]",
+        "[1, 2]",
+        "[1]",
+        "[2, 1]"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Wartość domyślna jest tworzona raz, przy definicji funkcji, więc ta sama lista jest współdzielona między wywołaniami. Dlatego pierwsze `add(1)` zostawia `1` w liście. Bezpieczny wzorzec to `bucket=None` i utworzenie listy w środku.",
+      "source_url": "https://docs.python.org/3/faq/programming.html",
+      "video_hook": "Funkcja, która pamięta dane z poprzednich wywołań, choć nikt jej o to nie prosił."
+    },
+    {
+      "external_id": "py-0002",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])\n```",
+      "options": [
+        "[0, 1, 2]",
+        "[3, 3, 3]",
+        "[0, 0, 0]",
+        "[2, 2, 2]"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Lambda domyka zmienną `i`, a nie jej wartość, i sprawdza ją dopiero przy wywołaniu. Po zakończeniu pętli `i` ma wartość 2. Wartość można zamrozić przez `lambda i=i: i`.",
+      "source_url": "https://docs.python.org/3/faq/programming.html",
+      "video_hook": "Trzy funkcje z pętli i wszystkie zwracają to samo. Dlaczego?"
+    },
+    {
+      "external_id": "py-0003",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Co wypisze ten kod?\n\n```python\na = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)\n```",
+      "options": [
+        "True False",
+        "True True",
+        "False False",
+        "False True"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`==` porównuje wartości, a `is` sprawdza, czy to ten sam obiekt w pamięci. Dwie osobne listy o tej samej zawartości są równe, ale nie tożsame.",
+      "source_url": "https://docs.python.org/3/reference/expressions.html",
+      "video_hook": "Równe, a jednak nie takie same. Czym różni się == od is?"
+    },
+    {
+      "external_id": "py-0004",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nimport copy\n\na = [[1], [2]]\nb = copy.copy(a)\nb[0].append(9)\nprint(a)\n```",
+      "options": [
+        "[[1], [2]]",
+        "[[9], [2]]",
+        "[[1, 9], [2]]",
+        "[[1, 9], [2, 9]]"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`copy.copy` robi kopię płytką: nowa lista zewnętrzna, ale te same listy wewnętrzne. Zmiana `b[0]` jest więc widoczna w `a`. Niezależną kopię daje `copy.deepcopy`.",
+      "source_url": "https://docs.python.org/3/library/copy.html",
+      "video_hook": "Skopiowałeś listę, zmieniłeś kopię, a oryginał też się zmienił."
+    },
+    {
+      "external_id": "py-0005",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ng = (x * 2 for x in range(3))\nprint(list(g), list(g))\n```",
+      "options": [
+        "[0, 2, 4] [0, 2, 4]",
+        "[0, 2, 4] []",
+        "[0, 2, 4] None",
+        "[] []"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Generator jest iteratorem jednorazowym: pierwsze `list(g)` zużywa wszystkie wartości, a drugie dostaje już pusty iterator. Aby przejść dane ponownie, trzeba utworzyć nowy generator albo użyć listy.",
+      "source_url": "https://docs.python.org/3/tutorial/classes.html",
+      "video_hook": "Ten sam generator, dwa wywołania i dwa różne wyniki."
+    },
+    {
+      "external_id": "py-0006",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ndef f():\n    try:\n        return \"try\"\n    finally:\n        print(\"finally\", end=\" \")\n\n\nprint(f())\n```",
+      "options": [
+        "try finally",
+        "try",
+        "finally",
+        "finally try"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Blok `finally` wykonuje się zawsze, także przy `return` w `try`. Wartość do zwrócenia jest już ustalona, ale funkcja kończy się dopiero po `finally`, więc napis z `finally` pojawia się przed wypisaniem wyniku.",
+      "source_url": "https://docs.python.org/3/tutorial/errors.html",
+      "video_hook": "return w try, a finally i tak się wykona. Kiedy?"
+    },
+    {
+      "external_id": "py-0007",
+      "difficulty": 2,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nd = {\"a\": 1}\nd[\"b\"] = 2\nd[\"a\"] = 3\nprint(list(d.items()))\n```",
+      "options": [
+        "[('a', 3), ('b', 2)]",
+        "[('b', 2), ('a', 3)]",
+        "[('a', 1), ('b', 2)]",
+        "[('b', 2), ('a', 1)]"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Słownik zachowuje kolejność wstawiania kluczy. Zmiana wartości istniejącego klucza nie zmienia jego pozycji.",
+      "source_url": "https://docs.python.org/3/library/stdtypes.html",
+      "video_hook": "Słownik, który pamięta kolejność. Ale czy zawsze tak było?"
+    },
+    {
+      "external_id": "py-0008",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass A:\n    items = []\n\n    def add(self, x):\n        self.items.append(x)\n\n\na, b = A(), A()\na.add(1)\nprint(b.items)\n```",
+      "options": [
+        "[]",
+        "[None]",
+        "[1]",
+        "None"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`items` jest atrybutem klasy, więc wszystkie instancje współdzielą tę samą listę. `append` zmienia ją w miejscu, a nie tworzy atrybutu instancji. Własną listę daje przypisanie w `__init__`.",
+      "source_url": "https://docs.python.org/3/tutorial/classes.html",
+      "video_hook": "Dwa obiekty, jedna lista. Kto jej współwłaścicielem?"
+    },
+    {
+      "external_id": "py-0009",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass A:\n    def hi(self):\n        return \"A\"\n\n\nclass B(A):\n    def hi(self):\n        return \"B\" + super().hi()\n\n\nclass C(A):\n    def hi(self):\n        return \"C\" + super().hi()\n\n\nclass D(B, C):\n    pass\n\n\nprint(D().hi())\n```",
+      "options": [
+        "BA",
+        "BCA",
+        "CBA",
+        "B"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Kolejność wyszukiwania metod (MRO) dla `D` to D, B, C, A. `super()` w `B` nie wskazuje więc na `A`, tylko na następną klasę w MRO, czyli `C`.",
+      "source_url": "https://docs.python.org/3/howto/mro.html",
+      "video_hook": "super() nie woła rodzica. Woła następnego w kolejce."
+    },
+    {
+      "external_id": "py-0010",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ndef counter():\n    n = 0\n\n    def inc():\n        nonlocal n\n        n += 1\n        return n\n\n    return inc\n\n\nc = counter()\nc()\nc()\nprint(c())\n```",
+      "options": [
+        "1",
+        "2",
+        "UnboundLocalError",
+        "3"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`nonlocal` pozwala funkcji zagnieżdżonej modyfikować zmienną z funkcji zewnętrznej, a stan żyje tak długo, jak domknięcie. Trzy wywołania dają 1, 2, 3. Bez `nonlocal` pojawiłby się `UnboundLocalError`.",
+      "source_url": "https://docs.python.org/3/reference/simple_stmts.html",
+      "video_hook": "Licznik bez klasy i bez zmiennej globalnej."
+    },
+    {
+      "external_id": "py-0011",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ngrid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)\n```",
+      "options": [
+        "[[1, 0], [1, 0]]",
+        "[[1, 0], [0, 0]]",
+        "[[1, 1], [1, 1]]",
+        "[[0, 0], [1, 0]]"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Mnożenie listy kopiuje referencje, więc oba wiersze to ten sam obiekt. Zmiana `grid[0][0]` widoczna jest w obu. Poprawnie: `[[0] * 2 for _ in range(2)]`.",
+      "source_url": "https://docs.python.org/3/faq/programming.html",
+      "video_hook": "Plansza do gry, w której zmiana jednej komórki zmienia dwie."
+    },
+    {
+      "external_id": "py-0012",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\ns = \"python\"\nprint(s[1:4], s[::-1][:2])\n```",
+      "options": [
+        "yth on",
+        "pyt no",
+        "yth no",
+        "ytho no"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`s[1:4]` to znaki o indeksach 1, 2 i 3 (`yth`). `s[::-1]` odwraca napis do `nohtyp`, a `[:2]` bierze dwa pierwsze znaki: `no`.",
+      "source_url": "https://docs.python.org/3/tutorial/introduction.html",
+      "video_hook": "Jedna linijka, a ile możesz zrobić samym wycinaniem?"
+    },
+    {
+      "external_id": "py-0013",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nwords = [\"bb\", \"a\", \"cc\", \"d\"]\nprint(sorted(words, key=len))\n```",
+      "options": [
+        "['a', 'd', 'cc', 'bb']",
+        "['a', 'd', 'bb', 'cc']",
+        "['bb', 'cc', 'a', 'd']",
+        "['a', 'bb', 'cc', 'd']"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`sorted` jest stabilne: elementy o równym kluczu zachowują pierwotną kolejność. Krótkie `a` i `d` zostają w kolejności z listy, podobnie `bb` i `cc`.",
+      "source_url": "https://docs.python.org/3/howto/sorting.html",
+      "video_hook": "Sortowanie, które nie przetasowuje remisów. To nie przypadek."
+    },
+    {
+      "external_id": "py-0014",
+      "difficulty": 3,
+      "time_limit_s": 30,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint(round(2.5), round(3.5))\n```",
+      "options": [
+        "3 4",
+        "2 3",
+        "3 3",
+        "2 4"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Python zaokrągla połówki do najbliższej liczby parzystej (zaokrąglanie bankowe), więc 2.5 daje 2, a 3.5 daje 4. Dzięki temu błędy zaokrągleń nie kumulują się w jedną stronę.",
+      "source_url": "https://docs.python.org/3/library/functions.html",
+      "video_hook": "round(2.5) to nie 3. Python robi to celowo."
+    },
+    {
+      "external_id": "py-0015",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint(0.1 + 0.2 == 0.3, abs((0.1 + 0.2) - 0.3) < 1e-9)\n```",
+      "options": [
+        "False True",
+        "True True",
+        "False False",
+        "True False"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Liczby zmiennoprzecinkowe nie reprezentują dokładnie 0.1 i 0.2, więc suma jest nieco większa niż 0.3. Do porównań służy tolerancja albo `math.isclose`, a dla pieniędzy `decimal.Decimal`.",
+      "source_url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+      "video_hook": "0.1 + 0.2 nie równa się 0.3. W żadnym języku."
+    },
+    {
+      "external_id": "py-0016",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass P:\n    def __init__(self, x):\n        self.x = x\n\n    def __eq__(self, other):\n        return self.x == other.x\n\n\ntry:\n    {P(1)}\n    print(\"ok\")\nexcept TypeError:\n    print(\"unhashable\")\n```",
+      "options": [
+        "ok",
+        "RecursionError",
+        "unhashable",
+        "AttributeError"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Gdy klasa definiuje `__eq__` i nie definiuje `__hash__`, Python ustawia `__hash__` na `None`, więc instancje nie są haszowalne. Nie można ich wtedy wkładać do zbioru ani używać jako kluczy słownika.",
+      "source_url": "https://docs.python.org/3/reference/datamodel.html",
+      "video_hook": "Dodajesz jedną metodę i obiekt nagle nie nadaje się do zbioru."
+    },
+    {
+      "external_id": "py-0017",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co się stanie przy samej definicji tej klasy?\n\n```python\nfrom dataclasses import dataclass\n\n\n@dataclass\nclass C:\n    xs: list = []\n```",
+      "options": [
+        "Klasa działa, a lista jest wspólna dla wszystkich instancji",
+        "ValueError już przy definicji klasy",
+        "TypeError dopiero przy tworzeniu instancji",
+        "Klasa działa, a każda instancja dostaje własną listę"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`dataclass` odrzuca zmienne wartości domyślne (lista, słownik, zbiór) już przy tworzeniu klasy, żeby uniknąć współdzielenia. Poprawnie: `xs: list = field(default_factory=list)`.",
+      "source_url": "https://docs.python.org/3/library/dataclasses.html",
+      "video_hook": "Python sam blokuje błąd, który w zwykłej funkcji po cichu psuje dane."
+    },
+    {
+      "external_id": "py-0018",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\nx = 10\nsquares = [x for x in range(3)]\nprint(x)\n```",
+      "options": [
+        "2",
+        "0",
+        "NameError",
+        "10"
+      ],
+      "correct_index": 3,
+      "explanation_md": "W Pythonie 3 zmienna iteracyjna w comprehension ma własny zakres i nie wycieka na zewnątrz. Zewnętrzne `x` nadal wynosi 10.",
+      "source_url": "https://docs.python.org/3/tutorial/datastructures.html",
+      "video_hook": "Zmienna z pętli w liście, która nie psuje zmiennej obok."
+    },
+    {
+      "external_id": "py-0019",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Które wywołanie zgłosi `TypeError`?\n\n```python\ndef f(a, /, b, *, c):\n    return a, b, c\n```",
+      "options": [
+        "f(a=1, b=2, c=3)",
+        "f(1, 2, c=3)",
+        "f(1, b=2, c=3)",
+        "f(1, c=3, b=2)"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Znak `/` oznacza, że `a` można podać tylko pozycyjnie, więc `a=1` jest błędem. Znak `*` wymusza, by `c` było nazwane, a `b` może być pozycyjne lub nazwane.",
+      "source_url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "video_hook": "Dwa znaki w sygnaturze funkcji, które zmieniają sposób jej wywołania."
+    },
+    {
+      "external_id": "py-0020",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ntry:\n    x = 1\nexcept Exception:\n    print(\"except\", end=\"|\")\nelse:\n    print(\"else\", end=\"|\")\nfinally:\n    print(\"finally\", end=\"|\")\n```",
+      "options": [
+        "finally|else|",
+        "except|finally|",
+        "else|finally|",
+        "else|"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Blok `else` wykonuje się tylko wtedy, gdy w `try` nie było wyjątku, a `finally` zawsze na końcu. Kolejność to `try`, `else`, `finally`.",
+      "source_url": "https://docs.python.org/3/tutorial/errors.html",
+      "video_hook": "try, except, else, finally. W jakiej kolejności?"
+    },
+    {
+      "external_id": "py-0021",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nimport asyncio\n\n\nasync def work(n):\n    await asyncio.sleep(0.1 * (3 - n))\n    return n\n\n\nasync def main():\n    print(await asyncio.gather(work(1), work(2), work(3)))\n\n\nasyncio.run(main())\n```",
+      "options": [
+        "[3, 2, 1]",
+        "[1, 2, 3]",
+        "[2, 1, 3]",
+        "[1, 3, 2]"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Zadania kończą się w kolejności 3, 2, 1, ale `asyncio.gather` zwraca wyniki w kolejności przekazanych argumentów. Kolejność zakończenia daje dopiero `asyncio.as_completed`.",
+      "source_url": "https://docs.python.org/3/library/asyncio-task.html",
+      "video_hook": "Trzy zadania kończą się odwrotnie, a wynik wraca w dobrej kolejności."
+    },
+    {
+      "external_id": "py-0022",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co zrobi ten kod?\n\n```python\nfrom functools import lru_cache\n\n\n@lru_cache\ndef total(xs):\n    return sum(xs)\n\n\ntotal([1, 2, 3])\n```",
+      "options": [
+        "6, a wynik trafia do cache po id listy",
+        "6, ale cache pomija listy w argumentach",
+        "ValueError: mutable argument",
+        "TypeError: unhashable type: 'list'"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Argumenty funkcji z `lru_cache` są kluczem słownika, więc muszą być haszowalne. Lista nie jest, dlatego pojawia się `TypeError`. Rozwiązanie: przekazać krotkę.",
+      "source_url": "https://docs.python.org/3/library/functools.html",
+      "video_hook": "Cache, który wywala funkcję, zanim ta cokolwiek policzy."
+    },
+    {
+      "external_id": "py-0023",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dwa zadania uruchomione przez `asyncio.gather` wywołują wewnątrz `async def` funkcję `time.sleep(1)`. Ile mniej więcej potrwa całość?",
+      "options": [
+        "Około 2 sekund, bo `time.sleep` blokuje pętlę zdarzeń",
+        "Około 1 sekundy, bo zadania działają współbieżnie",
+        "Około 1 sekundy, bo `await` jest dodawany automatycznie",
+        "Prawie od razu, bo `async` uruchamia zadania w tle"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`time.sleep` jest blokujące i nie oddaje sterowania pętli, więc zadania wykonują się jedno po drugim. Współbieżność daje dopiero `await asyncio.sleep(...)`.",
+      "source_url": "https://docs.python.org/3/library/asyncio-dev.html",
+      "video_hook": "async w nazwie funkcji nie znaczy, że nic nie blokuje."
+    },
+    {
+      "external_id": "py-0024",
+      "difficulty": 3,
+      "time_limit_s": 45,
+      "body_md": "Dlaczego w standardowym CPython (z GIL) wątki zwykle nie przyspieszają obliczeń zależnych od CPU?",
+      "options": [
+        "Wątki Pythona są emulowane w jednym wątku systemowym",
+        "Python ogranicza liczbę wątków do liczby rdzeni",
+        "W danej chwili tylko jeden wątek wykonuje bytecode Pythona",
+        "Wątki Pythona nie mogą współdzielić pamięci"
+      ],
+      "correct_index": 2,
+      "explanation_md": "GIL pozwala jednemu wątkowi naraz wykonywać bytecode, więc zadania CPU-bound nie skalują się na wątkach. Przy operacjach I/O wątek zwalnia GIL, więc wątki nadal pomagają. Dla CPU służy `multiprocessing`.",
+      "source_url": "https://docs.python.org/3/glossary.html",
+      "video_hook": "Osiem wątków, a program działa tak samo wolno. Wiesz, co go blokuje?"
+    },
+    {
+      "external_id": "py-0025",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass Ctx:\n    def __enter__(self):\n        print(\"in\", end=\" \")\n        return self\n\n    def __exit__(self, *args):\n        print(\"out\", end=\" \")\n        return False\n\n\nwith Ctx():\n    print(\"body\", end=\" \")\n```",
+      "options": [
+        "body in out",
+        "in body out",
+        "in out body",
+        "in body"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`with` wywołuje `__enter__` przed blokiem i `__exit__` po nim, także gdy w bloku wystąpi wyjątek. Dlatego tak działają pliki, blokady i transakcje.",
+      "source_url": "https://docs.python.org/3/reference/datamodel.html",
+      "video_hook": "Dwie metody, które sprzątają za ciebie, nawet gdy kod się wywali."
+    },
+    {
+      "external_id": "py-0026",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Co się stanie po wykonaniu tego kodu?\n\n```python\nclass P:\n    __slots__ = (\"x\",)\n\n\nP().y = 1\n```",
+      "options": [
+        "Atrybut zostanie ustawiony jak zwykle",
+        "TypeError",
+        "Atrybut trafi do słownika klasy",
+        "AttributeError"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`__slots__` zastępuje słownik instancji stałą listą atrybutów, więc nie można dodawać innych. To oszczędza pamięć przy wielu małych obiektach.",
+      "source_url": "https://docs.python.org/3/reference/datamodel.html",
+      "video_hook": "Jedna linijka w klasie i nie możesz już dopisać nowego atrybutu."
+    },
+    {
+      "external_id": "py-0027",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Co wypisze ten kod?\n\n```python\nparts = [\"a\", \"b\", \"c\"]\nprint(\"-\".join(parts), \"\".join(reversed(parts)))\n```",
+      "options": [
+        "a-b-c cba",
+        "a-b-c abc",
+        "c-b-a cba",
+        "a-b-c- cba"
+      ],
+      "correct_index": 0,
+      "explanation_md": "`str.join` skleja elementy listy, wstawiając napis przed nawiasem między nimi. `reversed` zwraca iterator od końca, więc `\"\".join(reversed(parts))` daje `cba`.",
+      "source_url": "https://docs.python.org/3/library/stdtypes.html",
+      "video_hook": "Szybszy i czytelniejszy sposób sklejania napisów niż plus w pętli."
+    },
+    {
+      "external_id": "py-0028",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint(bool([]), bool([0]), bool(\"\"), bool(\" \"))\n```",
+      "options": [
+        "False False False True",
+        "True True False True",
+        "False True False True",
+        "False True True True"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Puste kolekcje i puste napisy są fałszywe, a niepuste prawdziwe, niezależnie od zawartości. `[0]` jest niepusta, a `\" \"` ma jeden znak.",
+      "source_url": "https://docs.python.org/3/library/stdtypes.html",
+      "video_hook": "Pusta lista to False, a lista z zerem to True."
+    },
+    {
+      "external_id": "py-0029",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nimport time\n\n\ndef stamp(t=time.time()):\n    return t\n\n\na = stamp()\ntime.sleep(0.01)\nb = stamp()\nprint(a == b)\n```",
+      "options": [
+        "False",
+        "True",
+        "TypeError",
+        "Zależy od rozdzielczości zegara systemu"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Wartość domyślna jest obliczana raz, przy definicji funkcji, a nie przy każdym wywołaniu. Oba wywołania zwracają ten sam stary czas. Aktualny czas wymaga `t=None` i obliczenia w środku.",
+      "source_url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "video_hook": "Znacznik czasu, który nigdy się nie zmienia."
+    },
+    {
+      "external_id": "py-0030",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint(list(zip(\"abc\", range(2))))\n```",
+      "options": [
+        "[('a', 0), ('b', 1), ('c', None)]",
+        "[('a', 0), ('b', 1), ('c', 2)]",
+        "ValueError",
+        "[('a', 0), ('b', 1)]"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`zip` kończy się, gdy skończy się najkrótszy argument, i po cichu pomija resztę. Błąd przy różnych długościach da dopiero `zip(..., strict=True)`, a uzupełnianie `itertools.zip_longest`.",
+      "source_url": "https://docs.python.org/3/library/functions.html",
+      "video_hook": "zip po cichu gubi dane. Wiesz, kiedy?"
+    },
+    {
+      "external_id": "py-0031",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co robią adnotacje typów (np. `def f(x: int)`) w czasie wykonania programu?",
+      "options": [
+        "Interpreter ich nie egzekwuje; sprawdzają je zewnętrzne narzędzia, np. mypy",
+        "Interpreter zgłasza TypeError przy niezgodnym typie argumentu",
+        "Interpreter kompiluje funkcję do szybszego kodu dla tych typów",
+        "Interpreter rzutuje argumenty na wskazany typ"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Sam interpreter traktuje adnotacje jak metadane i ich nie sprawdza. Walidują je narzędzia statyczne (mypy, pyright), a biblioteki takie jak Pydantic czy FastAPI czytają je i same walidują dane.",
+      "source_url": "https://docs.python.org/3/library/typing.html",
+      "video_hook": "Podajesz zły typ, a Python się nie skarży. Dlaczego?"
+    },
+    {
+      "external_id": "py-0032",
+      "difficulty": 2,
+      "time_limit_s": 30,
+      "body_md": "Jaki kod HTTP zwróci FastAPI, gdy ciało żądania nie pasuje do modelu Pydantic?",
+      "options": [
+        "400",
+        "500",
+        "422",
+        "415"
+      ],
+      "correct_index": 2,
+      "explanation_md": "FastAPI waliduje dane przez Pydantic i przy błędzie zwraca 422 ze szczegółami, które pole jest nieprawidłowe. Własny kod w funkcji endpointu w ogóle się wtedy nie wykonuje.",
+      "source_url": "https://fastapi.tiangolo.com/tutorial/body/",
+      "video_hook": "Walidacja danych w API bez ani jednego if."
+    },
+    {
+      "external_id": "py-0033",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co oznacza `@pytest.fixture(scope=\"session\")`?",
+      "options": [
+        "Fixture jest tworzona od nowa dla każdego testu",
+        "Fixture jest tworzona raz na całą sesję testów i współdzielona",
+        "Fixture jest tworzona raz na każdy moduł testowy",
+        "Fixture jest tworzona tylko dla pierwszego testu i potem usuwana"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Domyślny zakres to `function` (nowa fixture dla każdego testu). Zakres `session` oszczędza czas przy drogich zasobach, np. połączeniu z bazą, ale wymaga uważania na współdzielony stan między testami.",
+      "source_url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+      "video_hook": "Test, który przechodzi sam, a nie przechodzi razem z innymi. Co je łączy?"
+    },
+    {
+      "external_id": "py-0034",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ndef gen():\n    x = yield 1\n    print(\"got\", x)\n    yield 2\n\n\ng = gen()\nprint(next(g))\nprint(g.send(\"hi\"))\n```",
+      "options": [
+        "1 | got None | 2",
+        "1 | 2",
+        "got hi | 1 | 2",
+        "1 | got hi | 2"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`yield` jest też wyrażeniem: `send(\"hi\")` wznawia generator i przekazuje `\"hi\"` jako wynik poprzedniego `yield`. Pierwsze `next` zatrzymuje się na `yield 1`, a `send` drukuje `got hi` i zwraca 2.",
+      "source_url": "https://docs.python.org/3/reference/expressions.html",
+      "video_hook": "Generator, który nie tylko oddaje wartości, ale też je przyjmuje."
+    },
+    {
+      "external_id": "py-0035",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ndef tag(t):\n    def deco(f):\n        def w():\n            return f\"<{t}>{f()}</{t}>\"\n\n        return w\n\n    return deco\n\n\n@tag(\"b\")\n@tag(\"i\")\ndef hi():\n    return \"x\"\n\n\nprint(hi())\n```",
+      "options": [
+        "<b><i>x</i></b>",
+        "<i><b>x</b></i>",
+        "<b>x</b>",
+        "<i>x</i>"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Dekoratory stosuje się od dołu do góry: najpierw `tag(\"i\")` opakowuje `hi`, potem `tag(\"b\")` opakowuje wynik. Zewnętrzny jest więc dekorator najwyżej.",
+      "source_url": "https://docs.python.org/3/reference/compound_stmts.html",
+      "video_hook": "Dwa dekoratory nad jedną funkcją. Który zadziała pierwszy?"
+    },
+    {
+      "external_id": "py-0036",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfrom collections import defaultdict\n\nd = defaultdict(list)\nd[\"a\"].append(1)\nprint(len(d), \"b\" in d, d[\"b\"], \"b\" in d)\n```",
+      "options": [
+        "1 False [] False",
+        "2 False [] True",
+        "1 False [] True",
+        "KeyError"
+      ],
+      "correct_index": 2,
+      "explanation_md": "`defaultdict` tworzy brakujący klucz dopiero przy odczycie `d[\"b\"]`, a samo `in` niczego nie tworzy. Po tym odczycie klucz `b` istnieje, więc ostatnie sprawdzenie daje `True`.",
+      "source_url": "https://docs.python.org/3/library/collections.html",
+      "video_hook": "Samo odczytanie klucza potrafi go dodać do słownika."
+    },
+    {
+      "external_id": "py-0037",
+      "difficulty": 2,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint({1, 2, 3} & {2, 3, 4}, {1, 2} | {2, 5}, {1, 2, 3} - {2})\n```",
+      "options": [
+        "{2, 3} {1, 5} {1, 3}",
+        "{2, 3} {1, 2, 5} {1, 3}",
+        "{1, 4} {1, 2, 5} {1, 3}",
+        "{2, 3} {1, 2, 5} {2}"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`&` to część wspólna, `|` suma, a `-` różnica zbiorów. Zbiory nie przechowują duplikatów, więc `2` w sumie występuje raz.",
+      "source_url": "https://docs.python.org/3/library/stdtypes.html",
+      "video_hook": "Zbiory w Pythonie robią to, co pamiętasz z matematyki."
+    },
+    {
+      "external_id": "py-0038",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass A:\n    def __init__(self):\n        self._x = 1\n\n    @property\n    def x(self):\n        return self._x\n\n\na = A()\ntry:\n    a.x = 2\nexcept AttributeError:\n    print(\"read-only\")\n```",
+      "options": [
+        "(nic nie zostanie wypisane)",
+        "2",
+        "TypeError",
+        "read-only"
+      ],
+      "correct_index": 3,
+      "explanation_md": "Property bez settera jest tylko do odczytu, a próba przypisania zgłasza `AttributeError`. Setter dodaje się przez `@x.setter`.",
+      "source_url": "https://docs.python.org/3/library/functions.html",
+      "video_hook": "Atrybut, który wygląda zwyczajnie, a nie da się go zmienić."
+    },
+    {
+      "external_id": "py-0039",
+      "difficulty": 5,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass Meta(type):\n    def __new__(m, name, bases, ns):\n        print(\"creating\", name)\n        return super().__new__(m, name, bases, ns)\n\n\nclass A(metaclass=Meta):\n    pass\n\n\nclass B(A):\n    pass\n\n\nprint(\"done\")\n```",
+      "options": [
+        "creating A | creating B | done",
+        "creating A | done",
+        "done | creating A | creating B",
+        "creating B | done"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Metaklasa jest dziedziczona, więc tworzenie podklasy `B` także wywołuje `Meta.__new__`. Wszystko dzieje się przy definicji klas, czyli przed `print(\"done\")`.",
+      "source_url": "https://docs.python.org/3/reference/datamodel.html",
+      "video_hook": "Kod, który wykonuje się przy samej definicji klasy, bez tworzenia obiektu."
+    },
+    {
+      "external_id": "py-0040",
+      "difficulty": 4,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nx = [1, 2, 3]\ny = x\nx += [4]\nz = x\nx = x + [5]\nprint(y, z, x)\n```",
+      "options": [
+        "[1, 2, 3] [1, 2, 3, 4] [1, 2, 3, 4, 5]",
+        "[1, 2, 3] [1, 2, 3] [1, 2, 3, 4, 5]",
+        "[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3, 4, 5]",
+        "[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3, 4]"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Dla list `+=` zmienia listę w miejscu, więc `y` i `z` wskazują tę samą, rozszerzoną listę. `x + [5]` tworzy nowy obiekt i tylko `x` zaczyna na niego wskazywać.",
+      "source_url": "https://docs.python.org/3/reference/simple_stmts.html",
+      "video_hook": "x += y i x = x + y wyglądają tak samo, a robią co innego."
+    },
+    {
+      "external_id": "py-0041",
+      "difficulty": 4,
+      "time_limit_s": 45,
+      "body_md": "Co wypisze ten kod?\n\n```python\nprint(-7 // 2, -7 % 2, divmod(7, -2))\n```",
+      "options": [
+        "-3 1 (-3, -1)",
+        "-4 1 (-4, -1)",
+        "-4 -1 (-3, 1)",
+        "-3 -1 (-4, -1)"
+      ],
+      "correct_index": 1,
+      "explanation_md": "Dzielenie całkowite `//` zaokrągla w dół (do minus nieskończoności), a reszta ma znak dzielnika. Stąd `-7 // 2` to `-4`, a `-7 % 2` to `1`. W SQL i w C wynik byłby obcięty w stronę zera.",
+      "source_url": "https://docs.python.org/3/reference/expressions.html",
+      "video_hook": "Minus siedem podzielić przez dwa to nie minus trzy."
+    },
+    {
+      "external_id": "py-0042",
+      "difficulty": 2,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\ndef f(*args, **kwargs):\n    return len(args), sorted(kwargs)\n\n\nprint(f(1, 2, a=3, b=4))\n```",
+      "options": [
+        "(4, ['a', 'b'])",
+        "(2, [3, 4])",
+        "(2, ('a', 'b'))",
+        "(2, ['a', 'b'])"
+      ],
+      "correct_index": 3,
+      "explanation_md": "`*args` zbiera argumenty pozycyjne w krotkę, a `**kwargs` nazwane w słownik. `sorted` na słowniku sortuje jego klucze i zwraca listę.",
+      "source_url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "video_hook": "Dwie gwiazdki i jedna gwiazdka w sygnaturze funkcji."
+    },
+    {
+      "external_id": "py-0043",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nfor i in range(3):\n    if i == 5:\n        break\nelse:\n    print(\"no break\")\nprint(i)\n```",
+      "options": [
+        "no break | 2",
+        "2",
+        "no break | 3",
+        "no break"
+      ],
+      "correct_index": 0,
+      "explanation_md": "Blok `else` przy pętli wykonuje się, gdy pętla zakończyła się bez `break`. Zmienna `i` zachowuje ostatnią wartość, czyli 2.",
+      "source_url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "video_hook": "else przy pętli for. Kiedy się wykonuje?"
+    },
+    {
+      "external_id": "py-0044",
+      "difficulty": 1,
+      "time_limit_s": 30,
+      "body_md": "Do czego służy polecenie `python -m venv .venv`?",
+      "options": [
+        "Instaluje wszystkie zależności projektu globalnie",
+        "Tworzy kontener z systemem operacyjnym dla aplikacji",
+        "Tworzy izolowane środowisko wirtualne z własnymi pakietami dla projektu",
+        "Kompiluje projekt do jednego pliku wykonywalnego"
+      ],
+      "correct_index": 2,
+      "explanation_md": "Środowisko wirtualne ma własny interpreter i katalog pakietów, więc zależności różnych projektów nie kolidują ze sobą ani z systemowym Pythonem. Nie jest to kontener ani wirtualna maszyna.",
+      "source_url": "https://docs.python.org/3/tutorial/venv.html",
+      "video_hook": "Dwa projekty, dwie wersje tej samej biblioteki. Jak je pogodzić?"
+    },
+    {
+      "external_id": "py-0045",
+      "difficulty": 3,
+      "time_limit_s": 60,
+      "body_md": "Co wypisze ten kod?\n\n```python\nclass T:\n    def __str__(self):\n        return \"str\"\n\n    def __repr__(self):\n        return \"repr\"\n\n\nprint(T(), [T()])\n```",
+      "options": [
+        "str [str]",
+        "str [repr]",
+        "repr [repr]",
+        "repr [str]"
+      ],
+      "correct_index": 1,
+      "explanation_md": "`print` używa `__str__` dla samego obiektu, ale elementy kolekcji są wyświetlane przez `__repr__`. Dlatego warto zawsze definiować `__repr__`.",
+      "source_url": "https://docs.python.org/3/reference/datamodel.html",
+      "video_hook": "Ten sam obiekt wypisuje się inaczej samodzielnie i w liście."
+    }
+  ]
+}
