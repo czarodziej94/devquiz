@@ -30,6 +30,7 @@ from app.models import (
     User,
 )
 from app.models.enums import GameMode, Lifeline, SessionStatus
+from app.services import leitner
 from app.services.game import ladder
 from app.services.game import options as opts
 from app.services.game.errors import (
@@ -257,6 +258,7 @@ class GameEngine:
             turn_row.chosen_index = canonical
             turn_row.is_correct = verdict.is_correct
             await self._session.flush()
+            await self._record_review(game, turn_row, now)
             await self._apply_outcome(game, rules.evaluate(await self._history(game.id)), now)
 
         assert turn_row.is_correct is not None
@@ -409,8 +411,16 @@ class GameEngine:
         pending.chosen_index = None
         pending.is_correct = False
         await self._session.flush()
+        await self._record_review(game, pending, now)
         await self._apply_outcome(game, rules.evaluate(await self._history(game.id)), now)
         return True
+
+    async def _record_review(self, game: GameSession, turn: GameAnswer, now: datetime) -> None:
+        """Feed the answer into the Leitner state. Anonymous players have no state to keep."""
+        if game.user_id is not None and turn.is_correct is not None:
+            await leitner.record_answer(
+                self._session, game.user_id, turn.question_id, turn.is_correct, now
+            )
 
     async def _apply_outcome(self, game: GameSession, outcome: Outcome, now: datetime) -> None:
         """Store status and score; on the transition to finished, credit permanent points.
