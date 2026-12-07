@@ -336,6 +336,45 @@ async def test_a_retired_question_keeps_the_history_of_finished_games_consistent
     assert all(is_correct for _, is_correct in stored) and len(stored) == 10
 
 
+async def test_a_retired_question_is_never_served_in_new_games(
+    api: AsyncClient, db_session: AsyncSession
+) -> None:
+    seeded = await seed_category(db_session, approved=12)
+    await admin(api, db_session)
+    retired_body = next(iter(seeded.by_body))
+    question = await db_session.scalar(
+        select(Question)
+        .join(QuestionTranslation)
+        .where(QuestionTranslation.body_md == retired_body)
+    )
+    assert question is not None
+    r = await api.post(f"/api/admin/questions/{question.id}/status", json={"status": "retired"})
+    assert r.status_code == 200
+
+    served: set[str] = set()
+    for _ in range(4):  # 11 candidates, 10 per game: unfiltered, the retired one would show up
+        game = (
+            await api.post(
+                "/api/games",
+                json={
+                    "mode": "learning",
+                    "track_slug": seeded.track_slug,
+                    "category_slug": seeded.category_slug,
+                },
+            )
+        ).json()
+        for _ in range(10):
+            q = (await api.get(f"/api/games/{game['id']}/question")).json()
+            served.add(q["body_md"])
+            await api.post(
+                f"/api/games/{game['id']}/answer",
+                json={"position": q["position"], "chosen_index": 0},
+            )
+
+    assert retired_body not in served
+    assert len(served) >= 10  # the games really were played (a game serves 10 distinct ones)
+
+
 # --- reports -----------------------------------------------------------------------------------
 
 
