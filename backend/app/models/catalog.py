@@ -1,6 +1,6 @@
 import uuid
 
-from sqlalchemy import Boolean, ForeignKey, String, UniqueConstraint, false
+from sqlalchemy import Boolean, ForeignKey, Integer, String, UniqueConstraint, false
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -29,6 +29,9 @@ class Category(IdMixin, Base):
     is_locked_by_default: Mapped[bool] = mapped_column(
         Boolean, server_default=false(), default=False
     )
+
+    # Permanent points needed to unlock a locked category; NULL = cannot be unlocked with points.
+    unlock_points: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     track: Mapped[Track] = relationship(back_populates="categories")
 

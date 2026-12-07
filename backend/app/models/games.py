@@ -22,7 +22,7 @@ from app.models.enums import SessionStatus
 class GameSession(IdMixin, Base):
     __tablename__ = "game_sessions"
     __table_args__ = (
-        CheckConstraint("mode IN ('learning', 'ladder')", name="mode_valid"),
+        CheckConstraint("mode IN ('learning', 'ladder', 'review')", name="mode_valid"),
         CheckConstraint("status IN ('active', 'finished', 'abandoned')", name="status_valid"),
         Index("ix_game_sessions_ranking", "mode", "finished_at", "score"),
         # Serves the all-time board: best finished game per player via DISTINCT ON (user_id), as
