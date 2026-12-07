@@ -280,6 +280,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/questions/{question_id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report Question */
+        post: operations["report_question_api_questions__question_id__report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -502,6 +519,11 @@ export interface components {
         QuestionOut: {
             /** Position */
             position: number;
+            /**
+             * Question Id
+             * Format: uuid
+             */
+            question_id: string;
             /** Total Questions */
             total_questions: number;
             /** Difficulty */
@@ -520,6 +542,31 @@ export interface components {
              */
             hidden_options: number[];
         };
+        /** ReportIn */
+        ReportIn: {
+            reason: components["schemas"]["ReportReason"];
+            /** Comment */
+            comment?: string | null;
+        };
+        /** ReportOut */
+        ReportOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            status: components["schemas"]["ReportStatus"];
+        };
+        /**
+         * ReportReason
+         * @enum {string}
+         */
+        ReportReason: "wrong_answer" | "unclear" | "outdated" | "typo" | "other";
+        /**
+         * ReportStatus
+         * @enum {string}
+         */
+        ReportStatus: "open" | "resolved" | "dismissed";
         /** ReviewCategoryOut */
         ReviewCategoryOut: {
             /** Category Slug */
@@ -1039,6 +1086,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MeReviewsOut"];
+                };
+            };
+        };
+    };
+    report_question_api_questions__question_id__report_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

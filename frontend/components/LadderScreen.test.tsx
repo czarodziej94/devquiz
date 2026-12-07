@@ -26,6 +26,7 @@ const fail = (status: number, detail: string) => ({
 
 const question = (position: number, over: Partial<Question> = {}): Question => ({
   position,
+  question_id: `q${position}`,
   total_questions: 12,
   difficulty: 2,
   body_md: `Treść pytania ${position}`,
