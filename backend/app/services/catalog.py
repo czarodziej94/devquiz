@@ -56,7 +56,13 @@ async def list_categories(
                 playable=not locked and counts.get(c.id, 0) >= needed,
             )
         )
-    # Available categories first, then ones still waiting for questions, locked ones last. The
-    # sort is stable, so each group keeps the alphabetical order from the query.
-    result.sort(key=lambda c: (c.locked, not c.playable))
+
+    # Available categories first, then ones still waiting for questions, then locked ones, the
+    # nearest to unlock first (a category points cannot unlock goes last). The sort is stable,
+    # so categories that tie keep the alphabetical order from the query.
+    def order(c: CategoryOut) -> tuple[bool, bool, float]:
+        threshold = float("inf") if c.unlock_points is None else float(c.unlock_points)
+        return (c.locked, not c.playable, threshold if c.locked else 0.0)
+
+    result.sort(key=order)
     return result

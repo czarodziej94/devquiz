@@ -246,20 +246,55 @@ async def test_unlocked_categories_are_never_marked_locked(
     assert (cat["locked"], cat["unlock_points"], cat["playable"]) == (False, None, True)
 
 
-async def test_the_catalog_lists_available_categories_before_locked_ones(
+async def test_the_catalog_lists_available_before_locked_and_locked_by_threshold(
     api: AsyncClient, db_session: AsyncSession
 ) -> None:
-    # Names chosen so that alphabetical order would put the locked category first.
-    seeded = await seed_category(db_session)
-    seeded.category.name = "B open"
-    locked = await seed_category(db_session, locked=True)
-    locked.category.track_id = seeded.category.track_id
-    locked.category.name = "A locked"
-    thin = await seed_category(db_session, approved=2)
-    thin.category.track_id = seeded.category.track_id
-    thin.category.name = "A thin"
+    track = await seed_category(db_session)
+    track.category.name = "M open"
+
+    async def add(
+        name: str, *, locked: bool = False, points: int | None = None, approved: int = 12
+    ):  # noqa: ANN202
+        seeded = await seed_category(db_session, locked=locked, approved=approved)
+        seeded.category.track_id = track.category.track_id
+        seeded.category.name = name
+        seeded.category.unlock_points = points
+        return seeded
+
+    # Alphabetical order would be A.. B.. C.. D.. E.. M.. Z..; the expected order is different.
+    await add("Z thin", approved=2)  # open, but not enough questions yet
+    await add("A locked 5000", locked=True, points=5000)
+    await add("B locked 1000", locked=True, points=1000)
+    await add("C locked never", locked=True, points=None)
+    await add("D locked 3000", locked=True, points=3000)
     await db_session.flush()
 
-    r = await api.get(f"/api/tracks/{seeded.track_slug}/categories")
+    r = await api.get(f"/api/tracks/{track.track_slug}/categories")
 
-    assert [c["name"] for c in r.json()] == ["B open", "A thin", "A locked"]
+    assert [c["name"] for c in r.json()] == [
+        "M open",
+        "Z thin",
+        "B locked 1000",
+        "D locked 3000",
+        "A locked 5000",
+        "C locked never",
+    ]
+
+
+async def test_a_category_unlocked_by_points_moves_to_the_available_group(
+    api: AsyncClient, db_session: AsyncSession
+) -> None:
+    track = await seed_category(db_session)
+    track.category.name = "M open"
+    expert = await seed_category(db_session, locked=True)
+    expert.category.track_id = track.category.track_id
+    expert.category.name = "A expert"
+    expert.category.unlock_points = THRESHOLD
+    _, token = await player(db_session, points=THRESHOLD)
+    login_as(api, token)
+    await db_session.flush()
+
+    r = await api.get(f"/api/tracks/{track.track_slug}/categories")
+
+    # Both are available now, so they fall back to alphabetical order.
+    assert [c["name"] for c in r.json()] == ["A expert", "M open"]
