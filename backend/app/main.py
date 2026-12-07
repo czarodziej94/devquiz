@@ -9,6 +9,7 @@ from app.api_errors import register_error_handlers
 from app.config import get_settings
 from app.db import get_engine
 from app.origin import OriginCheckMiddleware
+from app.routers.admin import router as admin_router
 from app.routers.auth import router as auth_router
 from app.routers.catalog import router as catalog_router
 from app.routers.games import router as games_router
@@ -33,6 +34,7 @@ app.include_router(leaderboard_router)
 app.include_router(auth_router)
 app.include_router(me_router)
 app.include_router(questions_router)
+app.include_router(admin_router)
 register_error_handlers(app)
 _settings = get_settings()
 setup_admin(app, get_engine(), _settings)
