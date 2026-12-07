@@ -104,6 +104,35 @@ export function LadderScreen({ gameId }: { gameId: string }) {
     void load();
   }, [load]);
 
+  // A phone may suspend the page (screen lock, another app) and freeze our timers, so the bar
+  // could show time the server has already stopped counting. When the page comes back, ask the
+  // server again: `seconds_left` is its answer, and a game that expired meanwhile ends here.
+  const onQuestion = phase.kind === "question";
+  useEffect(() => {
+    if (!onQuestion) return;
+    async function resync() {
+      const { data, error } = await browserApi.GET("/api/games/{game_id}/question", {
+        params: { path: { game_id: gameId } },
+      });
+      if (data) {
+        startCountdown(data.seconds_left);
+        setPhase((prev) =>
+          prev.kind === "question" && prev.question.position === data.position
+            ? { ...prev, question: data }
+            : prev,
+        );
+      } else if (errorCode(error) === "GameFinished") {
+        const settled = await fetchState();
+        if (settled.data) setPhase({ kind: "finished", state: settled.data });
+      }
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === "visible") void resync();
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [onQuestion, gameId, fetchState, startCountdown]);
+
   // Time is up (the bar hit 0): lock the screen and let the server say how it ended.
   const waitingForServer =
     phase.kind === "question" && countdown.remaining !== null && countdown.remaining <= 0;

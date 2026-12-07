@@ -309,3 +309,41 @@ describe("LadderScreen: submitting after 50/50", () => {
     expect(screen.getByRole("button", { name: "Sprawdź" })).toBeEnabled();
   });
 });
+
+describe("LadderScreen: coming back to the page (phones)", () => {
+  const comeBack = () => act(async () => void document.dispatchEvent(new Event("visibilitychange")));
+
+  it("re-syncs the countdown with the server when the page becomes visible again", async () => {
+    await open(question(1, { seconds_left: 20 }));
+    expect(screen.getByRole("timer")).toHaveTextContent("20 s");
+
+    // The phone slept: our timer froze, but the server kept counting.
+    api.GET.mockResolvedValueOnce(ok(question(1, { seconds_left: 6 })));
+    await comeBack();
+
+    expect(await screen.findByText("6 s")).toBeInTheDocument();
+  });
+
+  it("shows the result when the question expired while the page was asleep", async () => {
+    await open(question(1, { seconds_left: 20 }));
+
+    api.GET.mockResolvedValueOnce(fail(409, "GameFinished")).mockResolvedValueOnce(
+      ok(state(3, "finished", [], 0)),
+    );
+    await comeBack();
+
+    expect(await screen.findByText("Koniec gry")).toBeInTheDocument();
+  });
+
+  it("keeps the selection while re-syncing", async () => {
+    const user = setup();
+    await open(question(1, { seconds_left: 20 }));
+    await user.click(screen.getByLabelText("Opcja C"));
+
+    api.GET.mockResolvedValueOnce(ok(question(1, { seconds_left: 15 })));
+    await comeBack();
+
+    expect(await screen.findByText("15 s")).toBeInTheDocument();
+    expect(screen.getByLabelText("Opcja C")).toBeChecked();
+  });
+});
