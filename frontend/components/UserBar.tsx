@@ -15,6 +15,7 @@ export async function UserBar() {
   }
   return (
     <nav className={styles.bar}>
+      {user.is_admin && <Link href="/admin">Panel</Link>}
       {user.display_name ? (
         <Link href="/profile">{user.display_name}</Link>
       ) : (

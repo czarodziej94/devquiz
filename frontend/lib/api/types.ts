@@ -13,3 +13,12 @@ export type MeStats = components["schemas"]["MeStatsOut"];
 export type Lifeline = components["schemas"]["Lifeline"];
 export type LeaderboardPage = components["schemas"]["LeaderboardOut"];
 export type LeaderboardEntry = components["schemas"]["LeaderboardEntryOut"];
+
+// Admin API (only served to accounts with is_admin).
+export type QuestionStatus = components["schemas"]["QuestionStatus"];
+export type AdminQuestionList = components["schemas"]["QuestionList"];
+export type AdminQuestionItem = components["schemas"]["QuestionListItem"];
+export type AdminQuestionDetail = components["schemas"]["QuestionDetail"];
+export type AdminTranslation = components["schemas"]["TranslationOut"];
+export type AdminReportItem = components["schemas"]["ReportItem"];
+export type AdminCategory = components["schemas"]["AdminCategory"];

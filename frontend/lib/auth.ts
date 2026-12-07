@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { serverApi } from "@/lib/api/server";
 import type { Me } from "@/lib/api/types";
@@ -39,5 +39,16 @@ export async function sessionHeaders(): Promise<{ cookie: string } | null> {
 export async function requireUser(): Promise<Me> {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
+  return user;
+}
+
+/**
+ * Page guard for the admin panel: logged out goes to /login, a regular user gets a 404 (the
+ * panel is not advertised). Like `requireUser`, only a convenience: every /api/admin route
+ * answers 401/403 on its own, so skipping this guard exposes nothing.
+ */
+export async function requireAdmin(): Promise<Me> {
+  const user = await requireUser();
+  if (!user.is_admin) notFound();
   return user;
 }

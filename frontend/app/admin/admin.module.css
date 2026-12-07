@@ -1,0 +1,28 @@
+.nav { display: flex; gap: 1rem; margin: 0.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #8884; }
+.wide { max-width: 72rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; margin: 1rem 0; }
+.filters label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; }
+.filters input, .filters select, .field input, .field select, .field textarea { font: inherit; padding: 0.35rem 0.5rem; border-radius: 6px; border: 1px solid #8886; background: transparent; color: inherit; }
+.check { flex-direction: row !important; align-items: center; gap: 0.4rem !important; }
+.table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.95rem; }
+.table th, .table td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #8884; vertical-align: top; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.preview { max-width: 28rem; }
+.badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8rem; border: 1px solid #8886; }
+.approved { background: #1a7f3722; border-color: #1a7f37; }
+.retired { background: #cf222e22; border-color: #cf222e; }
+.draft { background: #8881; }
+.actions { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+.primary { padding: 0.35rem 0.8rem; border-radius: 6px; border: 0; background: #2563eb; color: #fff; font: inherit; cursor: pointer; }
+.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.secondary { padding: 0.35rem 0.8rem; border-radius: 6px; border: 1px solid #8886; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+.error { color: #cf222e; }
+.paging { display: flex; gap: 1rem; }
+.pending { opacity: 0.6; }
+.form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 44rem; margin: 1rem 0 2rem; }
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+.field textarea { min-height: 6rem; font-family: var(--font-geist-mono), monospace; resize: vertical; }
+.optionRow { display: flex; gap: 0.5rem; align-items: center; }
+.optionRow input[type="text"] { flex: 1; }
+.hint { font-size: 0.85rem; opacity: 0.7; }
