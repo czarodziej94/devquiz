@@ -13,6 +13,7 @@ class MeOut(BaseModel):
     email: str
     display_name: str | None
     is_admin: bool
+    permanent_points: int
 
 
 class MePatch(BaseModel):

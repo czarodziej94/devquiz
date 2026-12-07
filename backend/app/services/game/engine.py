@@ -30,7 +30,7 @@ from app.models import (
     User,
 )
 from app.models.enums import GameMode, Lifeline, SessionStatus
-from app.services import leitner
+from app.services import entitlements, leitner
 from app.services.game import ladder
 from app.services.game import options as opts
 from app.services.game.errors import (
@@ -158,8 +158,9 @@ class GameEngine:
             )
             if category is None:
                 raise CategoryNotFound(f"{track_slug}/{category_slug}")
+            await entitlements.require_category_access(self._session, owner.user_id, category)
             category_id = category.id
-        await rules.validate_start(self._pool, category_id)
+        await rules.validate_start(self._pool.for_user(owner.user_id), category_id)
 
         game = GameSession(
             mode=mode,
@@ -188,7 +189,9 @@ class GameEngine:
         """Review the questions that are due for this user (needs an account: state is per user)."""
         if owner.user_id is None:
             raise LoginRequired()
-        size = await ReviewRules.plan_size(self._pool, owner.user_id, self._clock())
+        size = await ReviewRules.plan_size(
+            self._pool.for_user(owner.user_id), owner.user_id, self._clock()
+        )
         if size == 0:
             raise NothingToReview()
         game = GameSession(
@@ -244,7 +247,7 @@ class GameEngine:
                     category_id=game.category_id,
                     used_ids=self._used_ids(game, answers),
                     user_id=game.user_id,
-                    pool=self._pool,
+                    pool=self._pool.for_user(game.user_id),
                     now=now,
                 )
             )
@@ -363,7 +366,7 @@ class GameEngine:
                     # Includes the pending question itself, so it cannot come back.
                     used_ids=self._used_ids(game, answers),
                     user_id=game.user_id,
-                    pool=self._pool,
+                    pool=self._pool.for_user(game.user_id),
                     now=now,
                 )
             )
@@ -473,6 +476,7 @@ class GameEngine:
                 .where(User.id == game.user_id)
                 .values(permanent_points=User.permanent_points + outcome.score)
             )
+            await entitlements.sync_points_entitlements(self._session, game.user_id)
         await self._session.flush()
 
     async def _served(

@@ -1,9 +1,12 @@
+from uuid import UUID
+
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Category, Question, QuestionTranslation, Track
 from app.models.enums import QuestionStatus
 from app.schemas.catalog import CategoryOut, TrackOut
+from app.services import entitlements
 from app.services.game.engine import DEFAULT_LOCALE
 from app.services.game.errors import CategoryNotFound
 from app.services.game.learning import LearningRules
@@ -14,7 +17,9 @@ async def list_tracks(session: AsyncSession) -> list[TrackOut]:
     return [TrackOut(slug=t.slug, name=t.name) for t in tracks]
 
 
-async def list_categories(session: AsyncSession, track_slug: str) -> list[CategoryOut]:
+async def list_categories(
+    session: AsyncSession, track_slug: str, user_id: UUID | None = None
+) -> list[CategoryOut]:
     track = await session.scalar(select(Track).where(Track.slug == track_slug))
     if track is None:
         raise CategoryNotFound(track_slug)
@@ -32,13 +37,23 @@ async def list_categories(session: AsyncSession, track_slug: str) -> list[Catego
     categories = await session.scalars(
         select(Category).where(Category.track_id == track.id).order_by(Category.name)
     )
+    if user_id is not None:
+        # Idempotent; makes a threshold lowered by an admin visible without waiting for a game.
+        await entitlements.sync_points_entitlements(session, user_id)
+        await session.commit()
+    owned = set(await session.scalars(entitlements.owned_category_ids(user_id)))
     needed = LearningRules.total_questions
-    return [
-        CategoryOut(
-            slug=c.slug,
-            name=c.name,
-            question_count=counts.get(c.id, 0),
-            playable=not c.is_locked_by_default and counts.get(c.id, 0) >= needed,
+    result = []
+    for c in categories:
+        locked = c.is_locked_by_default and c.id not in owned
+        result.append(
+            CategoryOut(
+                slug=c.slug,
+                name=c.name,
+                question_count=counts.get(c.id, 0),
+                locked=locked,
+                unlock_points=c.unlock_points if c.is_locked_by_default else None,
+                playable=not locked and counts.get(c.id, 0) >= needed,
+            )
         )
-        for c in categories
-    ]
+    return result

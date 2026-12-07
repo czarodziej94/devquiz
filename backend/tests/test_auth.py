@@ -126,6 +126,7 @@ async def test_me_returns_the_callers_own_profile(
         "email": user.email,
         "display_name": "Ala",
         "is_admin": False,
+        "permanent_points": 0,
     }
 
 

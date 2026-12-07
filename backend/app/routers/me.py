@@ -15,7 +15,11 @@ Db = Annotated[AsyncSession, Depends(get_session)]
 
 def me_out(user) -> MeOut:  # noqa: ANN001
     return MeOut(
-        id=user.id, email=user.email, display_name=user.display_name, is_admin=user.is_admin
+        id=user.id,
+        email=user.email,
+        display_name=user.display_name,
+        is_admin=user.is_admin,
+        permanent_points=user.permanent_points,
     )
 
 

@@ -1,10 +1,11 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import (
+    Category,
     GameAnswer,
     GameSession,
     Question,
@@ -12,14 +13,20 @@ from app.models import (
     UserQuestionState,
 )
 from app.models.enums import QuestionStatus
+from app.services.entitlements import owned_category_ids
 
 
 class QuestionPool:
     """The only door through which rules read questions. Serves ``approved`` questions only."""
 
-    def __init__(self, session: AsyncSession, locale: str) -> None:
+    def __init__(self, session: AsyncSession, locale: str, user_id: UUID | None = None) -> None:
         self._session = session
         self._locale = locale
+        self._user_id = user_id
+
+    def for_user(self, user_id: UUID | None) -> "QuestionPool":
+        """A pool that serves only what this user may play. Rules always get a user-bound pool."""
+        return QuestionPool(self._session, self._locale, user_id)
 
     def _base(self, category_id: UUID | None):  # noqa: ANN202
         stmt = (
@@ -31,8 +38,16 @@ class QuestionPool:
             )
         )
         if category_id is not None:
-            stmt = stmt.where(Question.category_id == category_id)
-        return stmt
+            # Access to one explicit category is checked when the game starts.
+            return stmt.where(Question.category_id == category_id)
+        # Mixed games draw from every category the player may enter: locked ones only with an
+        # entitlement (anonymous players have none).
+        return stmt.join(Category, Category.id == Question.category_id).where(
+            or_(
+                Category.is_locked_by_default.is_(False),
+                Category.id.in_(owned_category_ids(self._user_id)),
+            )
+        )
 
     async def count(self, category_id: UUID | None) -> int:
         stmt = select(func.count()).select_from(self._base(category_id).subquery())

@@ -57,3 +57,11 @@ class LifelineAlreadyUsed(GameError):
 
 class NothingToReview(GameError):
     """A review game was requested but no question is due."""
+
+
+class CategoryLocked(GameError):
+    """The category is locked and the player has no entitlement for it."""
+
+    def __init__(self, unlock_points: int | None) -> None:
+        super().__init__("category is locked")
+        self.extra = {"unlock_points": unlock_points}
