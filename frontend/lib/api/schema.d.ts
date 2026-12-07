@@ -313,6 +313,10 @@ export interface components {
             name: string;
             /** Question Count */
             question_count: number;
+            /** Locked */
+            locked: boolean;
+            /** Unlock Points */
+            unlock_points: number | null;
             /** Playable */
             playable: boolean;
         };
@@ -465,6 +469,8 @@ export interface components {
             display_name: string | null;
             /** Is Admin */
             is_admin: boolean;
+            /** Permanent Points */
+            permanent_points: number;
         };
         /** MePatch */
         MePatch: {

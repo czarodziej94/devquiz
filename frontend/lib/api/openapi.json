@@ -749,6 +749,21 @@
             "type": "integer",
             "title": "Question Count"
           },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked"
+          },
+          "unlock_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unlock Points"
+          },
           "playable": {
             "type": "boolean",
             "title": "Playable"
@@ -759,6 +774,8 @@
           "slug",
           "name",
           "question_count",
+          "locked",
+          "unlock_points",
           "playable"
         ],
         "title": "CategoryOut"
@@ -1134,6 +1151,10 @@
           "is_admin": {
             "type": "boolean",
             "title": "Is Admin"
+          },
+          "permanent_points": {
+            "type": "integer",
+            "title": "Permanent Points"
           }
         },
         "type": "object",
@@ -1141,7 +1162,8 @@
           "id",
           "email",
           "display_name",
-          "is_admin"
+          "is_admin",
+          "permanent_points"
         ],
         "title": "MeOut",
         "description": "The caller's own profile. The only place the e-mail is returned (to its owner)."
