@@ -56,4 +56,7 @@ async def list_categories(
                 playable=not locked and counts.get(c.id, 0) >= needed,
             )
         )
+    # Available categories first, then ones still waiting for questions, locked ones last. The
+    # sort is stable, so each group keeps the alphabetical order from the query.
+    result.sort(key=lambda c: (c.locked, not c.playable))
     return result

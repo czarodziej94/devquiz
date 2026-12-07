@@ -95,13 +95,15 @@ async def test_reaching_the_threshold_grants_access_and_records_the_source(
 
     assert (await start(api, seeded, "learning")).status_code == 201
 
-    row = await db_session.scalar(select(Entitlement).where(Entitlement.user_id == user.id))
-    assert row is not None
-    assert (row.resource_type, row.resource_id, row.source) == (
-        "category",
-        seeded.category.id,
-        "points",
+    # Other locked categories in the database may also be reached by these points, so look at
+    # this category's entitlement specifically.
+    row = await db_session.scalar(
+        select(Entitlement).where(
+            Entitlement.user_id == user.id, Entitlement.resource_id == seeded.category.id
+        )
     )
+    assert row is not None
+    assert (row.resource_type, row.source) == ("category", "points")
 
 
 async def test_an_entitlement_from_another_source_opens_the_category_too(
@@ -242,3 +244,22 @@ async def test_unlocked_categories_are_never_marked_locked(
     seeded = await seed_category(db_session)
     cat = (await categories(api, seeded))[seeded.category_slug]
     assert (cat["locked"], cat["unlock_points"], cat["playable"]) == (False, None, True)
+
+
+async def test_the_catalog_lists_available_categories_before_locked_ones(
+    api: AsyncClient, db_session: AsyncSession
+) -> None:
+    # Names chosen so that alphabetical order would put the locked category first.
+    seeded = await seed_category(db_session)
+    seeded.category.name = "B open"
+    locked = await seed_category(db_session, locked=True)
+    locked.category.track_id = seeded.category.track_id
+    locked.category.name = "A locked"
+    thin = await seed_category(db_session, approved=2)
+    thin.category.track_id = seeded.category.track_id
+    thin.category.name = "A thin"
+    await db_session.flush()
+
+    r = await api.get(f"/api/tracks/{seeded.track_slug}/categories")
+
+    assert [c["name"] for c in r.json()] == ["B open", "A thin", "A locked"]
