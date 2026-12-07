@@ -54,8 +54,9 @@ Struktura repo: `backend/`, `frontend/`, `content/` (pytania w JSON), `scripts/`
 
 ### Odblokowania
 - Podstawowe kategorie są otwarte dla wszystkich.
-- Za punkty trwałe: poziom „expert” w kategorii, moduły specjalne, w przyszłości nowe ścieżki językowe.
+- Za punkty trwałe: poziom „expert” w kategorii, moduły specjalne, w przyszłości nowe ścieżki językowe. Poziom „expert” i moduły specjalne to zablokowane kategorie (`categories.is_locked_by_default`, próg w `categories.unlock_points`).
 - Każde uprawnienie to wiersz w `entitlements` ze źródłem (`points`, `purchase`, `promo`), więc zakup może później dawać to samo co gra.
+- Punkty trwałe są progiem, nie walutą: nic się nie wydaje, a `permanent_points` nigdy nie maleje.
 
 ## 5. Model danych
 
@@ -67,14 +68,14 @@ Wszystkie tabele mają `id` (UUID) i `created_at`.
 | `oauth_accounts` | `user_id`, `provider`, `provider_user_id` | unikalne (`provider`, `provider_user_id`) |
 | `user_sessions` | `user_id`, `token_hash`, `expires_at` | sesja logowania; w ciasteczku losowy token, w bazie jego hash |
 | `tracks` | `slug`, `name` | np. `python-fullstack` |
-| `categories` | `track_id`, `slug`, `name`, `is_locked_by_default` | python, bazy danych, devops, frontend, AI, web development |
+| `categories` | `track_id`, `slug`, `name`, `is_locked_by_default`, `unlock_points` (NULL = nie do odblokowania punktami) | python, bazy danych, devops, frontend, AI, web development |
 | `questions` | `category_id`, `external_id` (unikalny), `difficulty` (1–5), `correct_index` (0–3), `time_limit_s`, `status` (`draft`/`approved`/`retired`), `source` (`ai`/`manual`), `source_url` | `correct_index` odnosi się do kanonicznej kolejności opcji |
 | `question_translations` | `question_id`, `locale`, `body_md`, `options` (JSONB, 4 teksty markdown), `explanation_md` | unikalne (`question_id`, `locale`) |
-| `game_sessions` | `user_id` (null dla anonimów), `owner_token_hash` (SHA-256 tokenu z ciasteczka; dla anonimów), `mode`, `category_id` (null = mieszane), `status` (`active`/`finished`/`abandoned`), `score`, `lifelines_used` (JSONB), `finished_at` | indeksy pod ranking: (`mode`, `finished_at`, `score`) dla sezonu i częściowy (`user_id`, `score` DESC, `finished_at`) dla all-time; częściowy unikalny (`user_id`) dla aktywnej drabinki |
+| `game_sessions` | `user_id` (null dla anonimów), `owner_token_hash` (SHA-256 tokenu z ciasteczka; dla anonimów), `mode` (`learning`/`ladder`/`review`), `category_id` (null = mieszane), `status` (`active`/`finished`/`abandoned`), `score`, `total_questions` (NULL = stała trybu; tryb `review` zapisuje liczbę zaległych pytań), `lifelines_used` (JSONB), `finished_at` | indeksy pod ranking: (`mode`, `finished_at`, `score`) dla sezonu i częściowy (`user_id`, `score` DESC, `finished_at`) dla all-time; częściowy unikalny (`user_id`) dla aktywnej drabinki |
 | `game_answers` | `session_id`, `position`, `question_id`, `option_order` (JSONB, permutacja), `served_at`, `answered_at`, `chosen_index`, `is_correct` | unikalne (`session_id`, `position`); wiersz powstaje w chwili wydania pytania |
-| `user_question_state` | `user_id`, `question_id`, `box` (1–5), `due_at` | Leitner: odstępy 1, 3, 7, 14, 30 dni |
-| `entitlements` | `user_id`, `resource_type`, `resource_id`, `source` | unikalne (`user_id`, `resource_type`, `resource_id`) |
-| `question_reports` | `question_id`, `user_id`, `reason`, `comment`, `status` | zgłoszenia błędów w pytaniach |
+| `user_question_state` | `user_id`, `question_id`, `box` (1–5), `due_at` | Leitner: odstępy 1, 3, 7, 14, 30 dni; wiersz powstaje po pierwszym błędzie |
+| `entitlements` | `user_id`, `resource_type` (`category`), `resource_id`, `source` | unikalne (`user_id`, `resource_type`, `resource_id`); `resource_id` bez klucza obcego, bo typ zasobu wskazuje tabelę |
+| `question_reports` | `question_id`, `user_id`, `reason`, `comment`, `status` (`open`/`resolved`/`dismissed`) | zgłoszenia błędów; częściowy unikalny (`user_id`, `question_id`) dla `open` |
 
 Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answers.option_order`, klient odsyła indeks wyświetlony, serwer mapuje go na kanoniczny.
 
@@ -83,7 +84,7 @@ Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answ
 | Metoda i ścieżka | Opis |
 |---|---|
 | `GET /tracks`, `GET /tracks/{slug}/categories` | katalog, z flagą dostępu dla zalogowanego |
-| `POST /games` | start sesji: `mode`, `track_slug`, `category_slug` (slug kategorii jest unikalny tylko w ścieżce; brak = drabinka mieszana). Drabinka: 401 bez logowania, 403 bez nicku, 409 `ActiveLadderExists` z `game_id` trwającej gry |
+| `POST /games` | start sesji: `mode` (`learning`/`ladder`/`review`), `track_slug` (zbędny dla `review`), `category_slug` (slug kategorii jest unikalny tylko w ścieżce; brak = drabinka mieszana). Drabinka: 401 bez logowania, 403 bez nicku, 409 `ActiveLadderExists` z `game_id` trwającej gry. Zablokowana kategoria bez uprawnienia: 403 `CategoryLocked` z `unlock_points`. Powtórki: 401 bez logowania, 409 `NothingToReview` gdy nic nie jest zaległe |
 | `GET /games/{id}` | stan sesji: status, liczba odpowiedzi i poprawnych (ekran wyniku); `score` tylko w drabince |
 | `GET /games/{id}/question` | bieżące pytanie bez klucza; ponowne wywołanie zwraca to samo pytanie. Zawiera `difficulty`; w drabince też `time_limit_s`, `seconds_left` (liczone przez serwer) i `hidden_options` po 50/50 |
 | `POST /games/{id}/answer` | `position` i `chosen_index` (indeks wyświetlony); zwraca poprawność, poprawny indeks, wyjaśnienie, stan gry |
@@ -92,15 +93,15 @@ Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answ
 | `GET /leaderboard` | publiczny; `scope` (`season`/`all_time`), `track_slug` z `category_slug`, `limit` (do 100), `offset`; odpowiedź ma `has_more` zamiast sumy |
 | `GET /auth/{provider}/login`, `GET /auth/{provider}/callback`, `POST /auth/logout` | OAuth |
 | `GET /me`, `PATCH /me`, `DELETE /me` | profil, zmiana nicku, usunięcie konta |
-| `GET /me/stats`, `GET /me/reviews` | statystyki per kategoria, pytania do powtórki |
-| `POST /questions/{id}/report` | zgłoszenie błędu |
-| `/admin/*` | tylko `is_admin` (SQLAdmin pod `/api/sqladmin`; od etapu 3 kontrola `is_admin` zamiast hasła) |
+| `GET /me/stats`, `GET /me/reviews` | statystyki per kategoria; powtórki: `due_count`, `scheduled_count`, `next_due_at`, zaległe per kategoria (bez treści pytań) |
+| `POST /questions/{id}/report` | zgłoszenie błędu (`reason`, `comment`); tylko pytanie, które gracz dostał w swojej grze (inne: 404); drugie otwarte zgłoszenie: 409 `ReportAlreadyOpen` |
+| `/admin/*` | tylko `is_admin`: 401 bez sesji, 403 dla zwykłego użytkownika. Pytania (lista z filtrami, szczegóły, edycja, tłumaczenia, status), zgłoszenia, kategorie (lista, tworzenie, edycja progu). Zwraca `correct_index` (patrz niezmiennik w sekcji 7) |
 
 Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `position` zwraca pierwszy wynik; `position` w żądaniu chroni przed odpowiedzią na następne pytanie przy ponowieniu). Sesja anonimowa jest identyfikowana losowym tokenem w ciasteczku.
 
 ## 7. Bezpieczeństwo i prywatność
 
-- Odpowiedzi i czas waliduje wyłącznie serwer; `correct_index` nie pojawia się w żadnej odpowiedzi przed `POST /answer`.
+- Odpowiedzi i czas waliduje wyłącznie serwer; `correct_index` nie pojawia się w żadnej odpowiedzi dla gracza przed `POST /answer`. Wyjątkiem jest API admina (`/api/admin/*`), dostępne tylko dla `is_admin`: bez klucza nie da się edytować pytań.
 - OAuth: parametr `state`, konta łączone po e-mailu tylko gdy dostawca potwierdza weryfikację adresu.
 - Ciasteczko sesji: `HttpOnly`, `Secure`, `SameSite=Lax`; żądania modyfikujące sprawdzają nagłówek `Origin`.
 - Rate limiting na `/auth/*`, `POST /games`, `POST /answer`, `POST /report`.
@@ -167,6 +168,17 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - Licznik w przeglądarce: z `seconds_left` serwera i zegara monotonicznego (`performance.now()`), tylko do wyświetlania. Po 0 ekran się blokuje i po czasie tolerancji pyta serwer o wynik. Następne pytanie jest pobierane dopiero po kliknięciu, bo jego zegar startuje przy wydaniu.
 - Bank pytań: po etapie 4 jest 8 kategorii po co najmniej 60 pytań, w tym `llm-rag`, `backend-api`, `devops`, `frontend`.
 
+### Ustalenia z etapu 5
+
+- **Leitner** (`user_question_state`): wiersz powstaje dopiero po błędzie (też po przekroczeniu czasu w drabince). Błąd zawsze ustawia pudełko 1 i termin za 1 dzień. Poprawna odpowiedź awansuje pudełko o jedno tylko wtedy, gdy pytanie było już zaległe (`due_at <= teraz`); odstępy 1, 3, 7, 14, 30 dni, pudełko 5 zostaje w 5 i czeka 30 dni. Poprawna odpowiedź na pytanie spoza harmonogramu nic nie zmienia: odpowiedź godzinę po błędzie nie dowodzi pamięci długoterminowej. Stan aktualizują nauka, powtórki i drabinka, w transakcji odpowiedzi; zapis błędu to upsert, bo równoległe gry mogą odpowiedzieć na to samo pytanie.
+- **Powtórki**: tryb `review` (osobny od `learning`), tylko dla zalogowanych, bez kategorii, bez punktów i limitu czasu. Zawiera do 10 zaległych pytań, od najstarszego terminu; rozmiar zapisany w `game_sessions.total_questions`. Wycofane pytanie znika z powtórek, a wiersz stanu zostaje.
+- **Odblokowania**: „expert” i moduły specjalne to zablokowane kategorie z progiem `unlock_points`. Pytania trudne wydziela się do osobnej kategorii przez panel admina (przeniesienie pytania, nowa kategoria). Progi punktów trwałych: pierwszy i każdy kolejny expert 2500 (ok. 1–2 dobre drabinki, bez eskalacji), moduł specjalny 6000. Próg ustawia się per kategoria w panelu, więc zmiana nie wymaga migracji.
+- **Dostęp**: `entitlements` z `source='points'` powstaje po osiągnięciu progu (przy końcu drabinki, w tej samej transakcji co punkty; dodatkowo przed sprawdzeniem dostępu przy starcie gry i przy wczytaniu katalogu, żeby obniżony próg działał od razu). Zablokowana kategoria bez uprawnienia: 403 `CategoryLocked`, także dla anonima. Gra mieszana losuje tylko z kategorii otwartych lub z uprawnieniem; pula jest związana z użytkownikiem (`pool.for_user`), więc reguły gry nie mogą pominąć filtra. Kategoria bez progu (`unlock_points` NULL) nie odblokuje się punktami.
+- **Poziomy trudności jako oś odblokowań** (pomysł „mieszane łatwe/średnie/trudne”): odłożone. Wymaga osobnego rankingu per poziom (te same 7800 pkt na łatwym poziomie zachęcają do nabijania), puli pytań po poziomach i rozstrzygnięcia, co z wejściem nowego gracza. `entitlements.resource_type` jest ogólny, więc `tier` można dodać bez zmiany tabeli.
+- **Zgłoszenia**: gracz może zgłosić tylko pytanie, które dostał w swojej grze (nieznane i niewidziane dają to samo 404), także wycofane. Odpowiedź z pytaniem zawiera `question_id`, żeby klient mógł zgłosić; nic nie zdradza o poprawnej opcji. Powody: `wrong_answer`, `unclear`, `outdated`, `typo`, `other` (komentarz wymagany, do 1000 znaków). Jedno otwarte zgłoszenie na parę użytkownik–pytanie pilnuje częściowy unikalny indeks.
+- **API admina** (`/api/admin/*`): zależność `admin_user` na całym routerze, a test porównuje trasy ze schematem OpenAPI z macierzą 401/403, więc nowa trasa bez wiersza w macierzy wywala test. Pytania nie są usuwane, tylko wycofywane; zatwierdzić można pytanie z tłumaczeniem w domyślnym języku. `game_answers.is_correct` jest zapisane w chwili odpowiedzi, więc zmiana `correct_index` albo wycofanie nie przepisuje historii. Widok zgłoszeń pokazuje nick zgłaszającego, nigdy e-mail.
+- Tworzenie pojedynczych pytań ręcznie (SQLAdmin to umiał) nie ma odpowiednika w API admina; treść wchodzi importem z `content/`.
+
 ## 10. Etapy
 
 Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.md`.
@@ -182,7 +194,6 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 
 - Bonus punktowy za szybkość odpowiedzi w drabince (na razie brak).
 - Dzienny limit punktów trwałych przeciw nabijaniu na łatwych kategoriach.
-- Progi punktowe odblokowań.
 - Model monetyzacji.
 - Docelowa nazwa i domena.
 - System tłumaczeń interfejsu (pliki tłumaczeń); na etapie 1 napisy są wpisane na sztywno w kodzie.
@@ -196,5 +207,8 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Przegląd historycznych sezonów w rankingu (na razie tylko bieżący miesiąc) i pozycja zalogowanego gracza poza pierwszą stroną.
 - Przy bardzo dużej liczbie gier: tabela `user_best_scores` aktualizowana przy końcu gry zamiast zapytania po `game_sessions`.
 - Wyrównanie długości opcji w pierwotnych 180 pytaniach: poprawna odpowiedź jest najdłuższa w ok. 57% (w nowych kategoriach ok. 33%, losowo 25%).
+- Audyt zmian admina (kto i kiedy zatwierdził lub wycofał pytanie); na razie brak.
+- Wycofanie pytania w środku trwającej sesji powtórek: sesja nie ma czym się dokończyć (`NotEnoughQuestions`, 409).
+- Moderacja zgłoszeń przy dużej liczbie: limit zgłoszeń na użytkownika i sortowanie wg liczby zgłoszeń na pytanie (rate limit w etapie 6).
 - Nazwy nowych kategorii powstają ze sluga (np. „Llm Rag”); do poprawienia w adminie.
 - Awaria lub konserwacja bazy w trakcie pytania drabinki kończy się przekroczeniem czasu, bo serwer nie przyjmie odpowiedzi (zaobserwowane 2026-12-07: konserwacja Cloud SQL, ok. 2 minuty bez bazy). Do rozważenia: okno konserwacji poza godzinami gry (zmiana w GCP do zatwierdzenia), a w etapie 6 wysoka dostępność lub wstrzymywanie zegara przy awarii.
