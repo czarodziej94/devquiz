@@ -18,6 +18,7 @@ from sqlalchemy.pool import NullPool
 from app.config import get_settings
 from app.models import (
     Category,
+    Entitlement,
     GameSession,
     Question,
     QuestionTranslation,
@@ -506,6 +507,7 @@ async def committed() -> AsyncIterator[tuple[async_sessionmaker[AsyncSession], U
         async with maker() as s:
             await s.execute(delete(GameSession).where(GameSession.user_id == user.id))
             await s.execute(delete(UserQuestionState).where(UserQuestionState.user_id == user.id))
+            await s.execute(delete(Entitlement).where(Entitlement.user_id == user.id))
             await s.execute(delete(UserSession).where(UserSession.user_id == user.id))
             await s.execute(delete(User).where(User.id == user.id))
             ids = select(Question.id).where(Question.category_id == seeded.category.id)

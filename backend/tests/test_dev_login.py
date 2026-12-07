@@ -1,5 +1,7 @@
 """The local-only login helper: it must work, and it must refuse anywhere but a local setup."""
 
+import uuid
+
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -44,14 +46,15 @@ async def test_it_creates_an_account_whose_token_logs_in(db_session: AsyncSessio
 
 
 async def test_it_reuses_the_account_and_keeps_its_nick(db_session: AsyncSession) -> None:
-    first = await provision(db_session, "again@example.com", nick="Tester")
+    nick = f"t{uuid.uuid4().hex[:8]}"  # unique: the local database may hold real nicks
+    first = await provision(db_session, "again@example.com", nick=nick)
     second = await provision(db_session, "again@example.com")
 
     one = await auth.user_for_token(db_session, first)
     two = await auth.user_for_token(db_session, second)
     assert one is not None and two is not None
     assert one.id == two.id
-    assert two.display_name == "Tester"
+    assert two.display_name == nick
     assert first != second  # every call is a new session
 
 
