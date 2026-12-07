@@ -57,6 +57,9 @@ class GameSession(IdMixin, Base):
     status: Mapped[str] = mapped_column(
         String(16), default=SessionStatus.ACTIVE, server_default=SessionStatus.ACTIVE
     )
+    # Fixed at start for modes whose size depends on the player (review: how many are due).
+    # NULL means the mode's own constant applies.
+    total_questions: Mapped[int | None] = mapped_column(Integer, nullable=True)
     score: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     lifelines_used: Mapped[dict] = mapped_column(  # type: ignore[type-arg]
         JSONB, default=dict, server_default=text("'{}'::jsonb")

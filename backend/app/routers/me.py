@@ -4,9 +4,9 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_session
-from app.deps import CurrentUser
-from app.schemas.me import MeOut, MePatch, MeStatsOut
-from app.services import auth, stats
+from app.deps import Clock, CurrentUser
+from app.schemas.me import MeOut, MePatch, MeReviewsOut, MeStatsOut
+from app.services import auth, reviews, stats
 
 router = APIRouter(prefix="/api/me", tags=["me"])
 
@@ -41,3 +41,8 @@ async def patch_me(body: MePatch, user: CurrentUser, session: Db) -> MeOut:
 @router.get("/stats")
 async def get_stats(user: CurrentUser, session: Db) -> MeStatsOut:
     return await stats.user_stats(session, user.id)
+
+
+@router.get("/reviews")
+async def get_reviews(user: CurrentUser, session: Db, clock: Clock) -> MeReviewsOut:
+    return await reviews.overview(session, user.id, clock)

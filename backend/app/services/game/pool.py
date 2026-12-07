@@ -4,7 +4,13 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import GameAnswer, GameSession, Question, QuestionTranslation
+from app.models import (
+    GameAnswer,
+    GameSession,
+    Question,
+    QuestionTranslation,
+    UserQuestionState,
+)
 from app.models.enums import QuestionStatus
 
 
@@ -55,3 +61,36 @@ class QuestionPool:
             .where(GameSession.user_id == user_id, GameAnswer.served_at >= since)
         )
         return frozenset(await self._session.scalars(stmt))
+
+    def _tracked(self, user_id: UUID):  # noqa: ANN202
+        """The user's Leitner rows restricted to questions that are still playable."""
+        return (
+            select(UserQuestionState)
+            .join(Question, Question.id == UserQuestionState.question_id)
+            .join(QuestionTranslation, QuestionTranslation.question_id == Question.id)
+            .where(
+                UserQuestionState.user_id == user_id,
+                Question.status == QuestionStatus.APPROVED,
+                QuestionTranslation.locale == self._locale,
+            )
+        )
+
+    async def due_for_review(
+        self, user_id: UUID, now: datetime, exclude: frozenset[UUID] = frozenset(), limit: int = 1
+    ) -> list[UUID]:
+        """Question ids due for review, oldest due date first. Retired questions never appear."""
+        stmt = (
+            self._tracked(user_id)
+            .where(UserQuestionState.due_at <= now)
+            .order_by(UserQuestionState.due_at, UserQuestionState.question_id)
+            .limit(limit)
+        )
+        if exclude:
+            stmt = stmt.where(UserQuestionState.question_id.not_in(exclude))
+        return [row.question_id for row in await self._session.scalars(stmt)]
+
+    async def review_overview(self, user_id: UUID) -> list[tuple[UUID, UUID, int, datetime]]:
+        """``(question_id, category_id, box, due_at)`` for all of the user's tracked questions."""
+        stmt = self._tracked(user_id).add_columns(Question.category_id)
+        rows = await self._session.execute(stmt)
+        return [(r[0].question_id, r.category_id, r[0].box, r[0].due_at) for r in rows]

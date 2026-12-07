@@ -42,3 +42,19 @@ class GameHistoryItemOut(BaseModel):
 class MeStatsOut(BaseModel):
     categories: list[CategoryStatOut]
     games: list[GameHistoryItemOut]
+
+
+class ReviewCategoryOut(BaseModel):
+    category_slug: str
+    category_name: str
+    due_count: int
+
+
+class MeReviewsOut(BaseModel):
+    """What the Leitner system has scheduled for the caller. Never includes question content."""
+
+    due_count: int
+    # Tracked questions not due yet.
+    scheduled_count: int
+    next_due_at: datetime | None
+    categories: list[ReviewCategoryOut]

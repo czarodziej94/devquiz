@@ -53,3 +53,7 @@ class LifelineNotAvailable(GameError):
 
 class LifelineAlreadyUsed(GameError):
     pass
+
+
+class NothingToReview(GameError):
+    """A review game was requested but no question is due."""

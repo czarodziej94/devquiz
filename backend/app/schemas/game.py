@@ -10,7 +10,8 @@ from app.models.enums import GameMode, Lifeline, SessionStatus
 
 class GameCreate(BaseModel):
     mode: GameMode
-    track_slug: str
+    # Not needed for review games, which draw from every category.
+    track_slug: str | None = None
     # Omitted (null) means mixed categories; only the ladder allows it.
     category_slug: str | None = None
 

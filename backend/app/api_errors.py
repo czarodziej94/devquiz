@@ -15,6 +15,7 @@ _STATUS: dict[type[errors.GameError], int] = {
     errors.ActiveLadderExists: 409,
     errors.LifelineNotAvailable: 400,
     errors.LifelineAlreadyUsed: 409,
+    errors.NothingToReview: 409,
 }
 
 

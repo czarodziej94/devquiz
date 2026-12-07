@@ -43,10 +43,12 @@ from app.services.game.errors import (
     LifelineNotAvailable,
     LoginRequired,
     NicknameRequired,
+    NothingToReview,
 )
 from app.services.game.ladder import LadderRules
 from app.services.game.pool import QuestionPool
 from app.services.game.registry import get_rules
+from app.services.game.review import ReviewRules
 from app.services.game.rules import AnsweredTurn, GameRules, Outcome, PickContext, Turn
 
 DEFAULT_LOCALE = "pl"
@@ -122,16 +124,25 @@ class GameEngine:
     def _rules(self, mode: GameMode | str) -> GameRules:
         return get_rules(GameMode(mode), self._registry)
 
+    def _rules_for(self, game: GameSession) -> GameRules:
+        """Rules for an existing game. Review is sized per game, so it is built from the row."""
+        if game.mode == GameMode.REVIEW:
+            assert game.total_questions is not None
+            return ReviewRules(game.total_questions)
+        return self._rules(game.mode)
+
     # ------------------------------------------------------------------ starting and reading
 
     async def start(
         self,
         mode: GameMode,
-        track_slug: str,
+        track_slug: str | None,
         category_slug: str | None,
         owner: Owner,
     ) -> GameState:
         """Start a game. ``category_slug=None`` means mixed categories (ladder only)."""
+        if mode == GameMode.REVIEW:
+            return await self._start_review(owner)
         rules = self._rules(mode)
         if isinstance(rules, LadderRules):
             await self._require_ladder_player(owner)
@@ -173,9 +184,32 @@ class GameEngine:
         await self._session.commit()
         return state
 
+    async def _start_review(self, owner: Owner) -> GameState:
+        """Review the questions that are due for this user (needs an account: state is per user)."""
+        if owner.user_id is None:
+            raise LoginRequired()
+        size = await ReviewRules.plan_size(self._pool, owner.user_id, self._clock())
+        if size == 0:
+            raise NothingToReview()
+        game = GameSession(
+            mode=GameMode.REVIEW,
+            category_id=None,
+            user_id=owner.user_id,
+            owner_token_hash=None,
+            status=SessionStatus.ACTIVE,
+            score=0,
+            total_questions=size,
+            lifelines_used={},
+        )
+        self._session.add(game)
+        await self._session.flush()
+        state = await self._state(game, ReviewRules(size))
+        await self._session.commit()
+        return state
+
     async def get_state(self, game_id: UUID, owner: Owner) -> GameState:
         game = await self._load_game(game_id, owner)
-        rules = self._rules(game.mode)
+        rules = self._rules_for(game)
         if isinstance(rules, LadderRules) and game.status == SessionStatus.ACTIVE:
             # Lazy settlement: a game whose question ran out of time ends here, not in a cron job.
             game = await self._load_game(game_id, owner, lock=True)
@@ -192,7 +226,7 @@ class GameEngine:
         asking again.
         """
         game = await self._load_game(game_id, owner, lock=True)
-        rules = self._rules(game.mode)
+        rules = self._rules_for(game)
         if game.status != SessionStatus.ACTIVE:
             raise GameFinished()
         if isinstance(rules, LadderRules) and await self._settle_if_expired(game, rules):
@@ -237,7 +271,7 @@ class GameEngine:
     ) -> AnswerResult:
         """Record the answer. Answering an already answered position returns the first result."""
         game = await self._load_game(game_id, owner, lock=True)
-        rules = self._rules(game.mode)
+        rules = self._rules_for(game)
 
         turn_row = await self._session.scalar(
             select(GameAnswer).where(
@@ -290,7 +324,7 @@ class GameEngine:
         ``game_sessions.lifelines_used`` so a page refresh cannot re-roll the 50/50.
         """
         game = await self._load_game(game_id, owner, lock=True)
-        rules = self._rules(game.mode)
+        rules = self._rules_for(game)
         if not isinstance(rules, LadderRules):
             raise LifelineNotAvailable()
         if game.status != SessionStatus.ACTIVE:
@@ -354,7 +388,7 @@ class GameEngine:
         instead: resigning after the deadline must not be a way to look at a question for free.
         """
         game = await self._load_game(game_id, owner, lock=True)
-        rules = self._rules(game.mode)
+        rules = self._rules_for(game)
         if not isinstance(rules, LadderRules):
             raise LifelineNotAvailable()
         if game.status != SessionStatus.ACTIVE:
