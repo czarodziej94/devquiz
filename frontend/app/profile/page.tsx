@@ -18,7 +18,7 @@ export default function ProfilePage() {
   );
 }
 
-const MODES = { learning: "nauka", ladder: "drabinka" } as const;
+const MODES = { learning: "nauka", ladder: "drabinka", review: "powtórki" } as const;
 const STATUSES = { active: "w toku", finished: "zakończona", abandoned: "porzucona" } as const;
 
 async function Profile() {

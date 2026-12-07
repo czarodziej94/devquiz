@@ -645,6 +645,27 @@
           }
         }
       }
+    },
+    "/api/me/reviews": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Get Reviews",
+        "operationId": "get_reviews_api_me_reviews_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeReviewsOut"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -781,7 +802,14 @@
             "$ref": "#/components/schemas/GameMode"
           },
           "track_slug": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Track Slug"
           },
           "category_slug": {
@@ -798,8 +826,7 @@
         },
         "type": "object",
         "required": [
-          "mode",
-          "track_slug"
+          "mode"
         ],
         "title": "GameCreate"
       },
@@ -882,7 +909,8 @@
         "type": "string",
         "enum": [
           "learning",
-          "ladder"
+          "ladder",
+          "review"
         ],
         "title": "GameMode"
       },
@@ -1133,6 +1161,46 @@
         ],
         "title": "MePatch"
       },
+      "MeReviewsOut": {
+        "properties": {
+          "due_count": {
+            "type": "integer",
+            "title": "Due Count"
+          },
+          "scheduled_count": {
+            "type": "integer",
+            "title": "Scheduled Count"
+          },
+          "next_due_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Due At"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewCategoryOut"
+            },
+            "type": "array",
+            "title": "Categories"
+          }
+        },
+        "type": "object",
+        "required": [
+          "due_count",
+          "scheduled_count",
+          "next_due_at",
+          "categories"
+        ],
+        "title": "MeReviewsOut",
+        "description": "What the Leitner system has scheduled for the caller. Never includes question content."
+      },
       "MeStatsOut": {
         "properties": {
           "categories": {
@@ -1222,6 +1290,29 @@
           "options"
         ],
         "title": "QuestionOut"
+      },
+      "ReviewCategoryOut": {
+        "properties": {
+          "category_slug": {
+            "type": "string",
+            "title": "Category Slug"
+          },
+          "category_name": {
+            "type": "string",
+            "title": "Category Name"
+          },
+          "due_count": {
+            "type": "integer",
+            "title": "Due Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category_slug",
+          "category_name",
+          "due_count"
+        ],
+        "title": "ReviewCategoryOut"
       },
       "Scope": {
         "type": "string",

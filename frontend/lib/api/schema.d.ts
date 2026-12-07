@@ -263,6 +263,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Reviews */
+        get: operations["get_reviews_api_me_reviews_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -316,7 +333,7 @@ export interface components {
         GameCreate: {
             mode: components["schemas"]["GameMode"];
             /** Track Slug */
-            track_slug: string;
+            track_slug?: string | null;
             /** Category Slug */
             category_slug?: string | null;
         };
@@ -349,7 +366,7 @@ export interface components {
          * GameMode
          * @enum {string}
          */
-        GameMode: "learning" | "ladder";
+        GameMode: "learning" | "ladder" | "review";
         /** GameStateOut */
         GameStateOut: {
             /**
@@ -454,6 +471,20 @@ export interface components {
             /** Display Name */
             display_name: string;
         };
+        /**
+         * MeReviewsOut
+         * @description What the Leitner system has scheduled for the caller. Never includes question content.
+         */
+        MeReviewsOut: {
+            /** Due Count */
+            due_count: number;
+            /** Scheduled Count */
+            scheduled_count: number;
+            /** Next Due At */
+            next_due_at: string | null;
+            /** Categories */
+            categories: components["schemas"]["ReviewCategoryOut"][];
+        };
         /** MeStatsOut */
         MeStatsOut: {
             /** Categories */
@@ -482,6 +513,15 @@ export interface components {
              * @default []
              */
             hidden_options: number[];
+        };
+        /** ReviewCategoryOut */
+        ReviewCategoryOut: {
+            /** Category Slug */
+            category_slug: string;
+            /** Category Name */
+            category_name: string;
+            /** Due Count */
+            due_count: number;
         };
         /**
          * Scope
@@ -973,6 +1013,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MeStatsOut"];
+                };
+            };
+        };
+    };
+    get_reviews_api_me_reviews_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeReviewsOut"];
                 };
             };
         };
