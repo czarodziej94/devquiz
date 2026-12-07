@@ -31,10 +31,13 @@ export function StartGameButton({ trackSlug, categorySlug, disabled }: Props) {
       startNavigation(() => router.push(`/play/${data.id}`));
       return;
     }
+    const code = errorCode(apiError);
     setError(
-      errorCode(apiError) === "NotEnoughQuestions"
+      code === "NotEnoughQuestions"
         ? "Ta kategoria nie ma jeszcze dość pytań."
-        : "Nie udało się rozpocząć gry. Spróbuj ponownie.",
+        : code === "CategoryLocked"
+          ? "Ta kategoria jest jeszcze zablokowana."
+          : "Nie udało się rozpocząć gry. Spróbuj ponownie.",
     );
   }
 

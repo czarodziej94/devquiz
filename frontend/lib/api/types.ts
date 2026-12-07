@@ -7,6 +7,7 @@ export type GameState = components["schemas"]["GameStateOut"];
 export type Question = components["schemas"]["QuestionOut"];
 export type AnswerResult = components["schemas"]["AnswerOut"];
 export type Me = components["schemas"]["MeOut"];
+export type MeReviews = components["schemas"]["MeReviewsOut"];
 export type MeStats = components["schemas"]["MeStatsOut"];
 export type Lifeline = components["schemas"]["Lifeline"];
 export type LeaderboardPage = components["schemas"]["LeaderboardOut"];

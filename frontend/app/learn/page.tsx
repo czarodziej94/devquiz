@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { getCurrentUser } from "@/lib/auth";
 import { fetchCatalog } from "@/lib/catalog";
+import { lockMessage } from "@/lib/locks";
 import { StartGameButton } from "./StartGameButton";
 import styles from "./learn.module.css";
 
@@ -16,7 +18,7 @@ export default function LearnPage() {
         <Catalog />
       </Suspense>
       <p>
-        <Link href="/">Wróć na stronę główną</Link>
+        <Link href="/review">Powtórki</Link> · <Link href="/">Wróć na stronę główną</Link>
       </p>
     </main>
   );
@@ -26,8 +28,9 @@ export default function LearnPage() {
 async function Catalog() {
   // Always fresh: a question approved in the admin panel must show up immediately.
   await connection();
-  const sections = await fetchCatalog();
+  const [sections, user] = await Promise.all([fetchCatalog(), getCurrentUser()]);
   if (!sections) return <p>Nie udało się pobrać kategorii.</p>;
+  const points = user?.permanent_points ?? null;
 
   return (
     <>
@@ -42,7 +45,11 @@ async function Catalog() {
                 <li key={category.slug} className={styles.card}>
                   <h3>{category.name}</h3>
                   <p>Pytań: {category.question_count}</p>
-                  {!category.playable && <p>Wkrótce: za mało pytań w tej kategorii.</p>}
+                  {category.locked ? (
+                    <p>{lockMessage(category, points)}</p>
+                  ) : (
+                    !category.playable && <p>Wkrótce: za mało pytań w tej kategorii.</p>
+                  )}
                   <StartGameButton
                     trackSlug={track.slug}
                     categorySlug={category.slug}

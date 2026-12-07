@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { requireUser } from "@/lib/auth";
 import { fetchCatalog } from "@/lib/catalog";
+import { lockMessage } from "@/lib/locks";
 import { StartLadderButton } from "./StartLadderButton";
 import styles from "./ladder.module.css";
 
@@ -64,10 +65,11 @@ async function LadderCatalog() {
               <li key={category.slug} className={styles.card}>
                 <h3>{category.name}</h3>
                 <p>Pytań: {category.question_count}</p>
+                {category.locked && <p>{lockMessage(category, user.permanent_points)}</p>}
                 <StartLadderButton
                   trackSlug={track.slug}
                   categorySlug={category.slug}
-                  disabled={category.question_count < MIN_QUESTIONS}
+                  disabled={category.locked || category.question_count < MIN_QUESTIONS}
                   label="Zacznij drabinkę"
                 />
               </li>

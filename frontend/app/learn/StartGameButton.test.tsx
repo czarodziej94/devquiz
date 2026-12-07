@@ -58,6 +58,16 @@ describe("StartGameButton", () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
+  it("says so when the category turns out to be locked", async () => {
+    const user = userEvent.setup();
+    api.POST.mockResolvedValueOnce({ data: undefined, error: { detail: "CategoryLocked" } });
+    render(<StartGameButton {...props} />);
+
+    await user.click(screen.getByRole("button", { name: "Zacznij naukę" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("zablokowana");
+  });
+
   it("stays disabled for a category that cannot be played", () => {
     render(<StartGameButton {...props} disabled />);
     expect(screen.getByRole("button", { name: "Zacznij naukę" })).toBeDisabled();

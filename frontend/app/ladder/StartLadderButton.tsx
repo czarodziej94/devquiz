@@ -44,6 +44,9 @@ export function StartLadderButton({ trackSlug, categorySlug, disabled, label }: 
       case "LoginRequired":
         setProblem({ message: "Zaloguj się, żeby grać o punkty." });
         break;
+      case "CategoryLocked":
+        setProblem({ message: "Ta kategoria jest jeszcze zablokowana." });
+        break;
       case "NotEnoughQuestions":
         setProblem({ message: "Ta kategoria nie ma jeszcze dość pytań na drabinkę." });
         break;

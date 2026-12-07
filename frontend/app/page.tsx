@@ -22,7 +22,7 @@ export default function Home() {
     <main>
       <h1>DevQuiz</h1>
       <p>
-        <Link href="/learn">Zacznij tryb nauki</Link>
+        <Link href="/learn">Zacznij tryb nauki</Link> · <Link href="/review">Powtórki</Link>
       </p>
       <p>
         <Link href="/ladder">Zagraj o punkty (tryb rankingowy)</Link> · <Link href="/ranking">Ranking</Link>
