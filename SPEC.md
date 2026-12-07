@@ -197,3 +197,4 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Przy bardzo dużej liczbie gier: tabela `user_best_scores` aktualizowana przy końcu gry zamiast zapytania po `game_sessions`.
 - Wyrównanie długości opcji w pierwotnych 180 pytaniach: poprawna odpowiedź jest najdłuższa w ok. 57% (w nowych kategoriach ok. 33%, losowo 25%).
 - Nazwy nowych kategorii powstają ze sluga (np. „Llm Rag”); do poprawienia w adminie.
+- Awaria lub konserwacja bazy w trakcie pytania drabinki kończy się przekroczeniem czasu, bo serwer nie przyjmie odpowiedzi (zaobserwowane 2026-12-07: konserwacja Cloud SQL, ok. 2 minuty bez bazy). Do rozważenia: okno konserwacji poza godzinami gry (zmiana w GCP do zatwierdzenia), a w etapie 6 wysoka dostępność lub wstrzymywanie zegara przy awarii.
