@@ -267,3 +267,45 @@ describe("LadderScreen: playing and finishing", () => {
     expect(screen.queryByRole("button", { name: "Spróbuj ponownie" })).not.toBeInTheDocument();
   });
 });
+
+describe("LadderScreen: submitting after 50/50", () => {
+  it("can submit when an option was selected before using 50/50", async () => {
+    const user = setup();
+    await open(question(1, { seconds_left: 25 }));
+    await user.click(screen.getByLabelText("Opcja B")); // selected first, survives the 50/50
+    api.POST.mockResolvedValueOnce(ok(question(1, { seconds_left: 24, hidden_options: [0, 3] })));
+    await user.click(screen.getByRole("button", { name: "50/50" }));
+    await screen.findAllByLabelText("Odrzucona przez 50/50");
+
+    expect(screen.getByLabelText("Opcja B")).toBeChecked();
+    expect(screen.getByRole("button", { name: "Sprawdź" })).toBeEnabled();
+  });
+
+  it("can submit when an option is selected after using 50/50", async () => {
+    const user = setup();
+    await open(question(1, { seconds_left: 25 }));
+    api.POST.mockResolvedValueOnce(ok(question(1, { seconds_left: 24, hidden_options: [0, 3] })));
+    await user.click(screen.getByRole("button", { name: "50/50" }));
+    await screen.findAllByLabelText("Odrzucona przez 50/50");
+
+    await user.click(screen.getByLabelText("Opcja C"));
+    api.POST.mockResolvedValueOnce(ok(answer(1, true, state(1, "active", ["swap"], 100))));
+    await user.click(screen.getByRole("button", { name: "Sprawdź" }));
+    expect(await screen.findByText("Dobrze!")).toBeInTheDocument();
+  });
+
+  it("does not keep an option selected that 50/50 just removed", async () => {
+    const user = setup();
+    await open(question(1, { seconds_left: 25 }));
+    await user.click(screen.getByLabelText("Opcja A")); // the one the server then hides
+    api.POST.mockResolvedValueOnce(ok(question(1, { seconds_left: 24, hidden_options: [0, 3] })));
+    await user.click(screen.getByRole("button", { name: "50/50" }));
+    await screen.findAllByLabelText("Odrzucona przez 50/50");
+
+    // A hidden option can no longer be checked, so "Sprawdź" must not offer to send it...
+    expect(screen.getByRole("button", { name: "Sprawdź" })).toBeDisabled();
+    // ...and choosing one of the remaining options makes it available again.
+    await user.click(screen.getByLabelText("Opcja B"));
+    expect(screen.getByRole("button", { name: "Sprawdź" })).toBeEnabled();
+  });
+});

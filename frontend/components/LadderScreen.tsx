@@ -160,7 +160,12 @@ export function LadderScreen({ gameId }: { gameId: string }) {
         ...current,
         question: data,
         state: { ...current.state, lifelines_available: remainingLifelines },
-        selected: type === "swap" ? null : current.selected,
+        // A swap is a new question; after a 50/50 an option that was just removed cannot stay
+        // selected, or "Sprawdź" would offer to send a choice that is no longer on screen.
+        selected:
+          type === "swap" || (current.selected !== null && data.hidden_options.includes(current.selected))
+            ? null
+            : current.selected,
         busy: false,
       });
     } else {
