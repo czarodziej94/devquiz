@@ -83,6 +83,9 @@ class ServedQuestion:
     """What the client may see before answering. No correct index, no explanation."""
 
     position: int
+    # Lets the client report this question (POST /questions/{id}/report). Says nothing about
+    # which option is correct.
+    question_id: UUID
     total_questions: int
     difficulty: int
     body_md: str
@@ -496,6 +499,7 @@ class GameEngine:
                 hidden = tuple(record["hidden"])
         return ServedQuestion(
             position=pending.position,
+            question_id=pending.question_id,
             total_questions=rules.total_questions,
             difficulty=question.difficulty,
             body_md=translation.body_md,

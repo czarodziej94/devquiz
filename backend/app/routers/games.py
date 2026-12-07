@@ -58,6 +58,7 @@ def state_out(state: GameState) -> GameStateOut:
 def question_out(q: ServedQuestion) -> QuestionOut:
     return QuestionOut(
         position=q.position,
+        question_id=q.question_id,
         total_questions=q.total_questions,
         difficulty=q.difficulty,
         body_md=q.body_md,

@@ -31,6 +31,8 @@ class GameStateOut(BaseModel):
 
 class QuestionOut(BaseModel):
     position: int
+    # For reporting a mistake in the question; reveals nothing about the answer.
+    question_id: UUID
     total_questions: int
     # 1 (basic) to 5 (expert). Not a hint about the answer, only about how hard the question is.
     difficulty: int

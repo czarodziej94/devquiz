@@ -18,6 +18,7 @@ pytestmark = pytest.mark.db
 
 QUESTION_KEYS = {
     "position",
+    "question_id",
     "total_questions",
     "difficulty",
     "body_md",

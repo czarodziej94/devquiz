@@ -46,6 +46,7 @@ async def test_question_response_reveals_nothing_about_the_correct_option(
     body = resp.json()
     assert set(body) == {
         "position",
+        "question_id",
         "total_questions",
         "difficulty",
         "body_md",

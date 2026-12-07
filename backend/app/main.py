@@ -15,6 +15,7 @@ from app.routers.games import router as games_router
 from app.routers.health import router as health_router
 from app.routers.leaderboard import router as leaderboard_router
 from app.routers.me import router as me_router
+from app.routers.questions import router as questions_router
 
 
 @asynccontextmanager
@@ -31,6 +32,7 @@ app.include_router(games_router)
 app.include_router(leaderboard_router)
 app.include_router(auth_router)
 app.include_router(me_router)
+app.include_router(questions_router)
 register_error_handlers(app)
 _settings = get_settings()
 setup_admin(app, get_engine(), _settings)
