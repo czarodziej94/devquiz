@@ -91,6 +91,31 @@ describe("GameScreen", () => {
     expect(await screen.findByText("Treść pytania 2")).toBeInTheDocument();
   });
 
+  it("offers reporting only after the answer, outside the question form", async () => {
+    const user = userEvent.setup();
+    api.GET.mockResolvedValueOnce(ok(question(1)));
+    api.POST.mockResolvedValueOnce(ok(answer(1, true, "active")));
+    render(<GameScreen gameId="g1" />);
+
+    await user.click(await screen.findByLabelText("Opcja B"));
+    expect(screen.queryByRole("button", { name: "Zgłoś błąd w pytaniu" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Sprawdź" }));
+
+    const report = await screen.findByRole("button", { name: "Zgłoś błąd w pytaniu" });
+    // HTML forbids nesting forms, so the report must not live inside the question's <form>.
+    expect(report.closest("form")).toBeNull();
+
+    // And it reports the question that was just answered.
+    api.POST.mockResolvedValueOnce({ data: { id: "r", status: "open" }, error: undefined });
+    await user.click(report);
+    await user.selectOptions(screen.getByLabelText("Co jest nie tak?"), "typo");
+    await user.click(screen.getByRole("button", { name: "Wyślij zgłoszenie" }));
+    expect(api.POST).toHaveBeenLastCalledWith("/api/questions/{question_id}/report", {
+      params: { path: { question_id: "q1" } },
+      body: { reason: "typo", comment: null },
+    });
+  });
+
   it("tells the player when the answer was wrong", async () => {
     const user = userEvent.setup();
     api.GET.mockResolvedValueOnce(ok(question(1)));

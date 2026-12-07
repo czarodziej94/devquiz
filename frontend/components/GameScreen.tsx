@@ -7,6 +7,7 @@ import { errorCode } from "@/lib/api/errors";
 import type { AnswerResult, GameState, Question } from "@/lib/api/types";
 import { Difficulty } from "./Difficulty";
 import { Markdown } from "./Markdown";
+import { ReportQuestion } from "./ReportQuestion";
 import styles from "./GameScreen.module.css";
 
 // One screen = one of these phases. A discriminated union makes impossible states
@@ -104,84 +105,88 @@ export function GameScreen({ gameId }: { gameId: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={styles.form}>
-      <p className={styles.progress}>
-        Pytanie {question.position} z {question.total_questions}
-      </p>
-      <Difficulty level={question.difficulty} />
-      <fieldset className={styles.fieldset} disabled={answered !== null || phase.kind === "question" && phase.submitting}>
-        <legend className={styles.body}>
-          <Markdown>{question.body_md}</Markdown>
-        </legend>
-        <ul className={styles.options}>
-          {question.options.map((option, index) => {
-            const stateClass = answered
-              ? index === answered.correct_index
-                ? styles.correct
-                : index === answered.chosen_index
-                  ? styles.wrong
-                  : ""
-              : "";
-            return (
-              <li key={index}>
-                <label className={`${styles.option} ${stateClass}`}>
-                  <input
-                    type="radio"
-                    name="option"
-                    value={index}
-                    checked={
-                      answered ? answered.chosen_index === index : phase.kind === "question" && phase.selected === index
-                    }
-                    onChange={() =>
-                      phase.kind === "question" &&
-                      setPhase({ ...phase, selected: index, error: null })
-                    }
-                  />
-                  <span>
-                    <Markdown inline>{option}</Markdown>
-                  </span>
-                </label>
-              </li>
-            );
-          })}
-        </ul>
-      </fieldset>
+    <>
+      <form onSubmit={onSubmit} className={styles.form}>
+        <p className={styles.progress}>
+          Pytanie {question.position} z {question.total_questions}
+        </p>
+        <Difficulty level={question.difficulty} />
+        <fieldset className={styles.fieldset} disabled={answered !== null || phase.kind === "question" && phase.submitting}>
+          <legend className={styles.body}>
+            <Markdown>{question.body_md}</Markdown>
+          </legend>
+          <ul className={styles.options}>
+            {question.options.map((option, index) => {
+              const stateClass = answered
+                ? index === answered.correct_index
+                  ? styles.correct
+                  : index === answered.chosen_index
+                    ? styles.wrong
+                    : ""
+                : "";
+              return (
+                <li key={index}>
+                  <label className={`${styles.option} ${stateClass}`}>
+                    <input
+                      type="radio"
+                      name="option"
+                      value={index}
+                      checked={
+                        answered ? answered.chosen_index === index : phase.kind === "question" && phase.selected === index
+                      }
+                      onChange={() =>
+                        phase.kind === "question" &&
+                        setPhase({ ...phase, selected: index, error: null })
+                      }
+                    />
+                    <span>
+                      <Markdown inline>{option}</Markdown>
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </fieldset>
 
-      {phase.kind === "question" && (
-        <>
-          {phase.error && <p role="alert">{phase.error}</p>}
-          <button
-            type="submit"
-            className={styles.button}
-            disabled={phase.selected === null || phase.submitting}
-          >
-            {phase.submitting ? "Sprawdzanie…" : "Sprawdź"}
-          </button>
-        </>
-      )}
-
-      {answered && (
-        <div role="status" className={styles.feedback}>
-          <p className={answered.is_correct ? styles.goodText : styles.badText}>
-            {answered.is_correct ? "Dobrze!" : "Niestety, to nie ta odpowiedź."}
-          </p>
-          <Markdown>{answered.explanation_md}</Markdown>
-          {answered.state.status === "finished" ? (
+        {phase.kind === "question" && (
+          <>
+            {phase.error && <p role="alert">{phase.error}</p>}
             <button
-              type="button"
+              type="submit"
               className={styles.button}
-              onClick={() => setPhase({ kind: "finished", state: answered.state })}
+              disabled={phase.selected === null || phase.submitting}
             >
-              Zobacz wynik
+              {phase.submitting ? "Sprawdzanie…" : "Sprawdź"}
             </button>
-          ) : (
-            <button type="button" className={styles.button} onClick={() => void loadQuestion()}>
-              Następne pytanie
-            </button>
-          )}
-        </div>
-      )}
-    </form>
+          </>
+        )}
+
+        {answered && (
+          <div role="status" className={styles.feedback}>
+            <p className={answered.is_correct ? styles.goodText : styles.badText}>
+              {answered.is_correct ? "Dobrze!" : "Niestety, to nie ta odpowiedź."}
+            </p>
+            <Markdown>{answered.explanation_md}</Markdown>
+            {answered.state.status === "finished" ? (
+              <button
+                type="button"
+                className={styles.button}
+                onClick={() => setPhase({ kind: "finished", state: answered.state })}
+              >
+                Zobacz wynik
+              </button>
+            ) : (
+              <button type="button" className={styles.button} onClick={() => void loadQuestion()}>
+                Następne pytanie
+              </button>
+            )}
+          </div>
+        )}
+      </form>
+      {/* Outside the form: HTML does not allow a <form> inside a <form>. */}
+      {answered && <ReportQuestion key={question.question_id} questionId={question.question_id} />}
+    </>
   );
 }
 

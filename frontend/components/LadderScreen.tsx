@@ -8,6 +8,7 @@ import type { AnswerResult, GameState, Lifeline, Question } from "@/lib/api/type
 import { useServerCountdown } from "@/lib/useServerCountdown";
 import { Difficulty } from "./Difficulty";
 import { Markdown } from "./Markdown";
+import { ReportQuestion } from "./ReportQuestion";
 import styles from "./GameScreen.module.css";
 
 // The server accepts an answer for 2 s after the nominal limit (network slack). The page locks
@@ -258,142 +259,146 @@ export function LadderScreen({ gameId }: { gameId: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={styles.form}>
-      <div className={styles.status}>
-        <p className={styles.progress}>
-          Pytanie {question.position} z {question.total_questions}
-        </p>
-        <Difficulty level={question.difficulty} />
-        <p className={styles.progress}>Wynik: {score ?? 0} pkt</p>
-      </div>
-
-      {asking && remaining !== null && limit > 0 && (
-        <div>
-          <p className={styles.timer} role="timer" aria-label="Pozostały czas">
-            {Math.ceil(remaining)} s
+    <>
+      <form onSubmit={onSubmit} className={styles.form}>
+        <div className={styles.status}>
+          <p className={styles.progress}>
+            Pytanie {question.position} z {question.total_questions}
           </p>
-          <div className={`${styles.timerBar} ${remaining <= 10 ? styles.timerLow : ""}`}>
-            <div className={styles.timerFill} style={{ width: `${(remaining / limit) * 100}%` }} />
-          </div>
+          <Difficulty level={question.difficulty} />
+          <p className={styles.progress}>Wynik: {score ?? 0} pkt</p>
         </div>
-      )}
-      {waitingForServer && <p role="status">Czas minął. Sprawdzamy wynik…</p>}
 
-      <fieldset className={styles.fieldset} disabled={locked}>
-        <legend className={styles.body}>
-          <Markdown>{question.body_md}</Markdown>
-        </legend>
-        <ul className={styles.options}>
-          {question.options.map((option, index) => {
-            const removed = question.hidden_options.includes(index);
-            const stateClass = answered
-              ? index === answered.correct_index
-                ? styles.correct
-                : index === answered.chosen_index
-                  ? styles.wrong
-                  : ""
-              : "";
-            return (
-              <li key={index}>
-                <label className={`${styles.option} ${stateClass} ${removed ? styles.hidden : ""}`}>
-                  <input
-                    type="radio"
-                    name="option"
-                    value={index}
-                    disabled={removed}
-                    checked={answered ? answered.chosen_index === index : asking?.selected === index}
-                    onChange={() => asking && setPhase({ ...asking, selected: index, error: null })}
-                  />
-                  <span>
-                    {removed ? (
-                      <span aria-label="Odrzucona przez 50/50">—</span>
-                    ) : (
-                      <Markdown inline>{option}</Markdown>
-                    )}
-                  </span>
-                </label>
-              </li>
-            );
-          })}
-        </ul>
-      </fieldset>
+        {asking && remaining !== null && limit > 0 && (
+          <div>
+            <p className={styles.timer} role="timer" aria-label="Pozostały czas">
+              {Math.ceil(remaining)} s
+            </p>
+            <div className={`${styles.timerBar} ${remaining <= 10 ? styles.timerLow : ""}`}>
+              <div className={styles.timerFill} style={{ width: `${(remaining / limit) * 100}%` }} />
+            </div>
+          </div>
+        )}
+        {waitingForServer && <p role="status">Czas minął. Sprawdzamy wynik…</p>}
 
-      {asking && (
-        <>
-          {asking.error && <p role="alert">{asking.error}</p>}
-          <button
-            type="submit"
-            className={styles.button}
-            disabled={asking.selected === null || locked}
-          >
-            {asking.submitting ? "Sprawdzanie…" : "Sprawdź"}
-          </button>
+        <fieldset className={styles.fieldset} disabled={locked}>
+          <legend className={styles.body}>
+            <Markdown>{question.body_md}</Markdown>
+          </legend>
+          <ul className={styles.options}>
+            {question.options.map((option, index) => {
+              const removed = question.hidden_options.includes(index);
+              const stateClass = answered
+                ? index === answered.correct_index
+                  ? styles.correct
+                  : index === answered.chosen_index
+                    ? styles.wrong
+                    : ""
+                : "";
+              return (
+                <li key={index}>
+                  <label className={`${styles.option} ${stateClass} ${removed ? styles.hidden : ""}`}>
+                    <input
+                      type="radio"
+                      name="option"
+                      value={index}
+                      disabled={removed}
+                      checked={answered ? answered.chosen_index === index : asking?.selected === index}
+                      onChange={() => asking && setPhase({ ...asking, selected: index, error: null })}
+                    />
+                    <span>
+                      {removed ? (
+                        <span aria-label="Odrzucona przez 50/50">—</span>
+                      ) : (
+                        <Markdown inline>{option}</Markdown>
+                      )}
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </fieldset>
 
-          <div className={styles.lifelines}>
-            {lifelines.map((type) => (
+        {asking && (
+          <>
+            {asking.error && <p role="alert">{asking.error}</p>}
+            <button
+              type="submit"
+              className={styles.button}
+              disabled={asking.selected === null || locked}
+            >
+              {asking.submitting ? "Sprawdzanie…" : "Sprawdź"}
+            </button>
+
+            <div className={styles.lifelines}>
+              {lifelines.map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  className={styles.secondary}
+                  disabled={locked || asking.busy}
+                  onClick={() => void activateLifeline(asking, type)}
+                >
+                  {LIFELINE_LABEL[type]}
+                </button>
+              ))}
+            </div>
+
+            {asking.confirmResign ? (
+              <div className={styles.confirm}>
+                <span>Zakończyć grę i zachować {score ?? 0} pkt?</span>
+                <button type="button" className={styles.button} onClick={() => void resign(asking)}>
+                  Tak, zrezygnuj
+                </button>
+                <button
+                  type="button"
+                  className={styles.secondary}
+                  onClick={() => setPhase({ ...asking, confirmResign: false })}
+                >
+                  Wróć do gry
+                </button>
+              </div>
+            ) : (
               <button
-                key={type}
                 type="button"
                 className={styles.secondary}
                 disabled={locked || asking.busy}
-                onClick={() => void activateLifeline(asking, type)}
+                onClick={() => setPhase({ ...asking, confirmResign: true })}
               >
-                {LIFELINE_LABEL[type]}
+                Zrezygnuj i zachowaj wynik
               </button>
-            ))}
-          </div>
+            )}
+          </>
+        )}
 
-          {asking.confirmResign ? (
-            <div className={styles.confirm}>
-              <span>Zakończyć grę i zachować {score ?? 0} pkt?</span>
-              <button type="button" className={styles.button} onClick={() => void resign(asking)}>
-                Tak, zrezygnuj
-              </button>
+        {answered && (
+          <div role="status" className={styles.feedback}>
+            <p className={answered.is_correct ? styles.goodText : styles.badText}>
+              {answered.is_correct ? "Dobrze!" : "Niestety, to nie ta odpowiedź."}
+            </p>
+            <Markdown>{answered.explanation_md}</Markdown>
+            {answered.state.status === "finished" ? (
               <button
                 type="button"
-                className={styles.secondary}
-                onClick={() => setPhase({ ...asking, confirmResign: false })}
+                className={styles.button}
+                onClick={() => setPhase({ kind: "finished", state: answered.state })}
               >
-                Wróć do gry
+                Zobacz wynik
               </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              className={styles.secondary}
-              disabled={locked || asking.busy}
-              onClick={() => setPhase({ ...asking, confirmResign: true })}
-            >
-              Zrezygnuj i zachowaj wynik
-            </button>
-          )}
-        </>
-      )}
-
-      {answered && (
-        <div role="status" className={styles.feedback}>
-          <p className={answered.is_correct ? styles.goodText : styles.badText}>
-            {answered.is_correct ? "Dobrze!" : "Niestety, to nie ta odpowiedź."}
-          </p>
-          <Markdown>{answered.explanation_md}</Markdown>
-          {answered.state.status === "finished" ? (
-            <button
-              type="button"
-              className={styles.button}
-              onClick={() => setPhase({ kind: "finished", state: answered.state })}
-            >
-              Zobacz wynik
-            </button>
-          ) : (
-            // The next question is requested only now: its clock starts when it is served, so
-            // prefetching it behind the explanation would burn the player's time.
-            <button type="button" className={styles.button} onClick={() => void load(answered.state)}>
-              Następne pytanie
-            </button>
-          )}
-        </div>
-      )}
-    </form>
+            ) : (
+              // The next question is requested only now: its clock starts when it is served, so
+              // prefetching it behind the explanation would burn the player's time.
+              <button type="button" className={styles.button} onClick={() => void load(answered.state)}>
+                Następne pytanie
+              </button>
+            )}
+          </div>
+        )}
+      </form>
+      {/* Outside the form: HTML does not allow a <form> inside a <form>. */}
+      {answered && <ReportQuestion key={question.question_id} questionId={question.question_id} />}
+    </>
   );
 }
 

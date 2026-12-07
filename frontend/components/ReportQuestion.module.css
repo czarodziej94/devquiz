@@ -1,0 +1,12 @@
+.root { max-width: 40rem; margin-top: 0.5rem; }
+.toggle { padding: 0.35rem 0.8rem; border-radius: 6px; border: 1px solid #8886; background: transparent; color: inherit; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.form { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; border: 1px solid #8884; border-radius: 6px; }
+.field { display: flex; flex-direction: column; gap: 0.3rem; }
+.field select, .field textarea { font: inherit; padding: 0.4rem 0.5rem; border-radius: 6px; border: 1px solid #8886; background: transparent; color: inherit; }
+.field textarea { min-height: 5rem; resize: vertical; }
+.hint { font-size: 0.85rem; opacity: 0.7; }
+.actions { display: flex; gap: 0.5rem; }
+.primary { padding: 0.45rem 0.9rem; border-radius: 6px; border: 0; background: #2563eb; color: #fff; font: inherit; cursor: pointer; }
+.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.secondary { padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid #8886; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.error { color: #cf222e; }

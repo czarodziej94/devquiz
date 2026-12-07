@@ -185,6 +185,19 @@ describe("LadderScreen: lifelines", () => {
 });
 
 describe("LadderScreen: playing and finishing", () => {
+  it("offers reporting only after the answer, so a timed question is never interrupted", async () => {
+    const user = setup();
+    await open(question(1));
+    api.POST.mockResolvedValueOnce(ok(answer(1, false, state(1, "active", ["swap"], 0))));
+    expect(screen.queryByRole("button", { name: "Zgłoś błąd w pytaniu" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByLabelText("Opcja B"));
+    await user.click(screen.getByRole("button", { name: "Sprawdź" }));
+
+    const report = await screen.findByRole("button", { name: "Zgłoś błąd w pytaniu" });
+    expect(report.closest("form")).toBeNull();
+  });
+
   it("shows the difficulty, the score and the explanation, then loads the next question", async () => {
     const user = setup();
     await open(question(1, { difficulty: 4 }));
