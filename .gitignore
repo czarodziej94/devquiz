@@ -31,3 +31,6 @@ pgdata/
 .DS_Store
 .idea/
 .vscode/
+
+# Local dev logs (scripts/dev.sh)
+.dev/
