@@ -297,10 +297,167 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Questions */
+        get: operations["list_questions_api_admin_questions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/questions/{question_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Question */
+        get: operations["get_question_api_admin_questions__question_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch Question */
+        patch: operations["patch_question_api_admin_questions__question_id__patch"];
+        trace?: never;
+    };
+    "/api/admin/questions/{question_id}/translations/{locale}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Translation */
+        put: operations["put_translation_api_admin_questions__question_id__translations__locale__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/questions/{question_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Set Question Status */
+        post: operations["set_question_status_api_admin_questions__question_id__status_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Reports */
+        get: operations["list_reports_api_admin_reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/{report_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Report */
+        post: operations["resolve_report_api_admin_reports__report_id__status_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Categories */
+        get: operations["list_categories_api_admin_categories_get"];
+        put?: never;
+        /** Create Category */
+        post: operations["create_category_api_admin_categories_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categories/{category_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch Category */
+        patch: operations["patch_category_api_admin_categories__category_id__patch"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdminCategory */
+        AdminCategory: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Track Slug */
+            track_slug: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Is Locked By Default */
+            is_locked_by_default: boolean;
+            /** Unlock Points */
+            unlock_points: number | null;
+            questions: components["schemas"]["QuestionCounts"];
+        };
         /** AnswerIn */
         AnswerIn: {
             /** Position */
@@ -322,6 +479,22 @@ export interface components {
             explanation_md: string;
             state: components["schemas"]["GameStateOut"];
         };
+        /** CategoryCreate */
+        CategoryCreate: {
+            /** Track Slug */
+            track_slug: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * Is Locked By Default
+             * @default false
+             */
+            is_locked_by_default: boolean;
+            /** Unlock Points */
+            unlock_points?: number | null;
+        };
         /** CategoryOut */
         CategoryOut: {
             /** Slug */
@@ -336,6 +509,29 @@ export interface components {
             unlock_points: number | null;
             /** Playable */
             playable: boolean;
+        };
+        /** CategoryPatch */
+        CategoryPatch: {
+            /** Name */
+            name?: string | null;
+            /** Is Locked By Default */
+            is_locked_by_default?: boolean | null;
+            /** Unlock Points */
+            unlock_points?: number | null;
+        };
+        /** CategoryRef */
+        CategoryRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Track Slug */
+            track_slug: string;
         };
         /** CategoryStatOut */
         CategoryStatOut: {
@@ -515,6 +711,75 @@ export interface components {
             /** Games */
             games: components["schemas"]["GameHistoryItemOut"][];
         };
+        /** QuestionCounts */
+        QuestionCounts: {
+            /**
+             * Draft
+             * @default 0
+             */
+            draft: number;
+            /**
+             * Approved
+             * @default 0
+             */
+            approved: number;
+            /**
+             * Retired
+             * @default 0
+             */
+            retired: number;
+        };
+        /** QuestionDetail */
+        QuestionDetail: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** External Id */
+            external_id: string;
+            category: components["schemas"]["CategoryRef"];
+            /** Difficulty */
+            difficulty: number;
+            /** Correct Index */
+            correct_index: number;
+            /** Time Limit S */
+            time_limit_s: number;
+            status: components["schemas"]["QuestionStatus"];
+            source: components["schemas"]["QuestionSource"];
+            /** Source Url */
+            source_url: string;
+            /** Open Reports */
+            open_reports: number;
+            /** Translations */
+            translations: components["schemas"]["TranslationOut"][];
+        };
+        /** QuestionList */
+        QuestionList: {
+            /** Items */
+            items: components["schemas"]["QuestionListItem"][];
+            /** Has More */
+            has_more: boolean;
+        };
+        /** QuestionListItem */
+        QuestionListItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** External Id */
+            external_id: string;
+            category: components["schemas"]["CategoryRef"];
+            /** Difficulty */
+            difficulty: number;
+            status: components["schemas"]["QuestionStatus"];
+            source: components["schemas"]["QuestionSource"];
+            /** Body Preview */
+            body_preview: string | null;
+            /** Open Reports */
+            open_reports: number;
+        };
         /** QuestionOut */
         QuestionOut: {
             /** Position */
@@ -542,11 +807,79 @@ export interface components {
              */
             hidden_options: number[];
         };
+        /**
+         * QuestionPatch
+         * @description Only the fields that are sent change. Status has its own endpoint.
+         */
+        QuestionPatch: {
+            /** Category Id */
+            category_id?: string | null;
+            /** Difficulty */
+            difficulty?: number | null;
+            /** Correct Index */
+            correct_index?: number | null;
+            /** Time Limit S */
+            time_limit_s?: number | null;
+            /** Source Url */
+            source_url?: string | null;
+        };
+        /** QuestionRef */
+        QuestionRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** External Id */
+            external_id: string;
+            status: components["schemas"]["QuestionStatus"];
+            /** Category Name */
+            category_name: string;
+            /** Body Preview */
+            body_preview: string | null;
+        };
+        /**
+         * QuestionSource
+         * @enum {string}
+         */
+        QuestionSource: "ai" | "manual";
+        /**
+         * QuestionStatus
+         * @enum {string}
+         */
+        QuestionStatus: "draft" | "approved" | "retired";
         /** ReportIn */
         ReportIn: {
             reason: components["schemas"]["ReportReason"];
             /** Comment */
             comment?: string | null;
+        };
+        /** ReportItem */
+        ReportItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            question: components["schemas"]["QuestionRef"];
+            reason: components["schemas"]["ReportReason"];
+            /** Comment */
+            comment: string | null;
+            status: components["schemas"]["ReportStatus"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Reporter */
+            reporter: string | null;
+        };
+        /** ReportList */
+        ReportList: {
+            /** Items */
+            items: components["schemas"]["ReportItem"][];
+            /** Has More */
+            has_more: boolean;
         };
         /** ReportOut */
         ReportOut: {
@@ -562,6 +895,14 @@ export interface components {
          * @enum {string}
          */
         ReportReason: "wrong_answer" | "unclear" | "outdated" | "typo" | "other";
+        /** ReportResolveIn */
+        ReportResolveIn: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "resolved" | "dismissed";
+        };
         /**
          * ReportStatus
          * @enum {string}
@@ -586,12 +927,36 @@ export interface components {
          * @enum {string}
          */
         SessionStatus: "active" | "finished" | "abandoned";
+        /** StatusIn */
+        StatusIn: {
+            status: components["schemas"]["QuestionStatus"];
+        };
         /** TrackOut */
         TrackOut: {
             /** Slug */
             slug: string;
             /** Name */
             name: string;
+        };
+        /** TranslationIn */
+        TranslationIn: {
+            /** Body Md */
+            body_md: string;
+            /** Options */
+            options: string[];
+            /** Explanation Md */
+            explanation_md: string;
+        };
+        /** TranslationOut */
+        TranslationOut: {
+            /** Locale */
+            locale: string;
+            /** Body Md */
+            body_md: string;
+            /** Options */
+            options: string[];
+            /** Explanation Md */
+            explanation_md: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -1112,6 +1477,337 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_questions_api_admin_questions_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["QuestionStatus"] | null;
+                category_id?: string | null;
+                difficulty?: number | null;
+                q?: string | null;
+                has_open_reports?: boolean | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_question_api_admin_questions__question_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_question_api_admin_questions__question_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_translation_api_admin_questions__question_id__translations__locale__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+                locale: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranslationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_question_status_api_admin_questions__question_id__status_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatusIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_reports_api_admin_reports_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["ReportStatus"] | null;
+                question_id?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_report_api_admin_reports__report_id__status_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportResolveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportItem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_categories_api_admin_categories_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"][];
+                };
+            };
+        };
+    };
+    create_category_api_admin_categories_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_category_api_admin_categories__category_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                category_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"];
                 };
             };
             /** @description Validation Error */
