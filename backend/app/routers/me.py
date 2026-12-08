@@ -1,12 +1,12 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_session
 from app.deps import Clock, CurrentUser
 from app.schemas.me import MeOut, MePatch, MeReviewsOut, MeStatsOut
-from app.services import auth, reviews, stats
+from app.services import account, auth, reviews, stats, user_session
 
 router = APIRouter(prefix="/api/me", tags=["me"])
 
@@ -50,3 +50,13 @@ async def get_stats(user: CurrentUser, session: Db) -> MeStatsOut:
 @router.get("/reviews")
 async def get_reviews(user: CurrentUser, session: Db, clock: Clock) -> MeReviewsOut:
     return await reviews.overview(session, user.id, clock)
+
+
+@router.delete("", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_me(user: CurrentUser, session: Db) -> Response:
+    """Erase the account (anonymize it, see ``services.account``). Irreversible."""
+    await account.anonymize_user(session, user)
+    await session.commit()
+    response = Response(status_code=status.HTTP_204_NO_CONTENT)
+    user_session.clear_cookie(response)
+    return response

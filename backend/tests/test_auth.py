@@ -93,7 +93,8 @@ async def test_deleted_account_cannot_log_in(db_session: AsyncSession) -> None:
 
 
 @pytest.mark.parametrize(
-    ("method", "path"), [("GET", "/api/me"), ("PATCH", "/api/me"), ("GET", "/api/me/stats")]
+    ("method", "path"),
+    [("GET", "/api/me"), ("PATCH", "/api/me"), ("DELETE", "/api/me"), ("GET", "/api/me/stats")],
 )
 async def test_me_endpoints_return_401_without_a_session(
     api: AsyncClient, method: str, path: str
