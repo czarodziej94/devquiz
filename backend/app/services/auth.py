@@ -17,6 +17,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import GameSession, OAuthAccount, User, UserSession
+from app.services import nicknames
 
 SESSION_TTL = timedelta(days=30)
 NICK_RE = re.compile(r"^[\w-]{3,20}$")
@@ -39,6 +40,10 @@ class InvalidNickname(AuthError):
 
 
 class NicknameTaken(AuthError):
+    pass
+
+
+class NicknameNotAllowed(AuthError):
     pass
 
 
@@ -144,6 +149,8 @@ async def set_display_name(session: AsyncSession, user: User, nick: str) -> User
     nick = nick.strip()
     if not NICK_RE.fullmatch(nick):
         raise InvalidNickname()
+    if not nicknames.is_allowed(nick):
+        raise NicknameNotAllowed()
     taken = await session.scalar(
         select(User.id).where(func.lower(User.display_name) == nick.lower(), User.id != user.id)
     )

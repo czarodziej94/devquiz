@@ -37,6 +37,10 @@ async def patch_me(body: MePatch, user: CurrentUser, session: Db) -> MeOut:
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT, detail="InvalidNickname"
         ) from exc
+    except auth.NicknameNotAllowed as exc:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, detail="NicknameNotAllowed"
+        ) from exc
     except auth.NicknameTaken as exc:
         raise HTTPException(status.HTTP_409_CONFLICT, detail="NicknameTaken") from exc
     await session.commit()

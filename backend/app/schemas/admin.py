@@ -14,6 +14,10 @@ NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
+class NicknameReset(BaseModel):
+    display_name: NonEmpty
+
+
 class CategoryRef(BaseModel):
     id: UUID
     slug: str

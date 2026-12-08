@@ -105,6 +105,14 @@ async def resolve_report(
     return await _run(content.resolve_report(session, report_id, body.status))
 
 
+# --- users ---------------------------------------------------------------------------------
+
+
+@router.post("/users/reset-nickname", status_code=204)
+async def reset_nickname(body: schemas.NicknameReset, session: Db) -> None:
+    await _run(content.reset_nickname(session, body.display_name))
+
+
 # --- categories -----------------------------------------------------------------------------
 
 

@@ -56,6 +56,10 @@ class ReportNotFound(AdminError):
     status_code = 404
 
 
+class UserNotFound(AdminError):
+    status_code = 404
+
+
 class ReportNotOpen(AdminError):
     status_code = 409
 
@@ -441,3 +445,20 @@ async def patch_category(
         (c.questions for c in await list_categories(session) if c.id == category.id), None
     )
     return _admin_category(category, track_slug or "", counts)
+
+
+# ------------------------------------------------------------------------------------------ users
+
+
+async def reset_nickname(session: AsyncSession, nick: str) -> None:
+    """Clear a public nick that should not be shown (the player picks a new one at next login).
+
+    The account stays; without a nick it leaves the leaderboard and cannot start a ladder.
+    """
+    user = await session.scalar(
+        select(User).where(func.lower(User.display_name) == nick.lower(), User.deleted_at.is_(None))
+    )
+    if user is None:
+        raise UserNotFound()
+    user.display_name = None
+    await session.commit()

@@ -33,6 +33,7 @@ ADMIN_ROUTES: list[tuple[str, str, dict | None]] = [
     ("GET", "/api/admin/categories", None),
     ("POST", "/api/admin/categories", {"track_slug": "x", "slug": "y", "name": "Y"}),
     ("PATCH", f"/api/admin/categories/{ZERO}", {"name": "Z"}),
+    ("POST", "/api/admin/users/reset-nickname", {"display_name": "x"}),
 ]
 
 
