@@ -8,7 +8,7 @@ Everything below was created once with `gcloud` (no Terraform at this stage). No
 | Region | `europe-west1` | for everything |
 | Budget | `devquiz-monthly`, 80 PLN | alerts at 50/90/100 %; alerts only, does not stop spending |
 | Artifact Registry | `devquiz` (Docker) | cleanup policy: `artifact-registry-cleanup.json` |
-| Cloud SQL | `devquiz-db`, PostgreSQL 17, `db-f1-micro`, 10 GB SSD, zonal, **no backups yet** | enable backups in stage 6 |
+| Cloud SQL | `devquiz-db`, PostgreSQL 17, `db-f1-micro`, 10 GB SSD, zonal | backups enabled 2026-12-08: daily 01:00 UTC, 7 kept, point-in-time recovery with 7 days of logs |
 | Secret Manager | `database-url` | `postgresql+asyncpg://...` URL using the Cloud SQL socket |
 | Secret Manager | `session-secret`, `google-client-id`, `google-client-secret`, `github-client-id`, `github-client-secret` | `session-secret` signs the OAuth state cookie (random, from stage 2); the OAuth app credentials come from the Google and GitHub consoles (stage 3). `admin-password` is no longer used: the panel is for accounts with `is_admin` (`python -m app.cli.make_admin`) |
 | Cloud Run services | `devquiz-api`, `devquiz-web` | `min-instances=0`, `max-instances=2` |

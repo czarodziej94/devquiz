@@ -92,10 +92,11 @@ Opcje są tasowane przy każdym wydaniu pytania. Permutacja trafia do `game_answ
 | `POST /games/{id}/resign` | koniec drabinki z zachowaniem wyniku (po upływie czasu pytania liczone jak przekroczenie czasu) |
 | `GET /leaderboard` | publiczny; `scope` (`season`/`all_time`), `track_slug` z `category_slug`, `limit` (do 100), `offset`; odpowiedź ma `has_more` zamiast sumy |
 | `GET /auth/{provider}/login`, `GET /auth/{provider}/callback`, `POST /auth/logout` | OAuth |
-| `GET /me`, `PATCH /me`, `DELETE /me` | profil, zmiana nicku, usunięcie konta |
+| `GET /me`, `PATCH /me`, `DELETE /me` | profil, zmiana nicku (422 `InvalidNickname` lub `NicknameNotAllowed`), usunięcie konta (204, anonimizacja) |
 | `GET /me/stats`, `GET /me/reviews` | statystyki per kategoria; powtórki: `due_count`, `scheduled_count`, `next_due_at`, zaległe per kategoria (bez treści pytań) |
+| `GET /daily-question`, `POST /daily-question/answer` | pytanie dnia, bez logowania i bez stanu. `GET` zwraca pytanie bez klucza (`question_id`, `category_name`, `difficulty`, `body_md`, `options`); `POST` z `question_id` i `chosen_index` (wyświetlony) zwraca `is_correct`, `correct_index` i wyjaśnienie. Pytanie z poprzedniego dnia: 409 `DailyQuestionExpired`; brak pytań: 404 `NoDailyQuestion` |
 | `POST /questions/{id}/report` | zgłoszenie błędu (`reason`, `comment`); tylko pytanie, które gracz dostał w swojej grze (inne: 404); drugie otwarte zgłoszenie: 409 `ReportAlreadyOpen` |
-| `/admin/*` | tylko `is_admin`: 401 bez sesji, 403 dla zwykłego użytkownika. Pytania (lista z filtrami, szczegóły, edycja, tłumaczenia, status), zgłoszenia, kategorie (lista, tworzenie, edycja progu). Zwraca `correct_index` (patrz niezmiennik w sekcji 7) |
+| `/admin/*` | tylko `is_admin`: 401 bez sesji, 403 dla zwykłego użytkownika. Pytania (lista z filtrami, szczegóły, edycja, tłumaczenia, status), zgłoszenia, kategorie (lista, tworzenie, edycja progu), `POST /admin/users/reset-nickname` (czyści nick). Zwraca `correct_index` (patrz niezmiennik w sekcji 7) |
 
 Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `position` zwraca pierwszy wynik; `position` w żądaniu chroni przed odpowiedzią na następne pytanie przy ponowieniu). Sesja anonimowa jest identyfikowana losowym tokenem w ciasteczku.
 
@@ -104,7 +105,7 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - Odpowiedzi i czas waliduje wyłącznie serwer; `correct_index` nie pojawia się w żadnej odpowiedzi dla gracza przed `POST /answer`. Wyjątkiem jest API admina (`/api/admin/*`), dostępne tylko dla `is_admin`: bez klucza nie da się edytować pytań.
 - OAuth: parametr `state`, konta łączone po e-mailu tylko gdy dostawca potwierdza weryfikację adresu.
 - Ciasteczko sesji: `HttpOnly`, `Secure`, `SameSite=Lax`; żądania modyfikujące sprawdzają nagłówek `Origin`.
-- Rate limiting na `/auth/*`, `POST /games`, `POST /answer`, `POST /report`.
+- Rate limiting na `/auth/*`, `POST /games`, `POST /answer`, `/lifeline`, `/resign`, `POST /report`, `PATCH`/`DELETE /me`, pytanie dnia oraz globalny sufit per IP; przekroczenie to 429 `RateLimited` z `Retry-After` (szczegóły w „Ustalenia z etapu 6”).
 - Ranking: jedna aktywna drabinka na użytkownika, duża pula pytań, losowanie, sezony.
 - RODO: przechowujemy e-mail i identyfikator dostawcy; publiczny jest tylko `display_name`. `DELETE /me` anonimizuje konto i usuwa je z rankingu. Polityka prywatności przed publicznym startem.
 - Sekrety w Secret Manager, nigdy w repo.
@@ -128,7 +129,7 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 ### Ustalenia z etapu 1
 
 - Projekt GCP `devquiz-app-2026`, region `europe-west1` dla wszystkiego. Konto rozliczeniowe jest w PLN, więc budżet jest w PLN: 80 PLN miesięcznie (progi 50/90/100%), co odpowiada górnej granicy 20 USD.
-- Cloud SQL: PostgreSQL 17, edycja Enterprise, `db-f1-micro` (współdzielony rdzeń, bez SLA), 10 GB SSD, jedna strefa, **bez kopii zapasowych do etapu 6**. Koszt ok. 35–40 PLN miesięcznie, dopóki instancja działa.
+- Cloud SQL: PostgreSQL 17, edycja Enterprise, `db-f1-micro` (współdzielony rdzeń, bez SLA), 10 GB SSD, jedna strefa, kopie zapasowe włączone w etapie 6 (2026-12-08). Koszt ok. 35–40 PLN miesięcznie, dopóki instancja działa.
 - Usługa `api` jest publiczna (`--allow-unauthenticated`): rewrites w Next.js nie dołączają tokenu IAM. Ochroną są rate limiting i sprawdzanie `Origin` (etap 6 i sekcja 7).
 - Rewrites w Next.js są ustalane przy buildzie, więc `API_URL` jest argumentem budowania obrazu `web`, a obraz jest przypisany do jednego środowiska. Serwerowy `fetch` używa osobnej zmiennej `API_INTERNAL_URL` (runtime).
 - Migracje: Cloud Run Job `devquiz-migrate` (ten sam obraz co `api`, polecenie `alembic upgrade head`) uruchamiany w pipeline przed wdrożeniem `api`. Odrzucone: migracje przy starcie kontenera (wyścig między instancjami).
@@ -179,6 +180,20 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - **API admina** (`/api/admin/*`): zależność `admin_user` na całym routerze, a test porównuje trasy ze schematem OpenAPI z macierzą 401/403, więc nowa trasa bez wiersza w macierzy wywala test. Pytania nie są usuwane, tylko wycofywane; zatwierdzić można pytanie z tłumaczeniem w domyślnym języku. `game_answers.is_correct` jest zapisane w chwili odpowiedzi, więc zmiana `correct_index` albo wycofanie nie przepisuje historii. Widok zgłoszeń pokazuje nick zgłaszającego, nigdy e-mail.
 - Tworzenie pojedynczych pytań ręcznie (SQLAdmin to umiał, usunięty w etapie 6) nie ma odpowiednika w API admina; treść wchodzi importem z `content/`.
 
+### Ustalenia z etapu 6
+
+- **Rate limiting** (`app/ratelimit.py`): okno przesuwne w pamięci instancji. Dwa kubełki na trasę: per tożsamość (id użytkownika albo hash tokenu `dq_anon`) i hojniejszy per IP (anonim może losować nowe tokeny, a za jednym IP bywa wiele osób). Wartości startowe na minutę (identyfikator / IP): `POST /games` 15/60, `/answer` 90/300, `/lifeline` i `/resign` 30/120, `/report` 10/30, `PATCH`/`DELETE /me` 10/30, `/auth/*` 20 per IP, pytanie dnia 60 per IP, globalnie 600 per IP. Wybrane rozumowaniem, nie pomiarem: po starcie przejrzeć w logach liczbę ostrzeżeń `rate limited`. Przybliżenie: do 2 instancji, więc realny limit do 2 razy wyższy, a restart zeruje liczniki. Odrzucone: Redis/Memorystore (drożej niż cała baza) i liczniki w Postgresie (zapis przy każdym żądaniu na najsłabszej instancji).
+- **IP klienta**: `X-Forwarded-For` liczony od prawej, `TRUSTED_PROXY_HOPS=2` na prod (pomiar 2026-12-08: łańcuch na `api` to `<klient>, <instancja web>`; Next.js niczego nie dopisuje). Znana luka: `api` jest publiczne, więc kto woła je bezpośrednio z pominięciem `web`, kontroluje czytany wpis i omija kubełki IP (kubełki per tożsamość zostają). Zamknięcie wymagałoby wspólnego sekretu między `web` i `api` albo IAM; poza zakresem.
+- **`DELETE /me`** (`services/account.py`): anonimizacja w jednej transakcji. Kasuje `user_sessions`, `oauth_accounts`, `entitlements` i `user_question_state`; zeruje `question_reports.comment` (wolny tekst); porzuca aktywne gry; w `users` e-mail zastępuje `deleted-<id>@deleted.invalid`, nick NULL, `is_admin` false, `deleted_at` ustawione. Historia gier zostaje bez możliwości powiązania z osobą, konto znika z rankingu. Ponowne logowanie tym samym dostawcą tworzy zupełnie nowe konto (decyzja: nie blokujemy, bo blokada wymagałaby trzymania skrótu e-maila, który nadal jest daną osobową). Dane z usuniętego konta mogą żyć w kopiach zapasowych do 7 dni.
+- **SQLAdmin usunięty**: jego akcje były trasami `GET` na ciasteczku sesji, wyłączonymi z kontroli `Origin`, więc spreparowany link mógł zatwierdzić lub wycofać pytania. Kontrola `Origin` obejmuje teraz wszystkie trasy. Tworzenie pojedynczych pytań ręcznie nadal bez odpowiednika (treść wchodzi importem).
+- **Logi**: JSON na stdout z polem `severity` (Cloud Logging) i `request_id`; każda odpowiedź ma nagłówek `X-Request-ID` generowany przez serwer. Bez e-maili, nicków, tokenów i adresów IP w komunikatach aplikacji (Cloud Run loguje IP w swoim logu żądań; retencja `_Default` 30 dni).
+- **Nagłówki** (`frontend/lib/securityHeaders.ts`): HSTS, `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` i częściowe CSP (`frame-ancestors`, `base-uri`, `form-action`, `object-src`). Pełne `script-src` wymaga nonce i kłóci się z `cacheComponents`: otwarta decyzja. `x-powered-by` wyłączony.
+- **Moderacja nicków** (`services/nicknames.py`): lista zakazanych fragmentów (PL i EN, po normalizacji: małe litery, bez diakrytyków, cyfry jako litery, bez separatorów) i nazwy zastrzeżone (`admin`, `devquiz`...) dopasowywane w całości. Nick, który prześlizgnie się przez listę, czyści admin w `/admin/users`. Listę musi przejrzeć człowiek.
+- **Pytanie dnia** (`services/daily.py`): bez tabeli i migracji. Wybór: zatwierdzone pytanie z otwartej kategorii o najmniejszym `md5(data || id)`, data w strefie `Europe/Warsaw`; kolejność opcji losowana z ziarna `data:id`, więc `GET` i sprawdzenie zgadzają się bez zapisu. Odrzucone: `hash(data) mod N` (zmieniałoby pytanie w ciągu dnia przy zatwierdzaniu). Nie daje punktów (niezmiennik: punkty tylko z drabinki); odpowiedź można ponawiać.
+- **Kopie zapasowe Cloud SQL** włączone 2026-12-08: dzienne o 01:00 UTC, 7 sztuk, odtwarzanie do punktu w czasie, logi 7 dni.
+- **Strona startowa**: pytanie dnia, metadane OG i Twitter, obraz OG bez polskich znaków (czcionka `ImageResponse`), `robots.txt`, `sitemap.xml`. `SITE_URL` jest argumentem budowania obrazu `web` (jak `API_URL`), bo metadane powstają przy buildzie.
+- **Polityka prywatności i regulamin**: szkice w `/privacy` i `/terms` opisujące to, co robi kod, z polami `[DO UZUPEŁNIENIA]` i widoczną notą „wersja robocza”. Wymagają weryfikacji prawnej (administrator danych, podstawy prawne, podmioty przetwarzające, odpowiedzialność, prawo właściwe).
+
 ## 10. Etapy
 
 Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.md`.
@@ -197,19 +212,26 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Model monetyzacji.
 - Docelowa nazwa i domena.
 - System tłumaczeń interfejsu (pliki tłumaczeń); na etapie 1 napisy są wpisane na sztywno w kodzie.
-- Włączenie kopii zapasowych Cloud SQL i odtwarzania do punktu w czasie (etap 6; do tego czasu baza nie ma kopii).
 - Polityka czyszczenia Artifact Registry (zastosowana: 5 najnowszych wersji, starsze niż 14 dni usuwane); sprawdzić po kilku wdrożeniach, czy nie usuwa obrazu aktualnie wdrożonej rewizji.
 - Przejście infrastruktury na Terraform (na razie zasoby założone ręcznie przez `gcloud`, opisane w `infra/README.md`).
-- Sprzątanie wygasłych wierszy `user_sessions` (na razie tylko ignorowane przy odczycie) i moderacja nicków (etap 6).
+- Sprzątanie wygasłych wierszy `user_sessions` (na razie tylko ignorowane przy odczycie; `DELETE /me` czyści sesje usuwanego konta).
 - Pomijanie pytań w trybie nauki (zgłoszone przy testach etapu 2): czy pominięte pytanie wraca później w sesji i jak liczy się w podsumowaniu.
 - Pytanie zamienione kołem nie jest zapisywane jako „widziane” do reguły 30 dni (znika z `game_answers`); pamięta je tylko ta gra.
-- Ograniczanie liczby gier (rate limit na `POST /games` i `/answer`) przeciw zwiadowi „zagraj i pomyl się celowo” oraz botom: etap 6.
 - Przegląd historycznych sezonów w rankingu (na razie tylko bieżący miesiąc) i pozycja zalogowanego gracza poza pierwszą stroną.
 - Przy bardzo dużej liczbie gier: tabela `user_best_scores` aktualizowana przy końcu gry zamiast zapytania po `game_sessions`.
 - Wyrównanie długości opcji w pierwotnych 180 pytaniach: poprawna odpowiedź jest najdłuższa w ok. 57% (w nowych kategoriach ok. 33%, losowo 25%).
 - Audyt zmian admina (kto i kiedy zatwierdził lub wycofał pytanie); na razie brak.
 - Wycofanie pytania w środku trwającej sesji powtórek: sesja nie ma czym się dokończyć (`NotEnoughQuestions`, 409).
-- Moderacja zgłoszeń przy dużej liczbie: limit zgłoszeń na użytkownika i sortowanie wg liczby zgłoszeń na pytanie (rate limit w etapie 6).
+- Moderacja zgłoszeń przy dużej liczbie: sortowanie wg liczby zgłoszeń na pytanie (limit 10 zgłoszeń na minutę na użytkownika jest od etapu 6).
 - Trzecie koło ratunkowe „podpowiedź” (krótka wskazówka naprowadzająca na poprawną odpowiedź, pomysł autora). Zmienia decyzję o kołach (dziś 50/50 i zamiana, każde raz na grę) i wymaga rozstrzygnięć: (1) treść: nowe pole `hint_md` w `question_translations`, napisane w potoku pytań i zatwierdzane przez człowieka; podpowiedź nie może zdradzać odpowiedzi wprost, więc jej jakość to ryzyko treści, a nie kodu; (2) pytania bez podpowiedzi: koło niedostępne dla takiego pytania, więc dostępność jest per pytanie (dziś `lifelines_available` jest per gra); (3) serwer rozstrzyga: `POST /games/{id}/lifeline` z `type=hint` zwraca tekst i zapisuje użycie w `lifelines_used` per `position`, idempotentnie jak pozostałe, a `correct_index` nadal nie opuszcza serwera; (4) balans: trzy koła ułatwiają drabinkę przy tej samej puli 7800 pkt, więc rozważyć limit (np. dwa z trzech) albo osobną punktację; (5) tryb nauki: podpowiedź mogłaby być tam dostępna bez ograniczeń. Poza zakresem etapu 5.
 - Nazwy nowych kategorii powstają ze sluga (np. „Llm Rag”); do poprawienia w adminie.
 - Awaria lub konserwacja bazy w trakcie pytania drabinki kończy się przekroczeniem czasu, bo serwer nie przyjmie odpowiedzi (zaobserwowane 2026-12-07: konserwacja Cloud SQL, ok. 2 minuty bez bazy). Do rozważenia: okno konserwacji poza godzinami gry (zmiana w GCP do zatwierdzenia), a w etapie 6 wysoka dostępność lub wstrzymywanie zegara przy awarii.
+- Zwiad „zagraj i pomyl się celowo” w trybie nauki i przez pytanie dnia pozostaje możliwy w granicach limitów (odpowiedź po fakcie jest częścią produktu); ewentualne ukrywanie banku wymagałoby limitu dziennego per IP.
+- Limity żądań są wartościami startowymi z rozumowania: skalibrować po pierwszym tygodniu ruchu z filmików (liczba ostrzeżeń `rate limited` w logach).
+- Luka: bezpośrednie wołanie publicznego `api` z pominięciem `web` pozwala fałszować IP w limitach. Zamknięcie: wspólny sekret `web`-`api` albo `api` za IAM z tokenem w rewrite.
+- Pełne CSP z `script-src` i nonce (kłóci się z `cacheComponents`).
+- Alerty i metryki w Cloud Monitoring (5xx, opóźnienia, niedostępność bazy, liczba 429) oraz adres powiadomień: do ustawienia (zadanie etapu 6).
+- Próba odtworzenia bazy z kopii: do przećwiczenia po powstaniu pierwszej kopii (zadanie etapu 6).
+- Polityka prywatności i regulamin: szkice do weryfikacji prawnej; uzupełnić dane administratora i usunąć notę „wersja robocza”.
+- Lista zakazanych nicków wymaga przeglądu człowieka i rozbudowy na podstawie realnych nicków; widok listy graczy w panelu admina (dziś tylko czyszczenie nicku po nicku).
+- Domena własna i `SITE_URL`/`PUBLIC_BASE_URL`: po zmianie domeny przebudować obraz `web` i zaktualizować dane w OAuth u Google i GitHuba.
