@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Full-bleed square: Android crops it with its own mask, so the mark stays in the middle 60%. -->
+  <rect width="512" height="512" fill="#0b1020"/>
+  <text x="256" y="320" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="210" fill="#9db4ff">{Q}</text>
+</svg>

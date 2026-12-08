@@ -192,6 +192,7 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - **Pytanie dnia** (`services/daily.py`): bez tabeli i migracji. Wybór: zatwierdzone pytanie z otwartej kategorii o najmniejszym `md5(data || id)`, data w strefie `Europe/Warsaw`; kolejność opcji losowana z ziarna `data:id`, więc `GET` i sprawdzenie zgadzają się bez zapisu. Odrzucone: `hash(data) mod N` (zmieniałoby pytanie w ciągu dnia przy zatwierdzaniu). Nie daje punktów (niezmiennik: punkty tylko z drabinki); odpowiedź można ponawiać.
 - **Kopie zapasowe Cloud SQL** włączone 2026-12-08: dzienne o 01:00 UTC, 7 sztuk, odtwarzanie do punktu w czasie, logi 7 dni.
 - **Strona startowa**: pytanie dnia, metadane OG i Twitter, obraz OG bez polskich znaków (czcionka `ImageResponse`), `robots.txt`, `sitemap.xml`. `SITE_URL` jest argumentem budowania obrazu `web` (jak `API_URL`), bo metadane powstają przy buildzie.
+- **Gra na telefonie (PWA)**: strona jest instalowalna (`app/manifest.ts`, ikony w `frontend/public/icons/` z `icon.svg`, `apple-touch-icon`, `theme-color`), otwiera się pełnoekranowo z ekranu głównego. Bez service workera: każdy ekran wymaga serwera (odpowiedzi i czas rozstrzyga serwer), więc tryb offline nic nie daje, a cache mógłby serwować stare strony po wdrożeniu. Układ sprawdzony w emulacji telefonu 390 px (strona startowa, nauka, ranking, ekran pytania): bez poziomego przewijania. Odrzucone: natywna aplikacja (drugi projekt, osobne OAuth, konta i recenzje sklepów).
 - **Polityka prywatności i regulamin**: szkice w `/privacy` i `/terms` opisujące to, co robi kod, z polami `[DO UZUPEŁNIENIA]` i widoczną notą „wersja robocza”. Wymagają weryfikacji prawnej (administrator danych, podstawy prawne, podmioty przetwarzające, odpowiedzialność, prawo właściwe).
 
 ## 10. Etapy
@@ -235,3 +236,4 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Polityka prywatności i regulamin: szkice do weryfikacji prawnej; uzupełnić dane administratora i usunąć notę „wersja robocza”.
 - Lista zakazanych nicków wymaga przeglądu człowieka i rozbudowy na podstawie realnych nicków; widok listy graczy w panelu admina (dziś tylko czyszczenie nicku po nicku).
 - Domena własna i `SITE_URL`/`PUBLIC_BASE_URL`: po zmianie domeny przebudować obraz `web` i zaktualizować dane w OAuth u Google i GitHuba.
+- Natywna aplikacja mobilna (React Native/Expo, sklepy): do rozważenia, gdy ruch z filmików pokaże potrzebę; do tego czasu PWA. Powiadomienia push i tryb offline wymagałyby service workera i osobnej decyzji.

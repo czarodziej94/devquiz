@@ -63,3 +63,15 @@ main a:not([class]) {
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Touch targets: links in running rows and the footer get a tap area of about 44px. */
+.site-footer {
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-footer a,
+.link-row a {
+  display: inline-block;
+  padding: 0.65rem 0.25rem;
+}

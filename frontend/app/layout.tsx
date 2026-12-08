@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
@@ -16,6 +16,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0b1020",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
@@ -27,6 +31,9 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
   },
+  // iOS ignores most of the manifest: these make 'Add to Home Screen' open without Safari chrome.
+  appleWebApp: { capable: true, title: SITE_NAME },
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION },
 };
 
@@ -39,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <UserBar />
         </Suspense>
         {children}
-        <footer style={{ padding: "1.5rem 1rem", fontSize: "0.9rem" }}>
+        <footer className="site-footer">
           <Link href="/terms">Regulamin</Link> · <Link href="/privacy">Polityka prywatności</Link>
         </footer>
       </body>

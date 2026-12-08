@@ -15,7 +15,7 @@ export default function Home() {
         <Daily />
       </Suspense>
 
-      <p>
+      <p className="link-row">
         <Link href="/learn">Tryb nauki</Link> · <Link href="/review">Powtórki</Link> ·{" "}
         <Link href="/ladder">Tryb rankingowy</Link> · <Link href="/ranking">Ranking</Link>
       </p>
