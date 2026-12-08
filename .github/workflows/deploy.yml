@@ -110,7 +110,8 @@ jobs:
       - name: Build and push web image
         run: |
           docker build -t "$REGISTRY/web:${{ github.sha }}" \
-            --build-arg API_URL="${{ steps.api.outputs.url }}" frontend
+            --build-arg API_URL="${{ steps.api.outputs.url }}" \
+            --build-arg SITE_URL="${{ steps.web.outputs.url }}" frontend
           docker push "$REGISTRY/web:${{ github.sha }}"
 
       - name: Deploy web

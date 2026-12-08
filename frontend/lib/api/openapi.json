@@ -97,6 +97,69 @@
         }
       }
     },
+    "/api/daily-question": {
+      "get": {
+        "tags": [
+          "daily"
+        ],
+        "summary": "Get Daily Question",
+        "operationId": "get_daily_question_api_daily_question_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyQuestionOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/daily-question/answer": {
+      "post": {
+        "tags": [
+          "daily"
+        ],
+        "summary": "Answer Daily Question",
+        "description": "Checked by the server, like every answer. No points, no state: anyone may try again.",
+        "operationId": "answer_daily_question_api_daily_question_answer_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyAnswerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyAnswerOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/games": {
       "post": {
         "tags": [
@@ -1689,6 +1752,93 @@
           "accuracy"
         ],
         "title": "CategoryStatOut"
+      },
+      "DailyAnswerIn": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Question Id"
+          },
+          "chosen_index": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Chosen Index"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question_id",
+          "chosen_index"
+        ],
+        "title": "DailyAnswerIn"
+      },
+      "DailyAnswerOut": {
+        "properties": {
+          "is_correct": {
+            "type": "boolean",
+            "title": "Is Correct"
+          },
+          "correct_index": {
+            "type": "integer",
+            "title": "Correct Index"
+          },
+          "explanation_md": {
+            "type": "string",
+            "title": "Explanation Md"
+          }
+        },
+        "type": "object",
+        "required": [
+          "is_correct",
+          "correct_index",
+          "explanation_md"
+        ],
+        "title": "DailyAnswerOut"
+      },
+      "DailyQuestionOut": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "question_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Question Id"
+          },
+          "category_name": {
+            "type": "string",
+            "title": "Category Name"
+          },
+          "difficulty": {
+            "type": "integer",
+            "title": "Difficulty"
+          },
+          "body_md": {
+            "type": "string",
+            "title": "Body Md"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Options"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "question_id",
+          "category_name",
+          "difficulty",
+          "body_md",
+          "options"
+        ],
+        "title": "DailyQuestionOut"
       },
       "GameCreate": {
         "properties": {

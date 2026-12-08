@@ -55,6 +55,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/daily-question": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Daily Question */
+        get: operations["get_daily_question_api_daily_question_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/daily-question/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer Daily Question
+         * @description Checked by the server, like every answer. No points, no state: anyone may try again.
+         */
+        post: operations["answer_daily_question_api_daily_question_answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/games": {
         parameters: {
             query?: never;
@@ -567,6 +604,46 @@ export interface components {
             /** Accuracy */
             accuracy: number;
         };
+        /** DailyAnswerIn */
+        DailyAnswerIn: {
+            /**
+             * Question Id
+             * Format: uuid
+             */
+            question_id: string;
+            /** Chosen Index */
+            chosen_index: number;
+        };
+        /** DailyAnswerOut */
+        DailyAnswerOut: {
+            /** Is Correct */
+            is_correct: boolean;
+            /** Correct Index */
+            correct_index: number;
+            /** Explanation Md */
+            explanation_md: string;
+        };
+        /** DailyQuestionOut */
+        DailyQuestionOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Question Id
+             * Format: uuid
+             */
+            question_id: string;
+            /** Category Name */
+            category_name: string;
+            /** Difficulty */
+            difficulty: number;
+            /** Body Md */
+            body_md: string;
+            /** Options */
+            options: string[];
+        };
         /** GameCreate */
         GameCreate: {
             mode: components["schemas"]["GameMode"];
@@ -1064,6 +1141,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CategoryOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_daily_question_api_daily_question_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyQuestionOut"];
+                };
+            };
+        };
+    };
+    answer_daily_question_api_daily_question_answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DailyAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyAnswerOut"];
                 };
             };
             /** @description Validation Error */

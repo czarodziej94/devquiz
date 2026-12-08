@@ -22,3 +22,7 @@ export type AdminQuestionDetail = components["schemas"]["QuestionDetail"];
 export type AdminTranslation = components["schemas"]["TranslationOut"];
 export type AdminReportItem = components["schemas"]["ReportItem"];
 export type AdminCategory = components["schemas"]["AdminCategory"];
+
+// Question of the day (public).
+export type DailyQuestion = components["schemas"]["DailyQuestionOut"];
+export type DailyAnswer = components["schemas"]["DailyAnswerOut"];
