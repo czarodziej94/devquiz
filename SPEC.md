@@ -18,7 +18,7 @@ Quiz a/b/c/d z wiedzy fullstack (start: ścieżka Python fullstack), z trybem na
 | Baza | PostgreSQL | Redis do rankingu: zbędny do czasu pomiarów |
 | Frontend | Next.js (App Router), TypeScript | HTMX: nie uczy Reacta; samo Next.js fullstack: backend w TS |
 | Auth | OAuth Google + GitHub w FastAPI (Authlib), sesja w ciasteczku httpOnly | Auth.js: dwa źródła prawdy; JWT w localStorage: XSS |
-| Admin | SQLAdmin do etapu 4, własny panel w etapie 5 | Własny panel od razu: opóźnia MVP |
+| Admin | własny panel (`/admin`, etap 5); SQLAdmin usunięty w etapie 6 | SQLAdmin: akcje `GET` na ciasteczku bez kontroli `Origin` (CSRF) |
 | Hosting | GCP: Cloud Run (API i frontend), Cloud SQL | Vercel + Railway: dwie platformy; VPS: więcej utrzymania |
 
 Struktura repo: `backend/`, `frontend/`, `content/` (pytania w JSON), `scripts/`, `infra/`, `docker-compose.yml`.
@@ -177,7 +177,7 @@ Zasady: `POST /answer` jest idempotentny (druga odpowiedź na tę samą `positio
 - **Poziomy trudności jako oś odblokowań** (pomysł „mieszane łatwe/średnie/trudne”): odłożone. Wymaga osobnego rankingu per poziom (te same 7800 pkt na łatwym poziomie zachęcają do nabijania), puli pytań po poziomach i rozstrzygnięcia, co z wejściem nowego gracza. `entitlements.resource_type` jest ogólny, więc `tier` można dodać bez zmiany tabeli.
 - **Zgłoszenia**: gracz może zgłosić tylko pytanie, które dostał w swojej grze (nieznane i niewidziane dają to samo 404), także wycofane. Odpowiedź z pytaniem zawiera `question_id`, żeby klient mógł zgłosić; nic nie zdradza o poprawnej opcji. Powody: `wrong_answer`, `unclear`, `outdated`, `typo`, `other` (komentarz wymagany, do 1000 znaków). Jedno otwarte zgłoszenie na parę użytkownik–pytanie pilnuje częściowy unikalny indeks.
 - **API admina** (`/api/admin/*`): zależność `admin_user` na całym routerze, a test porównuje trasy ze schematem OpenAPI z macierzą 401/403, więc nowa trasa bez wiersza w macierzy wywala test. Pytania nie są usuwane, tylko wycofywane; zatwierdzić można pytanie z tłumaczeniem w domyślnym języku. `game_answers.is_correct` jest zapisane w chwili odpowiedzi, więc zmiana `correct_index` albo wycofanie nie przepisuje historii. Widok zgłoszeń pokazuje nick zgłaszającego, nigdy e-mail.
-- Tworzenie pojedynczych pytań ręcznie (SQLAdmin to umiał) nie ma odpowiednika w API admina; treść wchodzi importem z `content/`.
+- Tworzenie pojedynczych pytań ręcznie (SQLAdmin to umiał, usunięty w etapie 6) nie ma odpowiednika w API admina; treść wchodzi importem z `content/`.
 
 ## 10. Etapy
 
@@ -210,7 +210,6 @@ Każdy etap kończy się wdrożoną, działającą wersją. Prompty w `PROMPTS.m
 - Audyt zmian admina (kto i kiedy zatwierdził lub wycofał pytanie); na razie brak.
 - Wycofanie pytania w środku trwającej sesji powtórek: sesja nie ma czym się dokończyć (`NotEnoughQuestions`, 409).
 - Moderacja zgłoszeń przy dużej liczbie: limit zgłoszeń na użytkownika i sortowanie wg liczby zgłoszeń na pytanie (rate limit w etapie 6).
-- Usunięcie SQLAdmin odłożone do czasu ręcznego sprawdzenia panelu admina przez autora. Funkcje SQLAdmin bez odpowiednika w panelu: ręczne tworzenie pojedynczych pytań i ścieżek (treść wchodzi importem z `content/`); edycja pytań, tłumaczeń, statusów i kategorii jest w panelu.
 - Trzecie koło ratunkowe „podpowiedź” (krótka wskazówka naprowadzająca na poprawną odpowiedź, pomysł autora). Zmienia decyzję o kołach (dziś 50/50 i zamiana, każde raz na grę) i wymaga rozstrzygnięć: (1) treść: nowe pole `hint_md` w `question_translations`, napisane w potoku pytań i zatwierdzane przez człowieka; podpowiedź nie może zdradzać odpowiedzi wprost, więc jej jakość to ryzyko treści, a nie kodu; (2) pytania bez podpowiedzi: koło niedostępne dla takiego pytania, więc dostępność jest per pytanie (dziś `lifelines_available` jest per gra); (3) serwer rozstrzyga: `POST /games/{id}/lifeline` z `type=hint` zwraca tekst i zapisuje użycie w `lifelines_used` per `position`, idempotentnie jak pozostałe, a `correct_index` nadal nie opuszcza serwera; (4) balans: trzy koła ułatwiają drabinkę przy tej samej puli 7800 pkt, więc rozważyć limit (np. dwa z trzech) albo osobną punktację; (5) tryb nauki: podpowiedź mogłaby być tam dostępna bez ograniczeń. Poza zakresem etapu 5.
 - Nazwy nowych kategorii powstają ze sluga (np. „Llm Rag”); do poprawienia w adminie.
 - Awaria lub konserwacja bazy w trakcie pytania drabinki kończy się przekroczeniem czasu, bo serwer nie przyjmie odpowiedzi (zaobserwowane 2026-12-07: konserwacja Cloud SQL, ok. 2 minuty bez bazy). Do rozważenia: okno konserwacji poza godzinami gry (zmiana w GCP do zatwierdzenia), a w etapie 6 wysoka dostępność lub wstrzymywanie zegara przy awarii.

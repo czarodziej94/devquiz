@@ -4,7 +4,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
-from app.admin import setup_admin
 from app.api_errors import register_error_handlers
 from app.config import get_settings
 from app.db import get_engine
@@ -37,7 +36,6 @@ app.include_router(questions_router)
 app.include_router(admin_router)
 register_error_handlers(app)
 _settings = get_settings()
-setup_admin(app, get_engine(), _settings)
 app.add_middleware(OriginCheckMiddleware, allowed_origin=_settings.public_base_url)
 # Holds only the OAuth ``state``/``nonce`` during the login redirect: short-lived, signed, and
 # scoped to /api/auth. The login session itself is the separate ``dq_session`` cookie.

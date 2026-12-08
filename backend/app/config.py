@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     # OAuth redirect URIs and the Origin check are built from this value.
     public_base_url: str = "http://localhost:3000"
 
-    # Signs the short-lived OAuth state cookie and the SQLAdmin session. Must be set in prod.
+    # Signs the short-lived OAuth state cookie. Must be set in prod.
     session_secret: str = DEV_SESSION_SECRET
 
     # An OAuth provider is enabled only when both its id and secret are set.

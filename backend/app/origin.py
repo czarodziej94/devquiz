@@ -11,8 +11,6 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from app.services import user_session
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
-# SQLAdmin has its own session handling and form flow.
-EXEMPT_PREFIXES = ("/api/sqladmin",)
 
 
 class OriginCheckMiddleware:
@@ -22,14 +20,9 @@ class OriginCheckMiddleware:
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] == "http" and scope["method"] not in SAFE_METHODS:
-            path: str = scope["path"]
             headers = dict(scope["headers"])
             has_session = f"{user_session.COOKIE_NAME}=".encode() in headers.get(b"cookie", b"")
-            if (
-                has_session
-                and not path.startswith(EXEMPT_PREFIXES)
-                and headers.get(b"origin") != self.allowed
-            ):
+            if has_session and headers.get(b"origin") != self.allowed:
                 response = JSONResponse({"detail": "BadOrigin"}, status_code=403)
                 await response(scope, receive, send)
                 return
