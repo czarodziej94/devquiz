@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./lib/securityHeaders";
 
 const nextConfig: NextConfig = {
   // Minimal self-contained server for the Docker image (.next/standalone).
@@ -12,6 +13,11 @@ const nextConfig: NextConfig = {
         destination: `${process.env.API_URL ?? "http://localhost:8000"}/api/:path*`,
       },
     ];
+  },
+  // Do not advertise the framework in every response.
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   cacheComponents: true,
   partialPrefetching: true,
