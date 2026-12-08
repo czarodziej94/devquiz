@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_session
 from app.deps import CurrentUser
+from app.ratelimit import limit
 from app.schemas.reports import ReportIn, ReportOut
 from app.services import reports
 
@@ -14,7 +15,11 @@ router = APIRouter(prefix="/api/questions", tags=["questions"])
 Db = Annotated[AsyncSession, Depends(get_session)]
 
 
-@router.post("/{question_id}/report", status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/{question_id}/report",
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(limit("report"))],
+)
 async def report_question(
     question_id: UUID, body: ReportIn, user: CurrentUser, session: Db
 ) -> ReportOut:

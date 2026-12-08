@@ -17,6 +17,11 @@ class Settings(BaseSettings):
     # OAuth redirect URIs and the Origin check are built from this value.
     public_base_url: str = "http://localhost:3000"
 
+    # How many entries at the END of X-Forwarded-For were added by our own infrastructure
+    # (see ratelimit.client_ip). 0 = ignore the header and use the connecting peer. Calibrated
+    # on prod from the "proxy chain" log line; wrong values weaken or over-tighten IP limits.
+    trusted_proxy_hops: int = 0
+
     # Signs the short-lived OAuth state cookie. Must be set in prod.
     session_secret: str = DEV_SESSION_SECRET
 

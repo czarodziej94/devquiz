@@ -48,3 +48,11 @@ async def api(client: AsyncClient, db_session: AsyncSession) -> AsyncClient:
     """The HTTP client wired to the test transaction instead of the global engine."""
     app.dependency_overrides[get_session] = lambda: db_session
     return client
+
+
+@pytest.fixture(autouse=True)
+def _fresh_rate_limits() -> None:
+    """Every test starts with empty counters, so tests never throttle each other."""
+    from app.ratelimit import limiter
+
+    limiter.reset()

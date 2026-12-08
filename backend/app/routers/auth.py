@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import Settings, get_settings
 from app.db import get_session
+from app.ratelimit import limit
 from app.services import anon_session, auth, user_session
 from app.services.auth import ProviderProfile
 
@@ -98,7 +99,7 @@ async def _google_profile(token: dict) -> ProviderProfile:
     )
 
 
-@router.get("/{provider}/login")
+@router.get("/{provider}/login", dependencies=[Depends(limit("auth"))])
 async def login(provider: str, request: Request) -> Response:
     client = _client(provider, get_oauth())
     # Without ``prompt`` both providers silently reuse the account the browser is already signed
@@ -108,7 +109,7 @@ async def login(provider: str, request: Request) -> Response:
     )
 
 
-@router.get("/{provider}/callback")
+@router.get("/{provider}/callback", dependencies=[Depends(limit("auth"))])
 async def callback(
     provider: str,
     request: Request,

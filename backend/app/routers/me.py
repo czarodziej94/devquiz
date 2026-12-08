@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_session
 from app.deps import Clock, CurrentUser
+from app.ratelimit import limit
 from app.schemas.me import MeOut, MePatch, MeReviewsOut, MeStatsOut
 from app.services import account, auth, reviews, stats, user_session
 
@@ -28,7 +29,7 @@ async def get_me(user: CurrentUser) -> MeOut:
     return me_out(user)
 
 
-@router.patch("")
+@router.patch("", dependencies=[Depends(limit("profile_write"))])
 async def patch_me(body: MePatch, user: CurrentUser, session: Db) -> MeOut:
     try:
         await auth.set_display_name(session, user, body.display_name)
@@ -52,7 +53,9 @@ async def get_reviews(user: CurrentUser, session: Db, clock: Clock) -> MeReviews
     return await reviews.overview(session, user.id, clock)
 
 
-@router.delete("", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(limit("profile_write"))]
+)
 async def delete_me(user: CurrentUser, session: Db) -> Response:
     """Erase the account (anonymize it, see ``services.account``). Irreversible."""
     await account.anonymize_user(session, user)

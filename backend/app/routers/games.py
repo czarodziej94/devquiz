@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import get_session
 from app.deps import OptionalUser
 from app.models.enums import GameMode
+from app.ratelimit import limit
 from app.schemas.game import (
     AnswerIn,
     AnswerOut,
@@ -69,7 +70,7 @@ def question_out(q: ServedQuestion) -> QuestionOut:
     )
 
 
-@router.post("", status_code=status.HTTP_201_CREATED)
+@router.post("", status_code=status.HTTP_201_CREATED, dependencies=[Depends(limit("game_start"))])
 async def create_game(
     body: GameCreate, request: Request, response: Response, engine: Engine, user: OptionalUser
 ) -> GameStateOut:
@@ -93,7 +94,7 @@ async def get_question(game_id: UUID, owner: OwnerDep, engine: Engine) -> Questi
     return question_out(await engine.current_question(game_id, owner))
 
 
-@router.post("/{game_id}/answer")
+@router.post("/{game_id}/answer", dependencies=[Depends(limit("answer"))])
 async def post_answer(game_id: UUID, body: AnswerIn, owner: OwnerDep, engine: Engine) -> AnswerOut:
     r = await engine.answer(game_id, owner, body.position, body.chosen_index)
     return AnswerOut(
@@ -106,7 +107,7 @@ async def post_answer(game_id: UUID, body: AnswerIn, owner: OwnerDep, engine: En
     )
 
 
-@router.post("/{game_id}/lifeline")
+@router.post("/{game_id}/lifeline", dependencies=[Depends(limit("lifeline"))])
 async def post_lifeline(
     game_id: UUID, body: LifelineIn, owner: OwnerDep, engine: Engine
 ) -> QuestionOut:
@@ -114,6 +115,6 @@ async def post_lifeline(
     return question_out(await engine.use_lifeline(game_id, owner, body.type, body.position))
 
 
-@router.post("/{game_id}/resign")
+@router.post("/{game_id}/resign", dependencies=[Depends(limit("lifeline"))])
 async def post_resign(game_id: UUID, owner: OwnerDep, engine: Engine) -> GameStateOut:
     return state_out(await engine.resign(game_id, owner))

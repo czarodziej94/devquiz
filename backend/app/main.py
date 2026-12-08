@@ -1,13 +1,14 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.api_errors import register_error_handlers
 from app.config import get_settings
 from app.db import get_engine
 from app.origin import OriginCheckMiddleware
+from app.ratelimit import global_limit
 from app.routers.admin import router as admin_router
 from app.routers.auth import router as auth_router
 from app.routers.catalog import router as catalog_router
@@ -25,7 +26,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await get_engine().dispose()
 
 
-app = FastAPI(title="DevQuiz API", lifespan=lifespan)
+app = FastAPI(title="DevQuiz API", lifespan=lifespan, dependencies=[Depends(global_limit)])
 app.include_router(health_router)
 app.include_router(catalog_router)
 app.include_router(games_router)
