@@ -1226,6 +1226,40 @@
         }
       }
     },
+    "/api/admin/users/reset-nickname": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Reset Nickname",
+        "operationId": "reset_nickname_api_admin_users_reset_nickname_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NicknameReset"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/admin/categories": {
       "get": {
         "tags": [
@@ -2089,6 +2123,20 @@
           "games"
         ],
         "title": "MeStatsOut"
+      },
+      "NicknameReset": {
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Display Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "display_name"
+        ],
+        "title": "NicknameReset"
       },
       "QuestionCounts": {
         "properties": {

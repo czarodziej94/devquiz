@@ -404,6 +404,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/users/reset-nickname": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reset Nickname */
+        post: operations["reset_nickname_api_admin_users_reset_nickname_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/categories": {
         parameters: {
             query?: never;
@@ -714,6 +731,11 @@ export interface components {
             categories: components["schemas"]["CategoryStatOut"][];
             /** Games */
             games: components["schemas"]["GameHistoryItemOut"][];
+        };
+        /** NicknameReset */
+        NicknameReset: {
+            /** Display Name */
+            display_name: string;
         };
         /** QuestionCounts */
         QuestionCounts: {
@@ -1743,6 +1765,37 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ReportItem"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_nickname_api_admin_users_reset_nickname_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NicknameReset"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

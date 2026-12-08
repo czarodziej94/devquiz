@@ -8,6 +8,7 @@ import { errorCode } from "@/lib/api/errors";
 const MESSAGES: Record<string, string> = {
   InvalidNickname: "Nick ma 3–20 znaków: litery, cyfry, podkreślenie lub myślnik.",
   NicknameTaken: "Ten nick jest już zajęty.",
+  NicknameNotAllowed: "Ten nick jest niedozwolony. Wybierz inny.",
 };
 
 type Props = { initial?: string; redirectTo?: string };

@@ -10,6 +10,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         <Link href="/admin/questions">Pytania</Link>
         <Link href="/admin/reports">Zgłoszenia</Link>
         <Link href="/admin/categories">Kategorie</Link>
+        <Link href="/admin/users">Nicki</Link>
       </nav>
       {children}
     </div>
