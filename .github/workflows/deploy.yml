@@ -92,7 +92,7 @@ jobs:
             --service-account "$API_SA" \
             --set-cloudsql-instances "$SQL_INSTANCE" \
             --set-secrets DATABASE_URL=database-url:latest,SESSION_SECRET=session-secret:latest,GOOGLE_CLIENT_ID=google-client-id:latest,GOOGLE_CLIENT_SECRET=google-client-secret:latest,GITHUB_CLIENT_ID=github-client-id:latest,GITHUB_CLIENT_SECRET=github-client-secret:latest \
-            --set-env-vars ENV=prod,PUBLIC_BASE_URL="${{ steps.web.outputs.url }}" \
+            --set-env-vars ENV=prod,TRUSTED_PROXY_HOPS=2,PUBLIC_BASE_URL="${{ steps.web.outputs.url }}" \
             --allow-unauthenticated \
             --min-instances 0 \
             --max-instances 2 \

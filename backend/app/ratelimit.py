@@ -81,7 +81,6 @@ class SlidingWindowLimiter:
 
 
 limiter = SlidingWindowLimiter()
-_logged_forwarding = False
 
 
 def client_ip(request: Request) -> str:
@@ -90,14 +89,13 @@ def client_ip(request: Request) -> str:
     ``X-Forwarded-For`` is a list the client can prepend to; every proxy appends. Only the
     right-hand entries were written by our own infrastructure, so we count from the right:
     ``trusted_proxy_hops`` is how many entries at the end belong to the chain in front of us.
+
+    Measured on prod (2026-12-08): the chain is ``<client>, <web instance egress>``, so the
+    value is 2. Known gap: ``api`` is public, so a caller who skips ``web`` and hits it directly
+    controls the entry we read and can dodge IP buckets (per-user buckets still apply).
     """
-    global _logged_forwarding  # noqa: PLW0603
     peer = request.client.host if request.client else "unknown"
     header = request.headers.get("x-forwarded-for")
-    if not _logged_forwarding:
-        # One line per instance: shows the real proxy chain, to calibrate trusted_proxy_hops.
-        _logged_forwarding = True
-        logger.info("proxy chain: peer=%s x-forwarded-for=%s", peer, header)
     if not header:
         return peer
     entries = [e.strip() for e in header.split(",") if e.strip()]

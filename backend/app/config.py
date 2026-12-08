@@ -18,8 +18,8 @@ class Settings(BaseSettings):
     public_base_url: str = "http://localhost:3000"
 
     # How many entries at the END of X-Forwarded-For were added by our own infrastructure
-    # (see ratelimit.client_ip). 0 = ignore the header and use the connecting peer. Calibrated
-    # on prod from the "proxy chain" log line; wrong values weaken or over-tighten IP limits.
+    # (see ratelimit.client_ip). 0 = ignore the header and use the connecting peer. Measured on
+    # prod: 2 (client, web instance). Wrong values weaken or over-tighten the IP limits.
     trusted_proxy_hops: int = 0
 
     # Signs the short-lived OAuth state cookie. Must be set in prod.
