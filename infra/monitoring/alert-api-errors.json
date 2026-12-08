@@ -1,0 +1,14 @@
+{
+  "displayName": "devquiz-api: ERROR in logs",
+  "documentation": {"content": "The API logged an ERROR (unhandled exception or failed dependency). Open Logs Explorer: resource.labels.service_name=\"devquiz-api\" severity>=ERROR; every line has a request_id.", "mimeType": "text/markdown"},
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "severity>=ERROR from devquiz-api",
+      "conditionMatchedLog": {
+        "filter": "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"devquiz-api\" AND severity>=ERROR"
+      }
+    }
+  ],
+  "alertStrategy": {"notificationRateLimit": {"period": "3600s"}}
+}

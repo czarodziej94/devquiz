@@ -44,3 +44,19 @@ gcloud sql instances patch devquiz-db --activation-policy=ALWAYS  # start
 ```
 
 The `api` health endpoint then reports `db: "error"` until the instance is started again.
+
+## Monitoring (stage 6)
+
+Policies live in `infra/monitoring/` (JSON, no secrets). A notification channel (e-mail) is created by hand and its id is passed when creating each policy:
+
+```bash
+gcloud beta monitoring channels create --display-name="devquiz alerts" --type=email --channel-labels=email_address=<ADDRESS>
+gcloud alpha monitoring policies create --policy-from-file=infra/monitoring/alert-api-errors.json --notification-channels=<CHANNEL_ID>
+gcloud alpha monitoring policies create --policy-from-file=infra/monitoring/alert-api-5xx.json --notification-channels=<CHANNEL_ID>
+# uptime check through the public site, then the policy that watches it (replace UPTIME_CHECK_ID in the file first)
+gcloud monitoring uptime create devquiz-health --resource-type=uptime-url \
+  --resource-labels=host=<WEB_HOST>,project_id=devquiz-app-2026 --path=/api/health \
+  --protocol=https --matcher-content='"db":"ok"' --matcher-type=contains-string --period=5
+```
+
+The API writes JSON logs (`severity`, `message`, `request_id`); the 429 count is the number of `rate limited` warnings in Logs Explorer.

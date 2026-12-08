@@ -1,0 +1,20 @@
+{
+  "displayName": "devquiz: health check failing (site or database down)",
+  "documentation": {"content": "GET /api/health through the public site does not return {\"db\":\"ok\"} for 5+ minutes. Check Cloud Run and the Cloud SQL instance (state, maintenance).", "mimeType": "text/markdown"},
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "uptime check devquiz-health failing",
+      "conditionThreshold": {
+        "filter": "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.labels.check_id=\"UPTIME_CHECK_ID\" AND resource.type=\"uptime_url\"",
+        "aggregations": [
+          {"alignmentPeriod": "300s", "perSeriesAligner": "ALIGN_NEXT_OLDER", "crossSeriesReducer": "REDUCE_COUNT_FALSE", "groupByFields": ["resource.label.*"]}
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 1,
+        "duration": "300s"
+      }
+    }
+  ],
+  "alertStrategy": {"autoClose": "1800s"}
+}
