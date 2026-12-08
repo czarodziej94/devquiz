@@ -13,6 +13,7 @@ from app.ratelimit import global_limit
 from app.routers.admin import router as admin_router
 from app.routers.auth import router as auth_router
 from app.routers.catalog import router as catalog_router
+from app.routers.daily import router as daily_router
 from app.routers.games import router as games_router
 from app.routers.health import router as health_router
 from app.routers.leaderboard import router as leaderboard_router
@@ -32,6 +33,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="DevQuiz API", lifespan=lifespan, dependencies=[Depends(global_limit)])
 app.include_router(health_router)
 app.include_router(catalog_router)
+app.include_router(daily_router)
 app.include_router(games_router)
 app.include_router(leaderboard_router)
 app.include_router(auth_router)

@@ -43,6 +43,7 @@ POLICIES: dict[str, Policy] = {
     "game_start": Policy(identity_max=15, ip_max=60),
     "answer": Policy(identity_max=90, ip_max=300),
     "lifeline": Policy(identity_max=30, ip_max=120),
+    "daily": Policy(identity_max=0, ip_max=60),
     "report": Policy(identity_max=10, ip_max=30),
     "profile_write": Policy(identity_max=10, ip_max=30),
 }
