@@ -7,6 +7,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from app.api_errors import register_error_handlers
 from app.config import get_settings
 from app.db import get_engine
+from app.logging_config import RequestIdMiddleware, configure_logging
 from app.origin import OriginCheckMiddleware
 from app.ratelimit import global_limit
 from app.routers.admin import router as admin_router
@@ -17,6 +18,8 @@ from app.routers.health import router as health_router
 from app.routers.leaderboard import router as leaderboard_router
 from app.routers.me import router as me_router
 from app.routers.questions import router as questions_router
+
+configure_logging()
 
 
 @asynccontextmanager
@@ -49,3 +52,5 @@ app.add_middleware(
     same_site="lax",
     https_only=_settings.env == "prod",
 )
+# Added last = outermost: even a request refused by another middleware gets an id.
+app.add_middleware(RequestIdMiddleware)
