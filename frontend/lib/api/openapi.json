@@ -585,6 +585,19 @@
           }
         }
       },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Delete Me",
+        "description": "Erase the account (anonymize it, see ``services.account``). Irreversible.",
+        "operationId": "delete_me_api_me_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      },
       "patch": {
         "tags": [
           "me"

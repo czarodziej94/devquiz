@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { DeleteAccountButton } from "@/components/DeleteAccountButton";
 import { NicknameForm } from "@/components/NicknameForm";
 import { serverApi } from "@/lib/api/server";
 import { requireUser, sessionHeaders } from "@/lib/auth";
@@ -92,6 +93,13 @@ async function Profile() {
           </tbody>
         </table>
       )}
+
+      <h2>Usuwanie konta</h2>
+      <p>
+        Usunięcie konta kasuje Twój e-mail, nick i powiązanie z Google lub GitHubem. Historia gier
+        zostaje bez żadnych danych osobowych.
+      </p>
+      <DeleteAccountButton />
     </>
   );
 }
